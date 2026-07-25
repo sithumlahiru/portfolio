@@ -152,6 +152,10 @@
   pointer-events: none;
   user-select: none;
 }
+/* Added once the title finishes typing — click anywhere on it to replay */
+.tw-replayable {
+  cursor: pointer;
+}
 
 /* ---- Typewriter caret — a blinking circle at the end of the hero title ---- */
 .tw-caret {
