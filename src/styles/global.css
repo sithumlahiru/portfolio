@@ -33,13 +33,12 @@
   --font-display: "Geist Pixel", "Silkscreen", ui-monospace, monospace;
   --font-mono: "Silkscreen", ui-monospace, monospace;
 }
-/* Bold uppercase titles in the vivid accent */
+/* Bold title in the vivid accent (sentence case, not uppercase) */
 :root[data-theme="pixel"] h1 {
   font-size: clamp(2.4rem, 6.5vw, 5rem);
   line-height: 1.02;
   letter-spacing: 0;
   font-weight: 700;
-  text-transform: uppercase;
   color: var(--pixel-accent);
 }
 :root[data-theme="pixel"] main h2 {
@@ -116,9 +115,17 @@
   position: relative;
   z-index: 1;
 }
-/* Glowing gradient headline — heavy Anton display, bold uppercase */
+/* White heavy Anton headline with a moving shimmer sweep */
 :root[data-theme="aurora"] h1 {
-  background: linear-gradient(115deg, #ffffff 0%, #b9a4ff 40%, #ff8fd6 72%, #7fe6ff 100%);
+  background: linear-gradient(
+    100deg,
+    #e7e5f2 0%,
+    #e7e5f2 38%,
+    #ffffff 50%,
+    #e7e5f2 62%,
+    #e7e5f2 100%
+  );
+  background-size: 220% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -126,6 +133,15 @@
   letter-spacing: 0.01em;
   line-height: 1.04;
   text-transform: uppercase;
+  animation: aurora-shimmer 5s linear infinite;
+}
+@keyframes aurora-shimmer {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -20% 0;
+  }
 }
 :root[data-theme="aurora"] #experience .font-medium {
   text-transform: uppercase;
@@ -171,9 +187,9 @@
 :root[data-theme="pixel"] .tw-caret {
   background: var(--pixel-accent);
 }
-/* Aurora's h1 is gradient-clipped text, so give the caret its own solid tint */
+/* Aurora's h1 is clipped text, so give the caret its own solid white fill */
 :root[data-theme="aurora"] .tw-caret {
-  background: #ffc4e8;
+  background: #ffffff;
 }
 @keyframes tw-blink {
   0%,
