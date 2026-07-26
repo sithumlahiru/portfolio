@@ -17,6 +17,11 @@ const {
   noindex = false,
 } = Astro.props;
 
+// Only the production deploy (main) is indexable; staging/preview builds stay
+// out of Google so they don't compete with the live site.
+const isProduction = process.env.VERCEL_ENV === "production";
+const blockIndex = noindex || !isProduction;
+
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
 const siteUrl = Astro.site?.href ?? "https://www.sithumlahiru.com/";
@@ -71,7 +76,7 @@ const website = {
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {
-      noindex ? (
+      blockIndex ? (
         <meta name="robots" content="noindex, nofollow" />
       ) : (
         <meta
