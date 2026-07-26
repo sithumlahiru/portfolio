@@ -6,10 +6,10 @@
  * so the markup never changes — only the values do.
  * ------------------------------------------------------------------ */
 @theme {
-  --color-paper: #f2f1ec;
+  --color-paper: #ffffff;
   --color-ink: #1a1a18;
   --color-muted: #8a877e;
-  --color-line: #dcdad2;
+  --color-line: #e6e5e0;
 
   --font-display: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-body: "Helvetica Neue", Helvetica, Arial, sans-serif;
