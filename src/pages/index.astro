@@ -1,6 +1,11 @@
 ---
+import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import Gallery from "../components/Gallery.astro";
+import WorkIndex from "../components/WorkIndex.astro";
+
+const work = (await getCollection("work", ({ data }) => !data.draft))
+  .sort((a, b) => a.data.order - b.data.order);
 
 const experience = [
   { company: "Type B Digital", role: "Design Lead", location: "Canada · Remote", period: "2025 — Present", logo: "/logos/typeb.png" },
@@ -125,12 +130,21 @@ const experience = [
 
     <Gallery />
 
-    {/* Case studies hidden for now — content still lives in src/content/work and the /work/[id] pages. */}
+    <section
+      id="work"
+      class="rise mt-28 border-t border-[var(--color-line)] pt-6"
+      style="animation-delay:0.08s"
+    >
+      <h2 class="font-mono text-xs uppercase tracking-widest text-[var(--color-muted)]">
+        Selected work
+      </h2>
+      <WorkIndex entries={work} />
+    </section>
 
     <section
       id="experience"
       class="rise mt-28 border-t border-[var(--color-line)] pt-6"
-      style="animation-delay:0.08s"
+      style="animation-delay:0.10s"
     >
       <h2 class="font-mono text-xs uppercase tracking-widest text-[var(--color-muted)]">
         Experience
@@ -174,7 +188,7 @@ const experience = [
     <section
       id="about"
       class="rise mt-28 border-t border-[var(--color-line)] pt-6"
-      style="animation-delay:0.16s"
+      style="animation-delay:0.18s"
     >
       <h2 class="font-mono text-xs uppercase tracking-widest text-[var(--color-muted)]">
         About
@@ -192,7 +206,7 @@ const experience = [
     <section
       id="contact"
       class="rise mt-28 border-t border-[var(--color-line)] pb-24 pt-6"
-      style="animation-delay:0.24s"
+      style="animation-delay:0.26s"
     >
       <h2 class="font-mono text-xs uppercase tracking-widest text-[var(--color-muted)]">
         Get in touch

@@ -11,23 +11,467 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
 const d = entry.data;
+const sectionHeadings = headings.filter((h) => h.depth === 2);
 ---
 
 <Base title={`${d.title} — Sithum Lahiru`} description={d.summary}>
-  <main class="mx-auto max-w-2xl px-6 py-24">
-    <a href="/" class="font-mono text-sm text-[var(--color-muted)] transition-colors hover:text-[var(--color-ink)]">&#8592; Back</a>
+  <main class="case-page">
+    <div class="case-layout">
+      <aside class="case-nav rise" aria-label="Case study navigation">
+        <a href="/#work" class="case-nav__back">
+          &#8592; Selected work
+        </a>
 
-    <header class="mt-8 border-b border-[var(--color-line)] pb-8">
-      <p class="font-mono text-sm text-[var(--color-muted)]">{d.client} &#183; {d.domain} &#183; {d.year}</p>
-      <h1 class="mt-3 text-3xl font-semibold tracking-tight">{d.title}</h1>
-      <p class="mt-4 text-lg text-[var(--color-muted)]">{d.summary}</p>
-      <p class="mt-4 font-mono text-sm text-[var(--color-muted)]">Role — {d.role}</p>
-    </header>
+        {
+          sectionHeadings.length > 0 && (
+            <nav class="case-nav__sections" aria-label="On this page">
+              <p class="case-nav__label">On this page</p>
+              <ul class="case-nav__list">
+                {sectionHeadings.map((h) => (
+                  <li>
+                    <a
+                      href={`#${h.slug}`}
+                      class="case-nav__link"
+                      data-section-link
+                    >
+                      {h.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )
+        }
+      </aside>
 
-    <article class="prose-neutral mt-10 max-w-none [&_h2]:mt-10 [&_h2]:text-xl [&_h2]:font-semibold [&_p]:mt-4 [&_p]:leading-relaxed [&_p]:text-[var(--color-muted)]">
-      <Content />
-    </article>
+      <div class="case-main">
+        <header class="rise case-header" style="animation-delay:0.04s">
+          <p class="case-header__meta">
+            {d.client} &#183; {d.domain} &#183; {d.year}
+          </p>
+          <h1 class="case-header__title">{d.title}</h1>
+          <p class="case-header__summary">{d.summary}</p>
+          <p class="case-header__role">Role — {d.role}</p>
+        </header>
+
+        {
+          d.cover && (
+            <figure class="rise case-hero" style="animation-delay:0.06s">
+              <div class="case-figure__slot case-figure__slot--hero">
+                <span class="case-figure__hint">Hero visual</span>
+                <code class="case-figure__path">public{d.cover}</code>
+              </div>
+              <figcaption class="case-figure__caption">
+                Cover — replace with your hero image or screen recording
+              </figcaption>
+            </figure>
+          )
+        }
+
+        <article class="rise prose-case" style="animation-delay:0.08s">
+          <Content />
+        </article>
+      </div>
+    </div>
   </main>
 </Base>
+
+<style>
+  .case-page {
+    padding: 4rem 1.5rem 6rem;
+  }
+
+  @media (min-width: 768px) {
+    .case-page {
+      padding: 5rem 2.5rem 6rem;
+    }
+  }
+
+  .case-layout {
+    margin: 0 auto;
+    max-width: 76rem;
+    display: grid;
+    gap: 2rem;
+  }
+
+  @media (min-width: 1024px) {
+    .case-layout {
+      grid-template-columns: 12rem minmax(0, 1fr);
+      gap: 4rem;
+      align-items: start;
+    }
+  }
+
+  .case-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .case-nav {
+      position: sticky;
+      top: 2rem;
+    }
+  }
+
+  .case-nav__back {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--color-muted);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .case-nav__back:hover {
+    color: var(--color-ink);
+  }
+
+  .case-nav__sections {
+    border-top: 1px solid var(--color-line);
+    padding-top: 1.25rem;
+  }
+
+  .case-nav__label {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .case-nav__list {
+    margin-top: 0.75rem;
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  @media (max-width: 1023px) {
+    .case-nav__list {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+  }
+
+  .case-nav__link {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    text-decoration: none;
+    padding: 0.35rem 0;
+    border-left: 2px solid transparent;
+    padding-left: 0;
+    transition:
+      color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  @media (max-width: 1023px) {
+    .case-nav__link {
+      border: 1px solid var(--color-line);
+      border-radius: 999px;
+      padding: 0.35rem 0.75rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .case-nav__link {
+      padding-left: 0.75rem;
+    }
+  }
+
+  .case-nav__link:hover {
+    color: var(--color-ink);
+  }
+
+  .case-nav__link[aria-current="true"] {
+    color: var(--color-ink);
+    border-left-color: var(--color-ink);
+  }
+
+  @media (max-width: 1023px) {
+    .case-nav__link[aria-current="true"] {
+      border-color: var(--color-ink);
+      background: color-mix(in srgb, var(--color-ink) 6%, transparent);
+    }
+  }
+
+  .case-main {
+    min-width: 0;
+  }
+
+  .case-hero {
+    margin-top: 2.5rem;
+  }
+
+  .case-header {
+    border-bottom: 1px solid var(--color-line);
+    padding-bottom: 2.5rem;
+  }
+
+  .case-header__meta {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .case-header__title {
+    margin-top: 1rem;
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .case-header__summary {
+    margin-top: 1.25rem;
+    max-width: 36rem;
+    font-size: 1.125rem;
+    line-height: 1.65;
+    color: var(--color-muted);
+  }
+
+  @media (min-width: 768px) {
+    .case-header__summary {
+      font-size: 1.25rem;
+    }
+  }
+
+  .case-header__role {
+    margin-top: 1.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .prose-case {
+    margin-top: 3rem;
+    max-width: 40rem;
+  }
+
+  .prose-case :global(.case-figure),
+  .case-hero,
+  .prose-case :global(.case-gallery) {
+    max-width: none;
+  }
+
+  .prose-case :global(.case-figure) {
+    margin-top: 2rem;
+    margin-bottom: 0;
+  }
+
+  .prose-case :global(.case-gallery) {
+    margin-top: 2rem;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  }
+
+  .prose-case :global(.case-gallery--trio) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  }
+
+  .prose-case :global(.case-figure__slot),
+  .case-hero :global(.case-figure__slot) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 12rem;
+    aspect-ratio: 16 / 9;
+    padding: 1.5rem;
+    border: 1px dashed color-mix(in srgb, var(--color-muted) 55%, var(--color-line));
+    border-radius: 0.75rem;
+    background: color-mix(in srgb, var(--color-ink) 3%, var(--color-paper));
+    text-align: center;
+  }
+
+  .case-hero :global(.case-figure__slot--hero),
+  .prose-case :global(.case-figure--hero .case-figure__slot) {
+    min-height: 18rem;
+    aspect-ratio: 21 / 9;
+  }
+
+  .prose-case :global(.case-figure--wide .case-figure__slot) {
+    min-height: 14rem;
+    aspect-ratio: 21 / 9;
+  }
+
+  .prose-case :global(.case-figure--portrait) {
+    max-width: 13.5rem;
+  }
+
+  .prose-case :global(.case-figure--portrait .case-figure__slot) {
+    min-height: 20rem;
+    aspect-ratio: 9 / 16;
+  }
+
+  .prose-case :global(.case-figure__img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--color-line);
+    border-radius: 0.75rem;
+    background: color-mix(in srgb, var(--color-ink) 4%, var(--color-paper));
+  }
+
+  .prose-case :global(.case-figure--hero .case-figure__img) {
+    aspect-ratio: 21 / 9;
+    object-fit: cover;
+  }
+
+  .prose-case :global(.case-figure--portrait .case-figure__img) {
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+  }
+
+  .case-figure__hint {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .case-figure__path {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    color: var(--color-muted);
+    word-break: break-all;
+  }
+
+  .case-figure__caption,
+  .prose-case :global(.case-figure__caption) {
+    margin-top: 0.65rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--color-muted);
+  }
+
+  .prose-case :global(h2) {
+    margin-top: 3.5rem;
+    scroll-margin-top: 2.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .prose-case :global(h2:first-child) {
+    margin-top: 0;
+  }
+
+  .prose-case :global(p) {
+    margin-top: 1.125rem;
+    font-size: 1.125rem;
+    line-height: 1.75;
+    color: var(--color-ink);
+    max-width: 40rem;
+  }
+
+  .prose-case :global(ul) {
+    margin-top: 1.25rem;
+    padding-left: 0;
+    list-style: none;
+    max-width: 40rem;
+  }
+
+  .prose-case :global(li) {
+    margin-top: 0.875rem;
+    padding-left: 1.25rem;
+    font-size: 1.125rem;
+    line-height: 1.75;
+    color: var(--color-ink);
+    border-left: 1px solid var(--color-line);
+  }
+
+  /* Pixel theme */
+  :global([data-theme="pixel"]) .case-nav__link[aria-current="true"] {
+    border-left-color: var(--pixel-accent);
+    color: var(--pixel-accent);
+  }
+
+  :global([data-theme="pixel"]) .case-header {
+    border-bottom-width: 2px;
+  }
+
+  :global([data-theme="pixel"]) .prose-case :global(.case-figure__slot),
+  :global([data-theme="pixel"]) .case-hero :global(.case-figure__slot),
+  :global([data-theme="pixel"]) .prose-case :global(.case-figure__img) {
+    border-radius: 0;
+    border-width: 2px;
+  }
+
+  :global([data-theme="pixel"]) .case-nav__sections {
+    border-top-width: 2px;
+  }
+
+  :global([data-theme="pixel"]) .case-nav__link {
+    border-radius: 0;
+  }
+
+  :global([data-theme="pixel"]) .prose-case :global(h2) {
+    color: var(--pixel-accent);
+  }
+
+  :global([data-theme="pixel"]) .prose-case :global(li) {
+    border-left-width: 2px;
+  }
+
+  /* Aurora theme */
+  :global([data-theme="aurora"]) .case-nav__link[aria-current="true"] {
+    color: #e6c8ff;
+    border-left-color: rgba(210, 180, 255, 0.8);
+  }
+
+  :global([data-theme="aurora"]) .case-nav__link:hover {
+    color: #e6c8ff;
+  }
+</style>
+
+<script>
+  const links = Array.from(document.querySelectorAll("[data-section-link]"));
+  const sections = Array.from(
+    document.querySelectorAll(".prose-case h2[id]"),
+  );
+
+  if (links.length && sections.length) {
+    const setActive = (id: string) => {
+      links.forEach((link) => {
+        const match = link.getAttribute("href") === `#${id}`;
+        link.setAttribute("aria-current", match ? "true" : "false");
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target.id) setActive(visible[0].target.id);
+      },
+      { rootMargin: "-20% 0px -55% 0px", threshold: [0, 0.25, 0.5, 1] },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+
+    if (sections[0]?.id) setActive(sections[0].id);
+  }
+</script>

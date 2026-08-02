@@ -1,0 +1,205 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  entries: CollectionEntry<"work">[];
+}
+
+const { entries } = Astro.props;
+
+const logos: Record<string, string> = {
+  "type-b-digital": "/logos/typeb.png",
+  invoguide: "/logos/invoguide.svg",
+  macroactive: "/logos/macroactive.svg",
+  "digital-yogin": "/logos/digitalyogin.svg",
+};
+---
+
+<ul class="work-grid">
+  {
+    entries.map((entry) => {
+      const d = entry.data;
+      const logo = logos[entry.id];
+
+      return (
+        <li>
+          <a href={`/work/${entry.id}`} class="work-card group">
+            {logo ? (
+              <img
+                src={logo}
+                alt=""
+                width="36"
+                height="36"
+                loading="lazy"
+                class="work-card__logo"
+              />
+            ) : (
+              <span class="work-card__logo work-card__logo--fallback" aria-hidden="true">
+                {d.client.slice(0, 2)}
+              </span>
+            )}
+
+            <div class="work-card__copy">
+              <h3 class="work-card__title">{d.client}</h3>
+              <p class="work-card__meta">
+                {d.domain} &#183; {d.year}
+              </p>
+            </div>
+
+            <span class="work-card__arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      );
+    })
+  }
+</ul>
+
+<style>
+  .work-grid {
+    margin-top: 1.25rem;
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: 1fr;
+    list-style: none;
+    padding: 0;
+  }
+
+  @media (min-width: 640px) {
+    .work-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .work-card {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 1rem 1.125rem;
+    border: 1px solid var(--color-line);
+    background: color-mix(in srgb, var(--color-paper) 92%, var(--color-ink));
+    text-decoration: none;
+    color: inherit;
+    transition:
+      border-color 0.2s ease,
+      background 0.2s ease,
+      transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1),
+      box-shadow 0.2s ease;
+  }
+
+  .work-card:hover {
+    border-color: color-mix(in srgb, var(--color-ink) 28%, var(--color-line));
+    background: var(--color-paper);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 28px -18px rgba(0, 0, 0, 0.3);
+  }
+
+  .work-card__logo {
+    width: 2.25rem;
+    height: 2.25rem;
+    flex-shrink: 0;
+    border-radius: 0.5rem;
+    object-fit: cover;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .work-card:hover .work-card__logo {
+    transform: rotate(-3deg) scale(1.05);
+  }
+
+  .work-card__logo--fallback {
+    display: grid;
+    place-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    border: 1px solid var(--color-line);
+    background: var(--color-paper);
+  }
+
+  .work-card__copy {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .work-card__title {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .work-card__meta {
+    margin-top: 0.2rem;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .work-card__arrow {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    color: var(--color-muted);
+    transition:
+      color 0.2s ease,
+      transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .work-card:hover .work-card__arrow {
+    color: var(--color-ink);
+    transform: translateX(2px);
+  }
+
+  /* Pixel theme */
+  :global([data-theme="pixel"]) .work-card {
+    border-radius: 0;
+    border-width: 2px;
+    box-shadow: none;
+    background: var(--color-paper);
+  }
+
+  :global([data-theme="pixel"]) .work-card:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 3px 3px 0 var(--color-ink);
+  }
+
+  :global([data-theme="pixel"]) .work-card__logo {
+    border-radius: 0;
+  }
+
+  :global([data-theme="pixel"]) .work-card__title {
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    color: var(--pixel-accent);
+  }
+
+  /* Aurora theme */
+  :global([data-theme="aurora"]) .work-card:hover {
+    border-color: rgba(210, 180, 255, 0.35);
+    box-shadow: 0 12px 36px -20px rgba(140, 88, 255, 0.4);
+  }
+
+  :global([data-theme="aurora"]) .work-card:hover .work-card__arrow {
+    color: #e6c8ff;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .work-card,
+    .work-card__logo,
+    .work-card__arrow {
+      transition: none;
+    }
+
+    .work-card:hover {
+      transform: none;
+    }
+
+    .work-card:hover .work-card__logo {
+      transform: none;
+    }
+  }
+</style>

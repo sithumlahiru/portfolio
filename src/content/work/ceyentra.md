@@ -1,21 +1,14 @@
 ---
-title: "Cutting my teeth on real client work"
+title: "Agency foundations in research and interface craft"
 client: "Ceyentra"
 role: "UI/UX Design Intern"
 year: 2019
 domain: "Agency"
-summary: "First agency role — design across products for clients including Dialog Axiata and Union Assurance."
+summary: "Early-career work across client projects — wireframes, prototypes, and design-system building blocks."
 order: 6
-draft: false
+draft: true
 ---
 
 ## Overview
 
-My first design role, at Ceyentra (Sri Lanka), where I worked across a diverse range
-of digital products for high-profile clients including Dialog Axiata and Union Assurance.
-
-## Highlights
-
-- Engaged in all phases of design, from concept to final implementation.
-- Contributed to team projects and built a foundation in UI/UX design principles
-  and practice.
+Archived case study — hidden from the site while the portfolio is trimmed to four projects.
