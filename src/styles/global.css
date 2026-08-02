@@ -262,3 +262,23 @@ h1 {
   outline: 2px solid var(--color-ink);
   outline-offset: 3px;
 }
+
+/* ---- Selected work section ---- */
+.work-section__head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 36rem;
+}
+
+.work-section__lede {
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--color-muted);
+}
+
+@media (min-width: 768px) {
+  .work-section__lede {
+    font-size: 1.125rem;
+  }
+}

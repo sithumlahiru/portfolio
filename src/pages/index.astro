@@ -132,12 +132,17 @@ const experience = [
 
     <section
       id="work"
-      class="rise mt-28 border-t border-[var(--color-line)] pt-6"
+      class="rise work-section mt-28 border-t border-[var(--color-line)] pt-6"
       style="animation-delay:0.08s"
     >
-      <h2 class="font-mono text-xs uppercase tracking-widest text-[var(--color-muted)]">
-        Selected work
-      </h2>
+      <div class="work-section__head">
+        <h2 class="font-mono text-xs uppercase tracking-widest text-[var(--color-muted)]">
+          Selected work
+        </h2>
+        <p class="work-section__lede">
+          Four products across WealthTech, SaaS, health, and community — from 0→1 builds to scaling systems and teams.
+        </p>
+      </div>
       <WorkIndex entries={work} />
     </section>
 
