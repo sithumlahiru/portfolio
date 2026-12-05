@@ -15,7 +15,10 @@
    LAYOUT: nav, split hero, masonry grid, narrow bio column, experience list, dark footer with wordmark. */
 @font-face{font-family:"PP Palma Heavy";src:url("fonts/PPPalma-Heavy.otf") format("opentype");font-weight:800;font-display:swap}
 :root{color-scheme:light;
-  --surface:#fff;--surface-subtle:#ebebeb;--surface-inverse:#121212;--ink:#121212;--text-secondary:#555;--text-muted:#767676;--on-inverse:#fff;--accent:#1951d4;--overlay-tag:rgba(0,0,0,.16);--highlight:color-mix(in srgb,var(--accent) 22%,#fff);
+  /* --dk: 0 = light, 1 = dark; set by scroll while the work grid is on screen */
+  --dk:0;--dk-pct:calc(var(--dk) * 100%);
+  --surface:color-mix(in srgb,#121212 var(--dk-pct),#fff);--surface-subtle:color-mix(in srgb,#2a2a2a var(--dk-pct),#ebebeb);--surface-inverse:#121212;
+  --ink:color-mix(in srgb,#fff var(--dk-pct),#121212);--text-secondary:color-mix(in srgb,#b3b3b3 var(--dk-pct),#555);--text-muted:color-mix(in srgb,#9a9a9a var(--dk-pct),#767676);--on-inverse:#fff;--accent:#1951d4;--overlay-tag:rgba(0,0,0,.16);--highlight:color-mix(in srgb,var(--accent) 22%,#fff);
   --s1:4px;--s2:8px;--s2-5:10px;--s3:12px;--s5:20px;--s7:28px;--s10:40px;--r-sm:4px;--r-md:8px;--r-lg:12px;--max:1440px;
   --font-display:"PP Palma Heavy","Arial Black",sans-serif;--font-sans:"Host Grotesk",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -77,7 +80,7 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
 </style>
 <header class="wrap nav">
   <a class="brand" href="#top" aria-label="Sithum Lahiru, home">
-    <svg viewBox="0 0 18 14" aria-hidden="true"><path d="M1 0h2.6l5.2 14H6.2zM6.6 0h2.6l5.2 14h-2.6z" fill="#000"/></svg>
+    <svg viewBox="0 0 18 14" aria-hidden="true"><path d="M1 0h2.6l5.2 14H6.2zM6.6 0h2.6l5.2 14h-2.6z" fill="currentColor"/></svg>
     Sithum Lahiru
   </a>
   <nav class="links" aria-label="Primary"><a href="#work">Work</a><a href="Sithum-Lahiru-Resume-2026.pdf" download="Sithum-Lahiru-Resume-2026.pdf" title="Download resume (PDF)">Resume</a></nav>
@@ -312,6 +315,28 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
     const navEl=document.querySelector('header.nav');
     const setTop=()=>{ hero.style.top=navEl.offsetHeight+'px'; };
     setTop(); addEventListener('resize',setTop);
+    const req=()=>{ if(!queued){ queued=true; requestAnimationFrame(paint); } };
+    addEventListener('scroll',req,{passive:true}); addEventListener('resize',req); addEventListener('hashchange',()=>{ last=-1; req(); });
+    paint();
+  }
+  // page fades to dark as the work grid comes in: starts when its top reaches the middle of
+  // the screen, fully dark 35% of a screen later; fades back to light as its bottom passes the middle
+  {
+    const work=document.getElementById('work'), root=document.documentElement;
+    let queued=false, last=-1;
+    const clamp=v=>Math.min(1,Math.max(0,v));
+    const paint=()=>{
+      queued=false;
+      let d=0;
+      if(work.offsetParent!==null){                      // only on the home view
+        const r=work.getBoundingClientRect(), mid=innerHeight*.5, span=innerHeight*.35;
+        d=clamp((mid-r.top)/span)*(1-clamp((mid-r.bottom)/span));
+        d=d*d*(3-2*d);                                   // smoothstep
+      }
+      if(Math.abs(d-last)<.002) return; last=d;
+      root.style.setProperty('--dk',d.toFixed(3));
+      root.style.colorScheme=d>.5?'dark':'light';
+    };
     const req=()=>{ if(!queued){ queued=true; requestAnimationFrame(paint); } };
     addEventListener('scroll',req,{passive:true}); addEventListener('resize',req); addEventListener('hashchange',()=>{ last=-1; req(); });
     paint();
