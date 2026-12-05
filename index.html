@@ -87,7 +87,10 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
 </header>
 
 <style>
-.hero{min-height:70vh;display:flex;flex-direction:column;justify-content:center;padding-top:clamp(32px,4vw,48px);padding-bottom:clamp(32px,4vw,48px)}
+/* hero + intro together fill 75% of the screen; the headline takes whatever the intro line leaves */
+.pin{display:flex;flex-direction:column;min-height:75vh}
+.pin>.wrap{width:100%}
+.hero{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;padding-top:clamp(32px,4vw,48px);padding-bottom:clamp(32px,4vw,48px)}
 .hero h1{margin:0;font-family:var(--font-display);font-weight:800;font-size:clamp(52px,9.6vw,148px);line-height:1.04;letter-spacing:-.035em}
 .hero .l1{display:block;text-align:right}
 .hero .l2{display:block;color:var(--accent);min-height:1.04em}
