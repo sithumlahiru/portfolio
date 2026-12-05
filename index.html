@@ -319,8 +319,8 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
     addEventListener('scroll',req,{passive:true}); addEventListener('resize',req); addEventListener('hashchange',()=>{ last=-1; req(); });
     paint();
   }
-  // page fades to dark as the work grid comes in: starts when its top reaches the middle of
-  // the screen, fully dark 35% of a screen later; fades back to light as its bottom passes the middle
+  // page fades to dark as the work grid comes in: starts as its top rises past 85% of the
+  // screen, fully dark by 45%; fades back to light as its bottom passes the middle
   {
     const work=document.getElementById('work'), root=document.documentElement;
     let queued=false, last=-1;
@@ -329,8 +329,10 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
       queued=false;
       let d=0;
       if(work.offsetParent!==null){                      // only on the home view
-        const r=work.getBoundingClientRect(), mid=innerHeight*.5, span=innerHeight*.35;
-        d=clamp((mid-r.top)/span)*(1-clamp((mid-r.bottom)/span));
+        const r=work.getBoundingClientRect(), vh=innerHeight;
+        // scroll position where the fade starts; never before a little scrolling, so tall screens still load light
+        const s0=Math.max(vh*.05, r.top+scrollY-vh*.85);
+        d=clamp((scrollY-s0)/(vh*.4))*(1-clamp((vh*.5-r.bottom)/(vh*.35)));
         d=d*d*(3-2*d);                                   // smoothstep
       }
       if(Math.abs(d-last)<.002) return; last=d;
