@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sithum Lahiru</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;800&display=swap">
+<style>
+/* VOICE: quiet, confident, first person — type does the shouting.
+   IDEA: a gallery wall — white page, framed work, a name signed at the bottom.
+   PICTURE: the two-column work grid, each card a project cover.
+   COLOUR and TYPE: Sithum Lahiru DS — #fff, ink #121212, one blue #1951D4; PP Palma Heavy + Host Grotesk.
+   LAYOUT: nav, split hero, masonry grid, narrow bio column, experience list, dark footer with wordmark. */
+@font-face{font-family:"PP Palma Heavy";src:url("fonts/PPPalma-Heavy.otf") format("opentype");font-weight:800;font-display:swap}
+:root{color-scheme:light;
+  --surface:#fff;--surface-subtle:#ebebeb;--surface-inverse:#121212;--ink:#121212;--text-secondary:#555;--text-muted:#767676;--on-inverse:#fff;--accent:#1951d4;--overlay-tag:rgba(0,0,0,.16);--highlight:color-mix(in srgb,var(--accent) 22%,#fff);
+  --s1:4px;--s2:8px;--s2-5:10px;--s3:12px;--s5:20px;--s7:28px;--s10:40px;--r-sm:4px;--r-md:8px;--r-lg:12px;--max:1440px;
+  --font-display:"PP Palma Heavy","Arial Black",sans-serif;--font-sans:"Host Grotesk",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--surface);color:var(--ink);font:500 16px/20.8px var(--font-sans);letter-spacing:-.32px;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--s5)}
+.tag{display:inline-flex;align-items:center;gap:4px;padding:var(--s1) var(--s2);border-radius:var(--r-sm);font:600 14px/19.6px var(--font-sans);letter-spacing:.14px;white-space:nowrap}
+.tag.n{background:var(--surface-subtle);color:var(--ink)}
+.tag.o{background:var(--overlay-tag);color:var(--on-inverse);backdrop-filter:blur(6px)}
+mark{background:linear-gradient(var(--highlight),var(--highlight)) no-repeat 0 0/calc(var(--p,1)*100%) 100%;color:inherit;padding:0 .08em;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .5s var(--ease-out,ease)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<style>
+/* load sequence: header ↓, line 1 ←, line 2 →, intro lines ↑, first two cards ↑ — long expo-out eases, opacity leads, motion settles */
+:root{--ease-out:cubic-bezier(.16,1,.3,1);--ease-soft:cubic-bezier(.22,1,.36,1)}
+.intro .ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}.intro .ln>span{display:block}
+@keyframes inDown{0%{transform:translate3d(0,-100%,0);opacity:0}45%{opacity:1}100%{transform:none;opacity:1}}
+@keyframes inLeft{0%{transform:translate3d(8vw,0,0);opacity:0;filter:blur(10px)}40%{opacity:1}70%{filter:blur(0)}100%{transform:none;opacity:1;filter:none}}
+@keyframes inRight{0%{transform:translate3d(-8vw,0,0);opacity:0;filter:blur(10px)}40%{opacity:1}70%{filter:blur(0)}100%{transform:none;opacity:1;filter:none}}
+@keyframes inUp{0%{transform:translate3d(0,110%,0);opacity:0}30%{opacity:1}100%{transform:none;opacity:1}}
+@keyframes inRise{0%{transform:translate3d(0,56px,0);opacity:0}35%{opacity:1}100%{transform:none;opacity:1}}
+html.ld .nav,html.ld .hero .l1,html.ld .hero .l2,html.ld .intro .ln>span,html.ld .grid .col>.card:first-child{opacity:0;will-change:transform,opacity}
+html.ld .hero .l1,html.ld .hero .l2{will-change:transform,opacity,filter}
+html.ld.go .nav{animation:inDown 1.2s var(--ease-out) both}
+html.ld.go .hero .l1{animation:inLeft 1.6s var(--ease-out) .25s both}
+html.ld.go .hero .l2{animation:inRight 1.6s var(--ease-out) .5s both}
+html.ld.go .intro .ln>span{animation:inUp 1.3s var(--ease-soft) .95s both}
+html.ld.go .intro .ln:nth-child(2)>span{animation-delay:1.07s}
+html.ld.go .grid .col:first-child>.card:first-child{animation:inRise 1.7s var(--ease-out) 1.15s both}
+html.ld.go .grid .col:last-child>.card:first-child{animation:inRise 1.7s var(--ease-out) 1.3s both}
+/* cards after the first two rise in as they scroll into view */
+.card.rv{opacity:0;transform:translate3d(0,72px,0);transition:opacity 1.1s var(--ease-soft),transform 1.6s var(--ease-out);will-change:transform,opacity}
+.card.rv.in{opacity:1;transform:none}
+</style>
+<script>
+try{ if(!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('ld'); }catch(e){}
+</script>
+<style>
+/* custom cursor: contrast dot (difference blend: black on light, white on dark, inverts text it covers), 8px → 20px over anything clickable (fine pointers only) */
+.cdot{position:fixed;left:0;top:0;z-index:2147483647;pointer-events:none;width:0;height:0;opacity:0;mix-blend-mode:difference;transition:opacity .25s var(--ease-out,ease)}
+.cdot i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:#fff;transform:scale(1);transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.cdot.on{opacity:1}
+.cdot.big i{transform:scale(2.5)}
+html.has-cdot,html.has-cdot *{cursor:none!important}
+html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textarea{cursor:text!important}
+</style>
+</head>
+<body>
+
+<style>
+.nav{display:flex;justify-content:space-between;align-items:center;padding-top:var(--s5);padding-bottom:var(--s5)}
+.brand{display:flex;align-items:center;gap:var(--s2-5);text-decoration:none;font:500 16px/20.8px var(--font-sans)}
+.brand svg{width:18px;height:14px}
+.links{display:flex;margin-right:calc(var(--s3) * -1)}
+.links a{text-decoration:none;font:400 14px/16.8px var(--font-sans);letter-spacing:0;padding:var(--s2) var(--s3);border-radius:var(--r-md);transition:background .15s}
+.links a:hover{background:var(--surface-subtle)}
+</style>
+<header class="wrap nav">
+  <a class="brand" href="#top" aria-label="Sithum Lahiru, home">
+    <svg viewBox="0 0 18 14" aria-hidden="true"><path d="M1 0h2.6l5.2 14H6.2zM6.6 0h2.6l5.2 14h-2.6z" fill="#000"/></svg>
+    Sithum Lahiru
+  </a>
+  <nav class="links" aria-label="Primary"><a href="#work">Work</a><a href="Sithum-Lahiru-Resume-2026.pdf" download="Sithum-Lahiru-Resume-2026.pdf" title="Download resume (PDF)">Resume</a></nav>
+</header>
+
+<style>
+.hero{min-height:70vh;display:flex;flex-direction:column;justify-content:center;padding-top:clamp(32px,4vw,48px);padding-bottom:clamp(32px,4vw,48px)}
+.hero h1{margin:0;font-family:var(--font-display);font-weight:800;font-size:clamp(52px,9.6vw,148px);line-height:1.04;letter-spacing:-.035em}
+.hero .l1{display:block;text-align:right}
+.hero .l2{display:block;color:var(--accent);min-height:1.04em}
+.hero .word{display:inline-block;transition:opacity .7s var(--ease-out,ease),transform .9s var(--ease-out,ease),filter .7s var(--ease-out,ease)}
+.hero .word.out{opacity:0;transform:translate3d(0,-.18em,0);filter:blur(8px);transition-duration:.45s;transition-timing-function:cubic-bezier(.7,0,.84,0)}
+.hero .word.pre{opacity:0;transform:translate3d(0,.22em,0);filter:blur(8px);transition:none}
+.intro{display:flex;justify-content:flex-end;padding-bottom:var(--s3)}
+/* scroll-over: hero + intro line stay pinned, blurs and fades while the work grid slides over it */
+@media (prefers-reduced-motion:no-preference){
+  .pin{position:sticky;top:76px;z-index:0}
+  #work,.about{position:relative;z-index:1}
+}
+.intro p{margin:0;font:400 14px/19.6px var(--font-sans);letter-spacing:0;text-align:left}
+.intro a{color:var(--accent);text-decoration:none}
+.intro a:hover{text-decoration:underline}
+@media(max-width:600px){.hero .l1{text-align:left}.intro{justify-content:flex-start}}
+</style>
+<main id="top">
+<div class="pin">
+<section class="wrap hero">
+  <h1 aria-label="curating digital possibilities">
+    <span class="l1" aria-hidden="true">curating digital</span>
+    <span class="l2" aria-hidden="true"><span class="word" id="word">possibilities</span></span>
+  </h1>
+</section>
+
+<section class="wrap intro">
+  <p><span class="ln"><span>Product Designer based in New Zealand.</span></span><span class="ln"><span>8yrs of experience. Design Lead <a href="https://typebdigital.com" target="_blank" rel="noopener">@typebdigital</a></span></span></p>
+</section>
+</div>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5);align-items:start}
+.col{display:flex;flex-direction:column;gap:var(--s5)}
+.card{display:block;text-decoration:none;color:var(--ink)}
+.media{position:relative;border-radius:var(--r-md);overflow:hidden;aspect-ratio:698/524;isolation:isolate}
+.media.tall{aspect-ratio:698/566}
+.media>.cover{position:absolute;inset:0;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card:hover .media>.cover{transform:scale(1.025)}
+.media .tags{position:absolute;top:var(--s2-5);right:var(--s2-5);display:flex;gap:var(--s1);z-index:2}
+.meta-t{margin-top:var(--s2);font:600 18px/25.2px var(--font-sans);letter-spacing:0}
+.meta-m{font:400 16px/22.4px var(--font-sans);color:var(--text-muted)}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+
+.media>video.cover,.media>img.cover{width:100%;height:100%;object-fit:cover;display:block;background:#eee}
+</style>
+<section class="wrap" id="work" aria-label="Selected work">
+  <div class="grid">
+    <div class="col">
+      <a class="card" href="#macroactive">
+        <div class="media"><video class="cover" autoplay muted loop playsinline preload="metadata" poster="media/macroactive.jpg" aria-hidden="true"><source src="media/macroactive.mp4" type="video/mp4"></video><div class="tags"><span class="tag o">Health &amp; Fitness</span><span class="tag o">SAAS</span></div></div>
+        <div class="meta-t">End-to-end solution for any fitness business</div>
+        <div class="meta-m">MacroActive, 2024</div>
+      </a>
+      <a class="card" href="#eventbook">
+        <div class="media"><video class="cover" autoplay muted loop playsinline preload="metadata" poster="media/eventbook.webp" aria-hidden="true"><source src="media/eventbook.mp4" type="video/mp4"></video>
+        <div class="tags"><span class="tag o">AI</span><span class="tag o">0-to-1</span></div></div>
+        <div class="meta-t">Schedule, plan and execute events with AI</div>
+        <div class="meta-m">EventBook, 2025</div>
+      </a>
+      <a class="card" href="#duo">
+        <div class="media"><video class="cover" autoplay muted loop playsinline preload="metadata" poster="media/duo.webp" aria-hidden="true"><source src="media/duo.mp4" type="video/mp4"></video>
+        <div class="tags"><span class="tag o">Health &amp; Fitness</span><span class="tag o">Concept</span></div></div>
+        <div class="meta-t">A digital fitness partner for workout, sleep and recover</div>
+        <div class="meta-m">Duo, 2026</div>
+      </a>
+    </div>
+    <div class="col">
+      <a class="card" href="#fitzky">
+        <div class="media tall"><video class="cover" autoplay muted loop playsinline preload="metadata" poster="media/fitzky.webp" aria-hidden="true"><source src="media/fitzky.mp4" type="video/mp4"></video>
+        <div class="tags"><span class="tag o">Health &amp; Fitness</span><span class="tag o">eCommerce</span></div></div>
+        <div class="meta-t">Single membership for fitness, shopping &amp; event booking</div>
+        <div class="meta-m">Fitzky, 2026</div>
+      </a>
+      <a class="card" href="#dome">
+        <div class="media"><video class="cover" autoplay muted loop playsinline preload="metadata" poster="media/dome.webp" aria-hidden="true"><source src="media/dome.mp4" type="video/mp4"></video><div class="tags"><span class="tag o">Real Estate</span><span class="tag o">0-to-1</span></div></div>
+        <div class="meta-t">Real estate investing, reimagined</div>
+        <div class="meta-m">Dome, 2025</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+.about{max-width:680px;margin:0 auto;padding:var(--s5) var(--s5) 0;padding-top:clamp(96px,11vw,160px)}
+.about p{margin:0 0 1.1em;font:500 clamp(24px,2.6vw,36px)/1.3 var(--font-sans);letter-spacing:-.8px;text-wrap:pretty}
+.xp{list-style:none;margin:clamp(40px,5vw,72px) 0 0;padding:0}
+.xp li{border-bottom:1px solid var(--surface-subtle)}
+.xp button{all:unset;box-sizing:border-box;width:100%;display:flex;gap:var(--s5);align-items:flex-start;padding:var(--s7) 0;cursor:pointer}
+.xp button:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:var(--r-md)}
+.logo{width:52px;height:52px;border-radius:var(--r-lg);flex:none;display:grid;place-items:center;color:#fff;font:800 15px/1 var(--font-sans);letter-spacing:-.5px;overflow:hidden}
+.xb{flex:1}
+.role{font:600 18px/23.4px var(--font-sans);letter-spacing:0}
+.co{font:400 16px/20.8px var(--font-sans);color:var(--text-secondary)}
+.xp .tags{display:flex;flex-wrap:wrap;gap:var(--s1);margin-top:var(--s2-5)}
+.chev{flex:none;margin-top:12px;transition:transform .25s}
+.xp li.open .chev{transform:rotate(180deg)}
+.panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}
+.xp li.open .panel{grid-template-rows:1fr}
+.panel>div{overflow:hidden}
+.panel p{margin:0 0 var(--s7) 72px;font:400 16px/22.4px var(--font-sans);color:var(--text-secondary);max-width:52ch}
+@media(max-width:520px){.panel p{margin-left:0}.xp button{gap:var(--s3)}}
+.outro{padding-top:clamp(64px,8vw,96px);padding-bottom:clamp(100px,12vw,180px)}
+</style>
+<section class="about" id="about">
+  <p>Hey I’m Sithum, a Digital Product Designer based in <mark>Auckland</mark> who thinks differently.</p>
+  <p>Over the past <mark>8 years</mark>, I’ve been exploring the space between <mark>people, technology, design &amp; AI.</mark></p>
+  <p>Below is a brief look at teams, products and responsibilities along the way.</p>
+
+  <ul class="xp" id="xp"></ul>
+
+  <div class="outro">
+    <p>Outside of work, I enjoy learning new things, exploring new dimensions of design, testing latest AI products and 🍔 burgers.</p>
+    <p>Currently, <mark>I am open to new roles</mark> and freelance projects.</p>
+  </div>
+</section>
+</main>
+
+<style>
+#case{padding-bottom:clamp(100px,12vw,180px)}
+.back{display:inline-flex;align-items:center;gap:6px;margin:clamp(24px,4vw,48px) 0 0 calc(var(--s3) * -1);padding:var(--s2) var(--s3);border-radius:var(--r-md);text-decoration:none;font:400 14px/16.8px var(--font-sans);letter-spacing:0;color:var(--text-secondary)}
+.back:hover{background:var(--surface-subtle);color:var(--ink)}
+.cs-head{padding:clamp(32px,5vw,64px) 0 clamp(32px,4vw,48px)}
+.cs-name{margin:0;font-family:var(--font-display);font-weight:800;font-size:clamp(56px,9.6vw,140px);line-height:.95;letter-spacing:-.035em}
+.cs-line{margin:var(--s5) 0 0;max-width:22ch;font:500 clamp(24px,2.6vw,36px)/1.3 var(--font-sans);letter-spacing:-.8px;text-wrap:balance}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s5);margin:clamp(32px,4vw,56px) 0 0;padding:0}
+.facts div{margin:0}
+.facts dt{font:400 14px/19.6px var(--font-sans);color:var(--text-muted);letter-spacing:0}
+.facts dd{margin:var(--s1) 0 0;font:600 16px/22.4px var(--font-sans);display:flex;flex-wrap:wrap;gap:var(--s1)}
+.facts dd.todo{color:var(--text-muted);font-weight:400}
+.cs-media{border-radius:var(--r-md);overflow:hidden;aspect-ratio:16/9;background:var(--surface-subtle)}
+.cs-media video,.cs-media img{width:100%;height:100%;object-fit:cover;display:block}
+.cs-body{max-width:680px;margin:0 auto;padding-top:clamp(64px,8vw,100px)}
+.cs-body section{margin-bottom:clamp(48px,6vw,72px)}
+.cs-body h2{margin:0 0 var(--s3);font:600 18px/25.2px var(--font-sans);letter-spacing:0}
+.cs-body p{margin:0 0 1em;font:400 18px/1.6 var(--font-sans);letter-spacing:-.2px;color:var(--text-secondary)}
+.cs-body .lead{font:500 clamp(22px,2.2vw,28px)/1.35 var(--font-sans);letter-spacing:-.6px;color:var(--ink)}
+.draft{display:inline-block;margin-bottom:var(--s7);font:400 13px/18px var(--font-sans);color:var(--text-muted)}
+.cs-still{border-radius:var(--r-md);overflow:hidden;margin:0 0 clamp(48px,6vw,72px)}
+.cs-still img{width:100%;display:block}
+.next{display:block;text-decoration:none;color:var(--ink);border-top:1px solid var(--surface-subtle);padding-top:var(--s10);margin-top:clamp(64px,8vw,100px)}
+.next small{font:400 14px/19.6px var(--font-sans);color:var(--text-muted)}
+.next strong{display:block;font-family:var(--font-display);font-weight:800;font-size:clamp(44px,7vw,96px);line-height:1;letter-spacing:-.035em;transition:color .2s}
+.next:hover strong{color:var(--accent)}
+@media(max-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<main id="case" class="wrap" hidden aria-live="polite"></main>
+
+
+<style>
+.foot{position:relative;background:var(--surface-inverse);color:var(--on-inverse);overflow:hidden;isolation:isolate}
+.foot::before{content:"";position:absolute;inset:auto -10% 0 -10%;height:62%;background:radial-gradient(70% 100% at 50% 100%,#2a63f0 0,rgba(25,81,212,.75) 30%,rgba(25,81,212,.25) 60%,transparent 85%);z-index:-1}
+.frow{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--s3);max-width:1200px;margin:0 auto;padding:var(--s10) var(--s5)}
+.frow small{font:400 14px/19.6px var(--font-sans);color:rgba(255,255,255,.6)}
+.frow nav{display:flex;flex-wrap:wrap;margin:0 calc(var(--s3) * -1)}
+.frow a{text-decoration:none;font:400 14px/16.8px var(--font-sans);letter-spacing:0;padding:var(--s2) var(--s3);border-radius:var(--r-md);transition:background .15s}
+.frow a:hover{background:rgba(255,255,255,.1)}
+.mark{margin:clamp(120px,16vw,240px) 0 0;text-align:center;font-family:var(--font-display);font-weight:800;font-size:clamp(44px,12.4vw,190px);line-height:.9;letter-spacing:-.035em;white-space:nowrap;color:transparent;background:linear-gradient(180deg,rgba(150,180,255,.25),rgba(120,160,255,.55));-webkit-background-clip:text;background-clip:text;transform:translateY(.12em)}
+</style>
+<footer class="foot">
+  <div class="frow">
+    <small>© 2026, Made with love &amp; lots of procrastination</small>
+    <nav aria-label="Elsewhere">
+      <a href="https://www.linkedin.com/" target="_blank" rel="noopener">Linkedin</a>
+      <a href="https://www.behance.net/" target="_blank" rel="noopener">Behance</a>
+      <a href="https://dribbble.com/" target="_blank" rel="noopener">Dribbble</a>
+      <a href="#" id="email">Email</a>
+      <a href="Sithum-Lahiru-Resume-2026.pdf" download="Sithum-Lahiru-Resume-2026.pdf" title="Download resume (PDF)">Resume</a>
+    </nav>
+  </div>
+  <p class="mark" aria-hidden="true">Sithum Lahiru</p>
+</footer>
+
+<script>
+{
+  const roles = [
+    {role:'Design Lead',co:'Type B Digital',tags:['2024-Present','Full Time','🇨🇦 Canada'],logo:'<span style="width:26px;height:26px;border-radius:6px;background:#fff;color:#0f3d36;display:grid;place-items:center;font-size:14px">B</span>',bg:'#0f3d36'},
+    {role:'Design Consultant',co:'InvoGuide',tags:['2024-2025','Contract','🇳🇿 New Zealand'],logo:'IVO',bg:'linear-gradient(135deg,#e01e3c,#1a1a1a 70%)'},
+    {role:'Senior Product Designer',co:'MacroActive',tags:['2021-2024','Full Time','🇳🇿 New Zealand'],logo:'<svg width="26" viewBox="0 0 64 64"><path d="M10 10c14 2 30 10 40 24-12-4-24-6-34-4 8 2 16 6 22 12-10-2-18-2-24 0 6 2 12 6 16 12C18 50 8 34 10 10z" fill="#fff"/></svg>',bg:'#3cc46e'},
+    {role:'Product Designer',co:'Data2Visual',tags:['2019-2021','Full Time','🇩🇪 Germany'],logo:'<span style="color:#121212">D2V</span>',bg:'#ffe500'},
+    {role:'Intern UX/UI Designer',co:'Ceyentra',tags:['2018-2019','Full Time','🇱🇰 Sri Lanka'],logo:'<svg width="24" viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z" fill="#fff" opacity=".9"/><path d="M12 7l4.5 2.5v5L12 17l-4.5-2.5" fill="none" stroke="#2f80ed" stroke-width="2"/></svg>',bg:'#2f80ed'}
+  ];
+  const chev = '<svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="#121212" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const xp = document.getElementById('xp');
+  xp.innerHTML = roles.map((r,i)=>`
+    <li>
+      <button aria-expanded="false" aria-controls="p${i}">
+        <span class="logo" style="background:${r.bg}" aria-hidden="true">${r.logo}</span>
+        <span class="xb"><span class="role" style="display:block">${r.role}</span><span class="co" style="display:block">${r.co}</span>
+          <span class="tags">${r.tags.map(t=>`<span class="tag n">${t}</span>`).join('')}</span></span>
+        ${chev}
+      </button>
+      <div class="panel" id="p${i}"><div><p>Add a short summary of your scope at ${r.co} — the team, the products, and what you owned.</p></div></div>
+    </li>`).join('');
+  xp.addEventListener('click', e=>{
+    const b = e.target.closest('button'); if(!b) return;
+    const li = b.parentElement, open = !li.classList.contains('open');
+    li.classList.toggle('open', open); b.setAttribute('aria-expanded', open);
+  });
+
+  // start the load sequence once the display font is ready (or after 1s)
+  if(document.documentElement.classList.contains('ld')){
+    const start=()=>{ if(start.done) return; start.done=true; requestAnimationFrame(()=>document.documentElement.classList.add('go')); };
+    (document.fonts&&document.fonts.ready||Promise.resolve()).then(start); setTimeout(start,1000);
+    // drop the intro hooks when finished so nothing lingers
+    setTimeout(()=>document.documentElement.classList.remove('ld','go'),3400);
+  }
+  // hero fades away (with a soft blur) as the work grid scrolls over it
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const hero=document.querySelector('.pin');
+    let queued=false, last=-1;
+    const paint=()=>{
+      queued=false;
+      if(hero.offsetParent===null) return;               // home view hidden
+      // 0 at the top of the page, 1 after scrolling ~70% of a screen
+      const p=Math.min(1,Math.max(0,scrollY/(innerHeight*.7)));
+      if(Math.abs(p-last)<.001) return; last=p;
+      const e=p*p*(3-2*p);                               // smoothstep for a soft start and finish
+      hero.style.opacity=(1-e).toFixed(3);
+      hero.style.filter=e>0?`blur(${(e*18).toFixed(2)}px)`:'';
+      hero.style.visibility=e>=.999?'hidden':'';
+      hero.style.willChange=e>0&&e<1?'opacity,filter':'';
+    };
+    // pin at its natural position (just below the header) so nothing shifts when it sticks
+    const navEl=document.querySelector('header.nav');
+    const setTop=()=>{ hero.style.top=navEl.offsetHeight+'px'; };
+    setTop(); addEventListener('resize',setTop);
+    const req=()=>{ if(!queued){ queued=true; requestAnimationFrame(paint); } };
+    addEventListener('scroll',req,{passive:true}); addEventListener('resize',req); addEventListener('hashchange',()=>{ last=-1; req(); });
+    paint();
+  }
+  // reveal the remaining work cards on scroll (cards 1 and 2 come in with the load sequence)
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window){
+    const later=[...document.querySelectorAll('#work .card')].filter(c=>c.previousElementSibling);
+    later.forEach(c=>c.classList.add('rv'));
+    const cardIO=new IntersectionObserver(entries=>{
+      let n=0;
+      entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.left-b.boundingClientRect.left).forEach(e=>{
+        e.target.style.transitionDelay=(n++*0.12)+'s';         // stagger cards arriving together
+        e.target.classList.add('in'); cardIO.unobserve(e.target);
+        setTimeout(()=>{ e.target.style.transitionDelay=''; e.target.style.willChange='auto'; },1800);
+      });
+    },{rootMargin:'0px 0px -12% 0px',threshold:0.08});
+    later.forEach(c=>cardIO.observe(c));
+  }
+  // custom cursor dot
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+    const dot=document.createElement('div'); dot.className='cdot'; dot.setAttribute('aria-hidden','true'); dot.innerHTML='<i></i>';
+    document.body.appendChild(dot); document.documentElement.classList.add('has-cdot');
+    const CLICK='a[href],button:not([disabled]),select,summary,label,[role=button],[onclick],.card,.th,input[type=checkbox],input[type=radio],input[type=submit]';
+    const smooth=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let x=-100,y=-100,cx=-100,cy=-100,raf=0;
+    const tick=()=>{ cx+=(x-cx)*.35; cy+=(y-cy)*.35;
+      if(Math.abs(x-cx)<.1&&Math.abs(y-cy)<.1){cx=x;cy=y;raf=0;} else raf=requestAnimationFrame(tick);
+      dot.style.transform=`translate3d(${cx}px,${cy}px,0)`; };
+    addEventListener('pointermove',e=>{
+      if(e.pointerType!=='mouse') return;
+      x=e.clientX; y=e.clientY;
+      if(!dot.classList.contains('on')){ cx=x; cy=y; dot.classList.add('on'); }
+      const t=e.target.closest?e.target:null;
+      dot.classList.toggle('big',!!(t&&t.closest(CLICK)));
+      dot.style.visibility = t&&t.closest('input:not([type=checkbox]):not([type=radio]),textarea') ? 'hidden' : '';
+      if(smooth){ if(!raf) raf=requestAnimationFrame(tick); } else { cx=x; cy=y; dot.style.transform=`translate3d(${x}px,${y}px,0)`; }
+    },{passive:true});
+    document.documentElement.addEventListener('pointerleave',()=>dot.classList.remove('on'));
+    addEventListener('blur',()=>dot.classList.remove('on'));
+    // in full screen only the full-screen element is drawn, so hand the native cursor back
+    document.addEventListener('fullscreenchange',()=>document.documentElement.classList.toggle('has-cdot',!document.fullscreenElement));
+  }
+  // Resume links: a plain download on a normal host; inside the Claude preview
+  // (which blocks plain downloads) hand the PDF over through its downloads capability
+  {
+    const RESUME='Sithum-Lahiru-Resume-2026.pdf';
+    let dl=null, pdf=null;
+    if(window.claude&&typeof window.claude.use==='function'){
+      window.claude.use('downloads').then(ns=>{
+        if(!ns) return; dl=ns;
+        fetch(RESUME).then(r=>r.ok?r.blob():null).then(b=>{ pdf=b; }).catch(()=>{});
+      }).catch(()=>{});
+    }
+    document.addEventListener('click',e=>{
+      const a=e.target.closest&&e.target.closest('a[download]'); if(!a||!dl) return;
+      e.preventDefault();
+      const go=b=>dl.save({filename:RESUME,data:b}).catch(()=>{});
+      if(pdf) go(pdf); else fetch(RESUME).then(r=>r.blob()).then(go).catch(()=>{});
+    });
+  }
+  // highlights sweep in as the about text scrolls into view
+  {
+    const marks=[...document.querySelectorAll('#about mark')];
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches && marks.length){
+      marks.forEach(m=>m.style.setProperty('--p',0));
+      let ticking=false;
+      const update=()=>{
+        ticking=false; const vh=innerHeight;
+        for(const m of marks){
+          const r=m.getBoundingClientRect(), y=r.top+r.height/2;
+          // starts at 85% down the viewport, full by 55%
+          const p=Math.min(1,Math.max(0,(vh*.85-y)/(vh*.30)));
+          m.style.setProperty('--p',p.toFixed(3));
+        }
+      };
+      addEventListener('scroll',()=>{ if(!ticking){ ticking=true; requestAnimationFrame(update); } },{passive:true});
+      addEventListener('resize',update); addEventListener('hashchange',()=>requestAnimationFrame(update));
+      update();
+    }
+  }
+  // rotating hero word — the one accent moment
+  const words = ['possibilities','experiences','products','possibilities'];
+  const w = document.getElementById('word');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i = 0;
+  if(still) document.querySelectorAll('video.cover').forEach(v=>{v.removeAttribute('autoplay');v.pause();});
+  if(!still) setInterval(()=>{
+    w.classList.add('out');
+    setTimeout(()=>{ i=(i+1)%(words.length-1); w.textContent=words[i]; w.classList.replace('out','pre'); void w.offsetWidth; w.classList.remove('pre'); },450);
+  },3600);
+
+  document.getElementById('email').addEventListener('click', e=>{ e.preventDefault(); });
+
+  // ---- case studies ----------------------------------------------------
+  // Edit the copy below. Fields left as null show as "Add …" on the page.
+  const D = 'Draft placeholder — replace with your case study.';
+  const projects = [
+    {slug:'macroactive', name:'MacroActive', year:'2024', line:'End-to-end solution for any fitness business', tags:['Health & Fitness','SAAS'], poster:'macroactive.jpg', role:'Senior Product Designer', platform:null},
+    {slug:'fitzky', name:'Fitzky', year:'2026', line:'Single membership for fitness, shopping & event booking', tags:['Health & Fitness','eCommerce'], poster:'fitzky.webp', role:null, platform:null},
+    {slug:'eventbook', name:'EventBook', year:'2025', line:'Schedule, plan and execute events with AI', tags:['AI','0-to-1'], poster:'eventbook.webp', role:null, platform:null},
+    {slug:'dome', name:'Dome', year:'2025', line:'Real estate investing, reimagined', tags:['Real Estate','0-to-1'], poster:'dome.webp', role:null, platform:null},
+    {slug:'duo', name:'Duo', year:'2026', line:'A digital fitness partner for workout, sleep and recover', tags:['Health & Fitness','Concept'], poster:'duo.webp', role:null, platform:null}
+  ].map(p=>({
+    overview: null, problem: null, approach: null, outcome: null, ...p
+  }));
+  const bySlug = Object.fromEntries(projects.map(p=>[p.slug,p]));
+  const esc = t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fact = (label,val)=>`<div><dt>${label}</dt><dd class="${val?'':'todo'}">${val||'Add '+label.toLowerCase()}</dd></div>`;
+  const sec = (title,text,fallback)=>`<section><h2>${title}</h2><p>${esc(text||fallback)}</p></section>`;
+
+  const home = document.getElementById('top'), cs = document.getElementById('case');
+  function renderCase(p){
+    const i = projects.indexOf(p), nx = projects[(i+1)%projects.length];
+    const draft = !(p.overview&&p.problem&&p.approach&&p.outcome);
+    cs.innerHTML = `
+      <a class="back" href="#work"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 4L6 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>All work</a>
+      <header class="cs-head">
+        <h1 class="cs-name">${esc(p.name)}</h1>
+        <p class="cs-line">${esc(p.line)}</p>
+        <dl class="facts">
+          ${fact('Role',p.role&&esc(p.role))}
+          ${fact('Year',esc(p.year))}
+          ${fact('Platform',p.platform&&esc(p.platform))}
+          <div><dt>Category</dt><dd>${p.tags.map(t=>`<span class="tag n">${esc(t)}</span>`).join('')}</dd></div>
+        </dl>
+      </header>
+      <div class="cs-media"><video autoplay muted loop playsinline preload="metadata" poster="media/${p.poster}" aria-label="${esc(p.name)} preview"><source src="media/${p.slug}.mp4" type="video/mp4"></video></div>
+      <div class="cs-body">
+        ${draft?`<span class="draft">${D}</span>`:''}
+        <section><p class="lead">${esc(p.overview||`${p.name}: ${p.line.toLowerCase()}. One or two sentences on what the product is, who it serves and what you were brought in to do.`)}</p></section>
+        ${sec('The problem',p.problem,'What was broken or missing, for whom, and how you knew. Ground it in research, data or a moment from users.')}
+        ${sec('Approach',p.approach,'The key decisions you made and why: flows you reworked, patterns you introduced, the trade-offs you argued for.')}
+        <figure class="cs-still" style="margin-inline:0"><img src="media/${p.poster}" alt="${esc(p.name)} key screen" loading="lazy"></figure>
+        ${sec('Outcome',p.outcome,'What shipped and what changed: metrics, adoption, feedback, or what you would do next.')}
+        <a class="next" href="#${nx.slug}"><small>Next project</small><strong>${esc(nx.name)}</strong></a>
+      </div>`;
+    if(still){ const v=cs.querySelector('video'); v.removeAttribute('autoplay'); v.pause(); }
+    document.title = `${p.name} — Sithum Lahiru`;
+  }
+  function route(){
+    const h = location.hash.slice(1), p = bySlug[h], away = home.hidden;
+    if(p){
+      home.hidden = true; cs.hidden = false; renderCase(p);
+      home.querySelectorAll('video').forEach(v=>v.pause());
+      window.scrollTo(0,0);
+    } else {
+      cs.hidden = true; cs.innerHTML = ''; home.hidden = false; document.title = 'Sithum Lahiru';
+      if(!still) home.querySelectorAll('video').forEach(v=>v.play().catch(()=>{}));
+      const t = h && document.getElementById(h);
+      if(t) t.scrollIntoView(); else if(away) window.scrollTo(0,0);
+    }
+  }
+  addEventListener('hashchange', route);
+  route();
+}
+</script>
+</body>
+</html>
