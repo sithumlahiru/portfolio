@@ -135,10 +135,11 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
 .media .tags{position:absolute;top:var(--s2-5);right:var(--s2-5);display:flex;gap:var(--s1);z-index:2}
 .meta-t{margin-top:var(--s2);font:600 18px/25.2px var(--font-sans);letter-spacing:0}
 .meta-m{font:400 16px/22.4px var(--font-sans);color:var(--text-muted)}
-@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr);gap:var(--s10)}.col{gap:var(--s10)}}
 /* grid starts leaning back in 3D (top edge recedes, lower part comes forward) and lies flat as you scroll */
 @media (prefers-reduced-motion:no-preference){
   .grid.tilt{transform:perspective(1100px) rotateX(calc(var(--tilt,0) * 1deg));transform-origin:50% 160px;will-change:transform}
+  .card.fold{transform:perspective(1100px) rotateX(calc(var(--fold,0) * 1deg))!important;transform-origin:50% 160px;will-change:transform}
 }
 
 .media>video.cover,.media>img.cover{width:100%;height:100%;object-fit:cover;display:block;background:#eee}
@@ -393,8 +394,32 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
     addEventListener('scroll',req,{passive:true}); addEventListener('resize',req); addEventListener('hashchange',()=>{ last=-1; req(); });
     paint();
   }
+  // mobile: each later card folds in the same way as it rises from the bottom of the screen (replaces the fade-up reveal)
+  const phone=matchMedia('(max-width:760px)').matches;
+  if(phone && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const cards=[...document.querySelectorAll('#work .card')].slice(1);
+    let queued=false, tops=[];
+    const docTop=el=>{ let y=0; for(let n=el;n;n=n.offsetParent) y+=n.offsetTop; return y; };   // ignores transforms, so no feedback
+    const measure=()=>{ tops=cards.map(docTop); };
+    const paint=()=>{
+      queued=false; const vh=innerHeight;
+      cards.forEach((c,i)=>{
+        const y=tops[i]-scrollY;                                         // card top in the viewport
+        const p=Math.min(1,Math.max(0,(vh-y)/(vh*.6)));                  // 0 entering at the bottom, 1 after rising 60% of a screen
+        const t=(1-p*p*(3-2*p))*24;
+        c.classList.toggle('fold',t>.01);
+        c.style.setProperty('--fold',t.toFixed(2));
+      });
+    };
+    const req=()=>{ if(!queued){ queued=true; requestAnimationFrame(paint); } };
+    addEventListener('scroll',req,{passive:true});
+    addEventListener('resize',()=>{ measure(); req(); });
+    addEventListener('load',()=>{ measure(); req(); });
+    if('ResizeObserver' in window) new ResizeObserver(()=>{ measure(); req(); }).observe(document.querySelector('#work .grid'));
+    measure(); paint();
+  }
   // reveal the remaining work cards on scroll (cards 1 and 2 come in with the load sequence)
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window){
+  if(!phone && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window){
     const later=[...document.querySelectorAll('#work .card')].filter(c=>c.previousElementSibling);
     later.forEach(c=>c.classList.add('rv'));
     const cardIO=new IntersectionObserver(entries=>{
