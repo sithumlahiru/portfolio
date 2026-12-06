@@ -107,6 +107,17 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
 .hero .word{display:inline-block;transition:opacity .7s var(--ease-out,ease),transform .9s var(--ease-out,ease),filter .7s var(--ease-out,ease)}
 .hero .word.out{opacity:0;transform:translate3d(0,-.18em,0);filter:blur(8px);transition-duration:.45s;transition-timing-function:cubic-bezier(.7,0,.84,0)}
 .hero .word.pre{opacity:0;transform:translate3d(0,.22em,0);filter:blur(8px);transition:none}
+/* a pointer glides in, clicks the word (selection box + ripple) and the word changes */
+.hero .l2{position:relative}
+.fc{position:absolute;left:0;top:0;width:28px;height:28px;pointer-events:none;opacity:0;z-index:2;will-change:transform,opacity}
+.fc svg{display:block;width:100%;height:100%;overflow:visible;transform-origin:6px 3px;transition:transform .14s cubic-bezier(.3,0,.3,1);filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}
+.fc.press svg{transform:scale(.8)}
+.fc i{position:absolute;left:-10px;top:-13px;width:32px;height:32px;border-radius:50%;border:2px solid var(--accent);opacity:0;transform:scale(.2)}
+.fc.ring i{animation:fcRing .6s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes fcRing{0%{opacity:.9;transform:scale(.2)}100%{opacity:0;transform:scale(1.6)}}
+.fsel{position:absolute;pointer-events:none;border:1.5px solid var(--accent);opacity:0;transition:opacity .2s,width .5s var(--ease-out,ease),left .5s var(--ease-out,ease)}
+.fsel b{position:absolute;width:7px;height:7px;background:#fff;border:1.5px solid var(--accent)}
+.fsel b:nth-child(1){left:-4.5px;top:-4.5px}.fsel b:nth-child(2){right:-4.5px;top:-4.5px}.fsel b:nth-child(3){left:-4.5px;bottom:-4.5px}.fsel b:nth-child(4){right:-4.5px;bottom:-4.5px}
 .intro{display:flex;justify-content:flex-end;padding-bottom:var(--s3)}
 /* scroll-over: hero + intro line stay pinned, blurs and fades while the work grid slides over it */
 @media (prefers-reduced-motion:no-preference){
@@ -512,10 +523,37 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let i = 0;
   if(still) document.querySelectorAll('video.cover').forEach(v=>{v.removeAttribute('autoplay');v.pause();});
-  if(!still) setInterval(()=>{
-    w.classList.add('out');
-    setTimeout(()=>{ i=(i+1)%(words.length-1); w.textContent=words[i]; w.classList.replace('out','pre'); void w.offsetWidth; w.classList.remove('pre'); },450);
-  },3600);
+  if(!still){
+    // a pointer glides in, clicks the word, the word swaps, the pointer drifts off
+    const l2 = w.parentElement;
+    const sel = document.createElement('span'); sel.className = 'fsel'; sel.setAttribute('aria-hidden','true'); sel.innerHTML = '<b></b><b></b><b></b><b></b>';
+    const fc = document.createElement('span'); fc.className = 'fc'; fc.setAttribute('aria-hidden','true');
+    fc.innerHTML = '<i></i><svg viewBox="0 0 24 24"><path d="M5.5 3.2v16.2l4.3-4.1 2.9 6.4 2.7-1.2-2.9-6.3 6-.3z" fill="#121212" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+    l2.append(sel, fc);
+    const wait = ms => new Promise(r=>setTimeout(r,ms));
+    const move = (x,y,ms,op) => { fc.style.transition = `transform ${ms}ms cubic-bezier(.22,1,.36,1), opacity ${Math.min(ms,300)}ms`; fc.style.transform = `translate3d(${x}px,${y}px,0)`; if(op!=null) fc.style.opacity = op; };
+    const frame = () => { const pad = 6; sel.style.left = (w.offsetLeft-pad)+'px'; sel.style.top = (w.offsetTop+w.offsetHeight*.08)+'px'; sel.style.width = (w.offsetWidth+pad*2)+'px'; sel.style.height = (w.offsetHeight*.92)+'px'; };
+    const cycle = async () => {
+      const W = l2.clientWidth;
+      const tx = w.offsetLeft + w.offsetWidth*.6, ty = w.offsetTop + w.offsetHeight*.55;
+      const sx = Math.min(W-30, tx + Math.max(90, w.offsetWidth*.5)), sy = ty + w.offsetHeight*.7;
+      fc.classList.remove('ring'); fc.style.transition = 'none'; fc.style.opacity = 0; fc.style.transform = `translate3d(${sx}px,${sy}px,0)`; void fc.offsetWidth;
+      move(tx, ty, 900, 1);
+      await wait(950);
+      fc.classList.add('press','ring');
+      sel.style.transition = 'none'; frame(); void sel.offsetWidth; sel.style.transition = ''; sel.style.opacity = 1;
+      await wait(150);
+      fc.classList.remove('press');
+      w.classList.add('out');
+      await wait(450);
+      i = (i+1) % (words.length-1); w.textContent = words[i]; w.classList.replace('out','pre'); void w.offsetWidth; w.classList.remove('pre');
+      frame();                                              // the selection box follows the new word's width
+      await wait(800);
+      move(Math.min(W-30, tx+70), ty+60, 700, 0);
+      sel.style.opacity = 0;
+    };
+    setTimeout(function loop(){ if(!document.hidden) cycle(); setTimeout(loop, 4600); }, 3600);
+  }
 
   document.getElementById('email').addEventListener('click', e=>{ e.preventDefault(); });
 
