@@ -209,7 +209,7 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
 .xp li{border-bottom:1px solid var(--surface-subtle)}
 .xp button{all:unset;box-sizing:border-box;width:100%;display:flex;gap:var(--s5);align-items:flex-start;padding:var(--s7) 0;cursor:pointer}
 .xp button:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:var(--r-md)}
-.logo{width:52px;height:52px;border-radius:var(--r-lg);flex:none;display:grid;place-items:center;color:#fff;font:800 15px/1 var(--font-sans);letter-spacing:-.5px;overflow:hidden}
+.logo{width:52px;height:52px;border-radius:var(--r-lg);flex:none;display:block;object-fit:cover;background:var(--surface-subtle)}
 .xb{flex:1}
 .role{font:600 18px/23.4px var(--font-sans);letter-spacing:0}
 .co{font:400 16px/20.8px var(--font-sans);color:var(--text-secondary)}
@@ -219,8 +219,9 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
 .panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}
 .xp li.open .panel{grid-template-rows:1fr}
 .panel>div{overflow:hidden}
-.panel p{margin:0 0 var(--s7) 72px;font:400 16px/22.4px var(--font-sans);color:var(--text-secondary);max-width:52ch}
-@media(max-width:520px){.panel p{margin-left:0}.xp button{gap:var(--s3)}}
+.panel .pts{margin:0 0 var(--s7) 72px;padding:0 0 0 1.1em;font:400 16px/22.4px var(--font-sans);color:var(--text-secondary);max-width:60ch}
+.xp .pts li{border:0;margin:0 0 var(--s2)}.xp .pts li:last-child{margin-bottom:0}.pts li::marker{color:var(--text-muted)}
+@media(max-width:520px){.panel .pts{margin-left:0}.xp button{gap:var(--s3)}}
 .outro{padding-top:clamp(64px,8vw,96px);padding-bottom:clamp(100px,12vw,180px)}
 </style>
 <section class="about" id="about">
@@ -322,23 +323,47 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
 <script>
 {
   const roles = [
-    {role:'Design Lead',co:'Type B Digital',tags:['2024-Present','Full Time','🇨🇦 Canada'],logo:'<span style="width:26px;height:26px;border-radius:6px;background:#fff;color:#0f3d36;display:grid;place-items:center;font-size:14px">B</span>',bg:'#0f3d36'},
-    {role:'Design Consultant',co:'InvoGuide',tags:['2024-2025','Contract','🇳🇿 New Zealand'],logo:'IVO',bg:'linear-gradient(135deg,#e01e3c,#1a1a1a 70%)'},
-    {role:'Senior Product Designer',co:'MacroActive',tags:['2021-2024','Full Time','🇳🇿 New Zealand'],logo:'<svg width="26" viewBox="0 0 64 64"><path d="M10 10c14 2 30 10 40 24-12-4-24-6-34-4 8 2 16 6 22 12-10-2-18-2-24 0 6 2 12 6 16 12C18 50 8 34 10 10z" fill="#fff"/></svg>',bg:'#3cc46e'},
-    {role:'Product Designer',co:'Data2Visual',tags:['2019-2021','Full Time','🇩🇪 Germany'],logo:'<span style="color:#121212">D2V</span>',bg:'#ffe500'},
-    {role:'Intern UX/UI Designer',co:'Ceyentra',tags:['2018-2019','Full Time','🇱🇰 Sri Lanka'],logo:'<svg width="24" viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z" fill="#fff" opacity=".9"/><path d="M12 7l4.5 2.5v5L12 17l-4.5-2.5" fill="none" stroke="#2f80ed" stroke-width="2"/></svg>',bg:'#2f80ed'}
+    {role:'Design Lead',co:'Type B Digital',tags:['2024-Present','Full Time','🇨🇦 Canada'],logo:'typeb.png',points:[
+      'Currently leading a team of 5 designers, end-to-end design for a high-net-worth portfolio management platform (web & mobile), driving product strategy from concept to execution.',
+      'Revamped 3 products using a unified, scalable design system, ensuring consistency and faster cross-product development within a time period of 2 months.',
+      'Built and scaled a high-performing design team, managing and mentoring a team of 6 designers across product and marketing.',
+      'Established and led a structured internship program, mentoring junior designers and improving overall team capability.',
+      'Mentored designers and improved design quality through structured feedback, design reviews, and decision-making frameworks.',
+      'Conducted in-depth UX audits for a real estate platform, identifying pain points and optimising user flows, leading to a 25% increase in user engagement.',
+      'Designed and developed an AI-powered event management platform from the ground up, enhancing workflows for event managers and vendors through automation and predictive insights.',
+      'Restructured the entire Figma workflow and streamlined designer-to-developer handoffs, improving collaboration efficiency and reducing development time with a systematic design system.']},
+    {role:'Design Consultant',co:'InvoGuide',tags:['2024-2025','Contract','🇳🇿 New Zealand'],logo:'invoguide.jpg',points:[
+      'Led end-to-end product design from 0→1, shaping the overall UX strategy and delivering a scalable, user-centric platform.',
+      'Defined and built a robust design system, ensuring consistency, scalability, and efficient developer handoffs.',
+      'Provided strategic product insights to identify and implement high-impact features, improving usability and overall product value.',
+      'Mentored and guided an associate designer, elevating design quality and enabling better design decision-making across the team.']},
+    {role:'Senior Product Designer',co:'MacroActive',tags:['2021-2024','Full Time','🇳🇿 New Zealand'],logo:'macroactive.png',points:[
+      'Built a comprehensive design system from scratch, optimising UI components to reduce Figma file size and improve load times by 30%, streamlining workflows between designers and developers.',
+      "Redesigned the main application's subscription flow, increasing user engagement and new sign-ups by 45%.",
+      'Developed a menstrual cycle tracking feature, leveraging user research to drive a 30% growth in female user engagement and crafting a user-friendly meal logging system, enabling flexible entries from a vast database or personal logs to enhance autonomy.',
+      'Innovated a couple-friendly meal planning feature, enhancing shared meal planning experiences.',
+      'Led the desktop web version redesign, applying UX methodologies to improve user retention by 40%.',
+      'Designed a lead-generating BMI tool, using user research insights to attract over 4.5K monthly users.']},
+    {role:'Product Designer',co:'Data2Visual',tags:['2019-2021','Full Time','🇩🇪 Germany'],logo:'data2visual.png',points:[
+      'Contributed to a pivotal project aimed at supporting individuals during their transgender journey, providing comprehensive assistance across legal, medical, and mental health domains.',
+      'Innovated a mobile application interface to seamlessly integrate with a human airbag device, enhancing user safety and device interoperability.',
+      'Enhanced operational efficiency by implementing industry standards in the design and development.']},
+    {role:'Intern UX/UI Designer',co:'Ceyentra',tags:['2018-2019','Full Time','🇱🇰 Sri Lanka'],logo:'ceyentra.png',points:[
+      'Designed solutions for multiple projects, including high-profile clients like Dialog Axiata and Union Assurance.',
+      'Engaged in all phases of design, from concept to final implementation, for a diverse range of digital products.',
+      'Contributed to team projects as an intern, gaining valuable experience in UI/UX design principles & practices.']}
   ];
   const chev = '<svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="#121212" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const xp = document.getElementById('xp');
   xp.innerHTML = roles.map((r,i)=>`
     <li>
       <button aria-expanded="false" aria-controls="p${i}">
-        <span class="logo" style="background:${r.bg}" aria-hidden="true">${r.logo}</span>
+        <img class="logo" src="media/logos/${r.logo}" width="52" height="52" alt="" loading="lazy" decoding="async">
         <span class="xb"><span class="role" style="display:block">${r.role}</span><span class="co" style="display:block">${r.co}</span>
           <span class="tags">${r.tags.map(t=>`<span class="tag n">${t}</span>`).join('')}</span></span>
         ${chev}
       </button>
-      <div class="panel" id="p${i}"><div><p>Add a short summary of your scope at ${r.co} — the team, the products, and what you owned.</p></div></div>
+      <div class="panel" id="p${i}"><div><ul class="pts">${r.points.map(t=>`<li>${t}</li>`).join('')}</ul></div></div>
     </li>`).join('');
   xp.addEventListener('click', e=>{
     const b = e.target.closest('button'); if(!b) return;
