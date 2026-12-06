@@ -540,13 +540,13 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
     const put = (x,y,o) => { cx = x; cy = y; fc.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`; if(o!=null) fc.style.opacity = o.toFixed(3); };
     const minJerk = t => t*t*t*(10 - 15*t + 6*t*t);
     const easeIn = t => t*t*(2.2*t - 1.2*t*t);              // slow lift-off, speeding up as it leaves
-    const glide = (x1,y1,ms,{bend=0,ease=minJerk,o0=null,o1=null}={}) => new Promise(res=>{
+    const glide = (x1,y1,ms,{bend=0,ease=minJerk,o0=null,o1=null,fade=[0,.62]}={}) => new Promise(res=>{
       const x0 = cx, y0 = cy, dx = x1-x0, dy = y1-y0;
       const kx = x0 + dx/2 - dy*bend, ky = y0 + dy/2 + dx*bend;   // control point, pushed sideways off the line
       const t0 = performance.now();
       const step = now => {
         const t = Math.min(1, (now-t0)/ms), e = ease(t), u = 1-e;
-        put(u*u*x0 + 2*u*e*kx + e*e*x1, u*u*y0 + 2*u*e*ky + e*e*y1, o0==null ? null : o0 + (o1-o0)*Math.min(1, t*1.6));
+        put(u*u*x0 + 2*u*e*kx + e*e*x1, u*u*y0 + 2*u*e*ky + e*e*y1, o0==null ? null : o0 + (o1-o0)*Math.min(1, Math.max(0, (t-fade[0])/(fade[1]-fade[0]))));
         t<1 ? requestAnimationFrame(step) : res();
       };
       requestAnimationFrame(step);
@@ -572,8 +572,8 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
       frame();                                              // the selection box follows the new word's width
       await wait(rnd(650,850));
       sel.style.opacity = 0;
-      // leave toward the left on a gentle arc, fading out before it gets far
-      await glide(tx - Math.max(160, w.offsetWidth*.7), ty + w.offsetHeight*rnd(.15,.35), 900, {bend:-rnd(.08,.14), ease:easeIn, o0:1, o1:0});
+      // leave toward the left on a gentle arc, staying visible a while before fading out
+      await glide(tx - Math.max(160, w.offsetWidth*.7), ty + w.offsetHeight*rnd(.15,.35), 900, {bend:-rnd(.08,.14), ease:easeIn, o0:1, o1:0, fade:[.45,1]});
     };
     setTimeout(function loop(){ if(!document.hidden) cycle(); setTimeout(loop, 4600); }, 3600);
   }
