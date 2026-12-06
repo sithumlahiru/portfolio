@@ -110,7 +110,7 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
 /* a pointer glides in, clicks the word (selection box + ripple) and the word changes */
 .hero .l2{position:relative}
 .fc{position:absolute;left:0;top:0;width:28px;height:28px;pointer-events:none;opacity:0;z-index:2;will-change:transform,opacity}
-.fc svg{display:block;width:100%;height:100%;overflow:visible;transform-origin:5px 4px;transition:transform .14s cubic-bezier(.3,0,.3,1);filter:drop-shadow(0 3px 6px rgba(0,0,0,.28))}
+.fc svg{display:block;width:100%;height:100%;overflow:visible;transform-origin:4.7px 3.5px;transition:transform .14s cubic-bezier(.3,0,.3,1);filter:drop-shadow(0 3px 6px rgba(0,0,0,.28))}
 .fc.press svg{transform:scale(.8)}
 .fc i{position:absolute;left:-12px;top:-13px;width:32px;height:32px;border-radius:50%;border:2px solid var(--accent);opacity:0;transform:scale(.2)}
 .fc.ring i{animation:fcRing .6s cubic-bezier(.16,1,.3,1) forwards}
@@ -528,7 +528,7 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
     const l2 = w.parentElement;
     const sel = document.createElement('span'); sel.className = 'fsel'; sel.setAttribute('aria-hidden','true'); sel.innerHTML = '<b></b><b></b><b></b><b></b>';
     const fc = document.createElement('span'); fc.className = 'fc'; fc.setAttribute('aria-hidden','true');
-    fc.innerHTML = '<i></i><svg viewBox="0 0 24 24"><defs><linearGradient id="fcg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3a3a"/><stop offset="1" stop-color="#0a0a0a"/></linearGradient></defs><path d="M4.6 4.2 20.4 10.3 12.7 12.7 10.3 20.4Z" fill="url(#fcg)" stroke="url(#fcg)" stroke-width="2.6" stroke-linejoin="round"/></svg>';
+    fc.innerHTML = '<i></i><svg viewBox="0 0 24 24"><path d="M4 3 21.6 13 13.2 15.5 7.9 22.3Z" fill="#333" stroke="#fff" stroke-width="3.4" stroke-linejoin="round" paint-order="stroke"/></svg>';
     l2.append(sel, fc);
     const wait = ms => new Promise(r=>setTimeout(r,ms));
     // hand-like motion: a curved path (quadratic bezier bowed off the straight line), minimum-jerk timing,
