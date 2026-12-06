@@ -523,6 +523,15 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let i = 0;
   if(still) document.querySelectorAll('video.cover').forEach(v=>{v.removeAttribute('autoplay');v.pause();});
+  else {
+    // phones can refuse muted autoplay (iOS Low Power Mode, Android data saver): ask again in code,
+    // and again on the first tap, which counts as a user gesture and lets playback start
+    const vids = [...document.querySelectorAll('video.cover')];
+    const kick = () => { if(document.getElementById('case').hidden) vids.forEach(v=>{ if(v.paused){ v.muted = true; v.play().catch(()=>{}); } }); };
+    kick(); addEventListener('load', kick);
+    const onTap = () => { kick(); if(vids.every(v=>!v.paused)){ removeEventListener('touchend', onTap); removeEventListener('click', onTap); } };
+    addEventListener('touchend', onTap, {passive:true}); addEventListener('click', onTap);
+  }
   if(!still){
     // a pointer glides in, clicks the word, the word swaps, the pointer drifts off
     const l2 = w.parentElement;
@@ -626,7 +635,7 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
       </div>
       </div>
       </div>`;
-    if(still){ const v=sheet.querySelector('video'); v.removeAttribute('autoplay'); v.pause(); }
+    { const v=sheet.querySelector('video'); if(still){ v.removeAttribute('autoplay'); v.pause(); } else { v.muted = true; v.play().catch(()=>{}); } }
     document.title = `${p.name} — Sithum Lahiru`;
     buildToc();
   }
