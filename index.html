@@ -225,10 +225,24 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
   background:var(--surface);color:var(--ink);border-radius:16px 16px 0 0;box-shadow:0 -12px 48px rgba(0,0,0,.25);outline:none;
   transform:translate3d(0,64px,0);transition:transform .7s var(--ease-out)}
 #case.open .cs-sheet{transform:none}
-.cs-bar{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;padding:var(--s3) 0;margin-right:calc(var(--s2) * -1);pointer-events:none}
-.cs-close{all:unset;pointer-events:auto;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:var(--s2) var(--s3);border-radius:999px;background:rgba(235,235,235,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:500 14px/16.8px var(--font-sans);color:#121212;transition:background .15s}
+/* header bar: project title (fades in as the big title scrolls under it, --bp 0→1) on the left, icon close on the right */
+.cs-bar{--bar-h:64px;position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);height:var(--bar-h);margin:0 calc(var(--s5) * -1);padding:0 var(--s5)}
+.cs-bar::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--surface-subtle);opacity:var(--bp,0)}
+.cs-bar-title{font-family:var(--font-display);font-weight:800;font-size:24px;line-height:1;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:var(--bp,0);transform:translate3d(0,calc((1 - var(--bp,0)) * 14px),0)}
+.cs-close{all:unset;flex:none;cursor:pointer;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(235,235,235,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#121212;transition:background .15s}
 .cs-close:hover{background:#dcdcdc}
 .cs-close:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* two columns: sticky table of contents on the left, the case study on the right */
+.cs-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:var(--s5);align-items:start}
+.cs-toc{position:sticky;top:calc(64px + var(--s7));padding-top:clamp(8px,2vw,24px)}
+.cs-toc-h{margin:0 0 var(--s3);font:400 14px/19.6px var(--font-sans);color:var(--text-muted);letter-spacing:0}
+.cs-toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--surface-subtle)}
+.cs-toc a{display:block;margin-left:-1px;padding:6px 0 6px var(--s3);border-left:2px solid transparent;text-decoration:none;font:400 14px/19.6px var(--font-sans);letter-spacing:0;color:var(--text-muted);transition:color .2s,border-color .2s}
+.cs-toc li.l3 a{padding-left:calc(var(--s3) + 14px);font-size:13px}
+.cs-toc a:hover{color:var(--ink)}
+.cs-toc a[aria-current="true"]{color:var(--ink);font-weight:600;border-left-color:var(--ink)}
+.cs-main h2,.cs-main h3{scroll-margin-top:calc(64px + var(--s5))}
+@media(max-width:900px){.cs-layout{grid-template-columns:minmax(0,1fr)}.cs-toc{display:none}}
 .cs-head{padding:clamp(8px,2vw,24px) 0 clamp(32px,4vw,48px)}
 .cs-name{margin:0;font-family:var(--font-display);font-weight:800;font-size:clamp(56px,9.6vw,140px);line-height:.95;letter-spacing:-.035em}
 .cs-line{margin:var(--s5) 0 0;max-width:22ch;font:500 clamp(24px,2.6vw,36px)/1.3 var(--font-sans);letter-spacing:-.8px;text-wrap:balance}
@@ -239,7 +253,8 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
 .facts dd.todo{color:var(--text-muted);font-weight:400}
 .cs-media{border-radius:var(--r-md);overflow:hidden;aspect-ratio:16/9;background:var(--surface-subtle)}
 .cs-media video,.cs-media img{width:100%;height:100%;object-fit:cover;display:block}
-.cs-body{max-width:680px;margin:0 auto;padding-top:clamp(64px,8vw,100px)}
+.cs-body{max-width:680px;margin:0;padding-top:clamp(64px,8vw,100px)}
+.cs-body h3{margin:var(--s7) 0 var(--s2);font:600 16px/22.4px var(--font-sans);letter-spacing:0}
 .cs-body section{margin-bottom:clamp(48px,6vw,72px)}
 .cs-body h2{margin:0 0 var(--s3);font:600 18px/25.2px var(--font-sans);letter-spacing:0}
 .cs-body p{margin:0 0 1em;font:400 18px/1.6 var(--font-sans);letter-spacing:-.2px;color:var(--text-secondary)}
@@ -489,7 +504,13 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
     const i = projects.indexOf(p), nx = projects[(i+1)%projects.length];
     const draft = !(p.overview&&p.problem&&p.approach&&p.outcome);
     sheet.innerHTML = `
-      <div class="cs-bar"><button class="cs-close" type="button" data-close aria-label="Close case study">Close<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
+      <div class="cs-bar">
+        <span class="cs-bar-title" aria-hidden="true">${esc(p.name)}</span>
+        <button class="cs-close" type="button" data-close aria-label="Close case study" title="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="cs-layout">
+      <nav class="cs-toc" aria-label="On this page"><p class="cs-toc-h">On this page</p><ol></ol></nav>
+      <div class="cs-main">
       <header class="cs-head">
         <h1 class="cs-name" id="cs-title">${esc(p.name)}</h1>
         <p class="cs-line">${esc(p.line)}</p>
@@ -503,16 +524,52 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
       <div class="cs-media"><video autoplay muted loop playsinline preload="metadata" poster="media/${p.poster}" aria-label="${esc(p.name)} preview"><source src="media/${p.slug}.mp4" type="video/mp4"></video></div>
       <div class="cs-body">
         ${draft?`<span class="draft">${D}</span>`:''}
-        <section><p class="lead">${esc(p.overview||`${p.name}: ${p.line.toLowerCase()}. One or two sentences on what the product is, who it serves and what you were brought in to do.`)}</p></section>
+        <section><h2>Overview</h2><p class="lead">${esc(p.overview||`${p.name}: ${p.line.toLowerCase()}. One or two sentences on what the product is, who it serves and what you were brought in to do.`)}</p></section>
         ${sec('The problem',p.problem,'What was broken or missing, for whom, and how you knew. Ground it in research, data or a moment from users.')}
         ${sec('Approach',p.approach,'The key decisions you made and why: flows you reworked, patterns you introduced, the trade-offs you argued for.')}
         <figure class="cs-still" style="margin-inline:0"><img src="media/${p.poster}" alt="${esc(p.name)} key screen" loading="lazy"></figure>
         ${sec('Outcome',p.outcome,'What shipped and what changed: metrics, adoption, feedback, or what you would do next.')}
         <a class="next" href="#${nx.slug}" data-next><small>Next project</small><strong>${esc(nx.name)}</strong></a>
+      </div>
+      </div>
       </div>`;
     if(still){ const v=sheet.querySelector('video'); v.removeAttribute('autoplay'); v.pause(); }
     document.title = `${p.name} — Sithum Lahiru`;
+    buildToc();
   }
+
+  // table of contents: every H2/H3 in the case study, with ids (never touching location.hash, which routes projects)
+  let tocLinks = [], tocHeads = [];
+  function buildToc(){
+    const used = new Set();
+    tocHeads = [...sheet.querySelectorAll('.cs-main h2, .cs-main h3')];
+    sheet.querySelector('.cs-toc ol').innerHTML = tocHeads.map(h=>{
+      let id = 'cs-' + h.textContent.toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+      while(used.has(id)) id += '-2';
+      used.add(id); h.id = id; h.tabIndex = -1;
+      return `<li class="${h.tagName==='H3'?'l3':'l2'}"><a href="#${id}" data-toc>${esc(h.textContent)}</a></li>`;
+    }).join('');
+    tocLinks = [...sheet.querySelectorAll('[data-toc]')];
+    paintCase();
+  }
+  // on overlay scroll: slide the project title into the header bar and mark the section being read
+  let caseQueued = false;
+  function paintCase(){
+    caseQueued = false;
+    const bar = sheet.querySelector('.cs-bar'), h1 = sheet.querySelector('#cs-title');
+    if(!bar || !h1) return;
+    const barBottom = bar.getBoundingClientRect().bottom, r = h1.getBoundingClientRect();
+    // 0 while the big title is fully below the bar, 1 once its lower part has passed under it
+    const p = Math.min(1, Math.max(0, (barBottom - (r.top + r.height*.25)) / (r.height*.6)));
+    bar.style.setProperty('--bp', p.toFixed(3));
+    let active = 0;
+    tocHeads.forEach((h,i)=>{ if(h.getBoundingClientRect().top - barBottom <= 48) active = i; });
+    // at the very bottom of the sheet the last section may never reach the top, so mark it then
+    if(cs.scrollTop + cs.clientHeight >= cs.scrollHeight - 4) active = tocHeads.length - 1;
+    tocLinks.forEach((a,i)=>a.setAttribute('aria-current', i===active ? 'true' : 'false'));
+  }
+  cs.addEventListener('scroll', ()=>{ if(!caseQueued){ caseQueued = true; requestAnimationFrame(paintCase); } }, {passive:true});
+  addEventListener('resize', ()=>{ if(!cs.hidden) paintCase(); });
 
   // open / close the overlay; everything behind it is made inert and the page scroll is locked (not reset)
   const rootEl = document.documentElement;
@@ -534,6 +591,7 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
       cs.classList.add('open');
     }
     cs.scrollTop = 0;
+    paintCase();                                            // now that it's on screen, set the bar and contents state
     sheet.focus({preventScroll:true});
   }
   function hideCase(){
@@ -558,7 +616,15 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
   cs.addEventListener('click', e=>{
     if(e.target === cs || e.target.closest('[data-close]')){ e.preventDefault(); closeCase(); return; }
     const nx = e.target.closest('[data-next]');                 // next project swaps content in place, no new history entry
-    if(nx){ e.preventDefault(); location.replace(nx.getAttribute('href')); }
+    if(nx){ e.preventDefault(); location.replace(nx.getAttribute('href')); return; }
+    const tl = e.target.closest('[data-toc]');                  // contents link: scroll the sheet, leave the URL alone
+    if(tl){
+      e.preventDefault();
+      const h = document.getElementById(tl.getAttribute('href').slice(1)); if(!h) return;
+      const barH = sheet.querySelector('.cs-bar').offsetHeight;
+      cs.scrollTo({top: h.getBoundingClientRect().top - cs.getBoundingClientRect().top + cs.scrollTop - barH - 20, behavior: still ? 'auto' : 'smooth'});
+      h.focus({preventScroll:true});
+    }
   });
   document.addEventListener('keydown', e=>{ if(e.key==='Escape' && isOpen) closeCase(); });
 
