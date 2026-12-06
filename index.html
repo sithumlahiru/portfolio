@@ -47,6 +47,16 @@ html.ld .hero .l1,html.ld .hero .l2{will-change:transform,opacity,filter}
 html.ld.go .nav{animation:inDown 1.2s var(--ease-out) both}
 html.ld.go .hero .l1{animation:inLeft 1.6s var(--ease-out) .25s both}
 html.ld.go .hero .l2{animation:inRight 1.6s var(--ease-out) .5s both}
+/* phones: the three headline words slide in from the left one after another */
+@media(max-width:600px){
+  html.ld .hero .l1,html.ld .hero .l2{opacity:1}
+  html.ld.go .hero .l1,html.ld.go .hero .l2{animation:none}
+  .hero .l1 .w{display:inline-block}
+  html.ld .hero .l1 .w,html.ld .hero .l2{opacity:0;will-change:transform,opacity,filter}
+  html.ld.go .hero .l1 .w:first-child{animation:inRight 1.3s var(--ease-out) .25s both}
+  html.ld.go .hero .l1 .w:last-child{animation:inRight 1.3s var(--ease-out) .42s both}
+  html.ld.go .hero .l2{animation:inRight 1.3s var(--ease-out) .59s both}
+}
 html.ld.go .intro .ln>span{animation:inUp 1.3s var(--ease-soft) .95s both}
 html.ld.go .intro .ln:nth-child(2)>span{animation-delay:1.07s}
 html.ld.go .grid .col:first-child>.card:first-child{animation:inRise 1.7s var(--ease-out) 1.15s both}
@@ -106,7 +116,7 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
 .intro p{margin:0;font:400 14px/19.6px var(--font-sans);letter-spacing:0;text-align:left}
 .intro a{color:var(--accent);text-decoration:none}
 .intro a:hover{text-decoration:underline}
-@media(max-width:600px){.hero .l1{text-align:left}.intro{justify-content:flex-start}}
+@media(max-width:600px){.pin{min-height:75vh}.hero .l1{text-align:left}.intro{justify-content:flex-start}}
 /* tablet and desktop: headline ~14.5% smaller than the phone scale above (10%, then another 5%) */
 @media(min-width:601px){.hero h1{font-size:clamp(52px,8.21vw,126px)}}
 </style>
@@ -114,7 +124,7 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
 <div class="pin">
 <section class="wrap hero">
   <h1 aria-label="curating digital possibilities">
-    <span class="l1" aria-hidden="true">curating digital</span>
+    <span class="l1" aria-hidden="true"><span class="w">curating</span> <span class="w">digital</span></span>
     <span class="l2" aria-hidden="true"><span class="word" id="word">possibilities</span></span>
   </h1>
 </section>
@@ -226,6 +236,8 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
   background:var(--surface);color:var(--ink);border-radius:16px 16px 0 0;box-shadow:0 -12px 48px rgba(0,0,0,.25);outline:none;
   transform:translate3d(0,64px,0);transition:transform .7s var(--ease-out)}
 #case.open .cs-sheet{transform:none}
+/* touch: a grab handle hints the sheet can be dragged down to close */
+@media(pointer:coarse){.cs-sheet::before{content:"";position:absolute;top:8px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:#c8c8c8;z-index:4}}
 /* header bar: project title (fades in as the big title scrolls under it, --bp 0→1) on the left, icon close on the right */
 .cs-bar{--bar-h:64px;position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);height:var(--bar-h);margin:0 calc(var(--gutter) * -1);padding:0 var(--gutter)}
 .cs-bar::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--surface-subtle);opacity:var(--bp,0)}
@@ -606,6 +618,7 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
     renderCase(p);
     if(!wasOpen){
       isOpen = true;
+      sheet.style.transform = ''; sheet.style.transition = '';
       lastFocus = document.activeElement;
       const sbw = innerWidth - rootEl.clientWidth;          // keep the page from shifting when its scrollbar goes away
       rootEl.style.overflow = 'hidden'; if(sbw>0) document.body.style.paddingRight = sbw+'px';
@@ -628,7 +641,7 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
     if(!still) home.querySelectorAll('video').forEach(v=>v.play().catch(()=>{}));
     if(lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
     hideTimer = setTimeout(()=>{
-      cs.hidden = true; sheet.innerHTML = '';
+      cs.hidden = true; sheet.innerHTML = ''; sheet.style.transform = ''; sheet.style.transition = '';
       rootEl.style.overflow = ''; document.body.style.paddingRight = '';
     }, still ? 0 : 420);
   }
@@ -652,6 +665,39 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
     }
   });
   document.addEventListener('keydown', e=>{ if(e.key==='Escape' && isOpen) closeCase(); });
+
+  // touch: drag the sheet down from the top of its scroll to close it, like a bottom sheet
+  let dragY0 = null, dragDy = 0, dragT0 = 0, dragging = false;
+  cs.addEventListener('touchstart', e=>{
+    if(!isOpen || e.touches.length>1 || cs.scrollTop>0){ dragY0 = null; return; }
+    dragY0 = e.touches[0].clientY; dragDy = 0; dragT0 = Date.now(); dragging = false;
+  }, {passive:true});
+  cs.addEventListener('touchmove', e=>{
+    if(dragY0===null) return;
+    const dy = e.touches[0].clientY - dragY0;
+    if(!dragging){
+      if(dy<=0 || cs.scrollTop>0){ dragY0 = null; return; }   // scrolling the content up: not a drag
+      dragging = true; sheet.style.transition = 'none';
+    }
+    e.preventDefault();
+    dragDy = Math.max(0, dy);
+    sheet.style.transform = `translate3d(0,${dragDy}px,0)`;
+  }, {passive:false});
+  const endDrag = ()=>{
+    if(!dragging){ dragY0 = null; return; }
+    const v = dragDy / Math.max(1, Date.now()-dragT0);        // px per ms
+    dragging = false; dragY0 = null;
+    if(dragDy > Math.min(160, innerHeight*.22) || (v > .6 && dragDy > 40)){
+      sheet.style.transition = 'transform .35s cubic-bezier(.3,0,.8,.15)';
+      sheet.style.transform = `translate3d(0,${innerHeight}px,0)`;
+      closeCase();
+    } else {
+      sheet.style.transition = 'transform .45s var(--ease-out)';
+      sheet.style.transform = '';
+    }
+  };
+  cs.addEventListener('touchend', endDrag);
+  cs.addEventListener('touchcancel', endDrag);
 
   function route(fromNav){
     const h = location.hash.slice(1), p = bySlug[h];
