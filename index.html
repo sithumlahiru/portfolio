@@ -110,13 +110,13 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
 /* a pointer glides in, clicks the word (selection box + ripple) and the word changes */
 .hero .l2{position:relative}
 .fc{position:absolute;left:0;top:0;width:28px;height:28px;pointer-events:none;opacity:0;z-index:2;will-change:transform,opacity}
-.fc svg{display:block;width:100%;height:100%;overflow:visible;transform-origin:6px 3px;transition:transform .14s cubic-bezier(.3,0,.3,1);filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}
+.fc svg{display:block;width:100%;height:100%;overflow:visible;transform-origin:5px 4px;transition:transform .14s cubic-bezier(.3,0,.3,1);filter:drop-shadow(0 4px 8px color-mix(in srgb,var(--fcc,#8b5cf6) 35%,transparent))}
 .fc.press svg{transform:scale(.8)}
-.fc i{position:absolute;left:-10px;top:-13px;width:32px;height:32px;border-radius:50%;border:2px solid var(--accent);opacity:0;transform:scale(.2)}
+.fc i{position:absolute;left:-12px;top:-13px;width:32px;height:32px;border-radius:50%;border:2px solid var(--fcc,var(--accent));opacity:0;transform:scale(.2)}
 .fc.ring i{animation:fcRing .6s cubic-bezier(.16,1,.3,1) forwards}
 @keyframes fcRing{0%{opacity:.9;transform:scale(.2)}100%{opacity:0;transform:scale(1.6)}}
-.fsel{position:absolute;pointer-events:none;border:1.5px solid var(--accent);opacity:0;transition:opacity .2s,width .5s var(--ease-out,ease),left .5s var(--ease-out,ease)}
-.fsel b{position:absolute;width:7px;height:7px;background:#fff;border:1.5px solid var(--accent)}
+.fsel{position:absolute;pointer-events:none;border:1.5px solid var(--fcc,var(--accent));opacity:0;transition:opacity .2s,width .5s var(--ease-out,ease),left .5s var(--ease-out,ease)}
+.fsel b{position:absolute;width:7px;height:7px;background:#fff;border:1.5px solid var(--fcc,var(--accent))}
 .fsel b:nth-child(1){left:-4.5px;top:-4.5px}.fsel b:nth-child(2){right:-4.5px;top:-4.5px}.fsel b:nth-child(3){left:-4.5px;bottom:-4.5px}.fsel b:nth-child(4){right:-4.5px;bottom:-4.5px}
 .intro{display:flex;justify-content:flex-end;padding-bottom:var(--s3)}
 /* scroll-over: hero + intro line stay pinned, blurs and fades while the work grid slides over it */
@@ -528,7 +528,10 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
     const l2 = w.parentElement;
     const sel = document.createElement('span'); sel.className = 'fsel'; sel.setAttribute('aria-hidden','true'); sel.innerHTML = '<b></b><b></b><b></b><b></b>';
     const fc = document.createElement('span'); fc.className = 'fc'; fc.setAttribute('aria-hidden','true');
-    fc.innerHTML = '<i></i><svg viewBox="0 0 24 24"><path d="M5.5 3.2v16.2l4.3-4.1 2.9 6.4 2.7-1.2-2.9-6.3 6-.3z" fill="#121212" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+    fc.innerHTML = '<i></i><svg viewBox="0 0 24 24"><defs><linearGradient id="fcg" x1="0" y1="0" x2="1" y2="1"><stop offset="0"/><stop offset="1"/></linearGradient></defs><path d="M4.6 4.2 20.4 10.3 12.7 12.7 10.3 20.4Z" fill="url(#fcg)" stroke="url(#fcg)" stroke-width="2.6" stroke-linejoin="round"/></svg>';
+    // four cursor colours, one per click: purple, blue, pink, orange (light → deep)
+    const hues = [['#b197fc','#7c4dff'],['#74c0fc','#2f7cf6'],['#ff8cc6','#ec3f8c'],['#ffb36b','#f76b15']];
+    const stops = fc.querySelectorAll('stop'); let hue = 0;
     l2.append(sel, fc);
     const wait = ms => new Promise(r=>setTimeout(r,ms));
     const move = (x,y,ms,op) => { fc.style.transition = `transform ${ms}ms cubic-bezier(.22,1,.36,1), opacity ${Math.min(ms,300)}ms`; fc.style.transform = `translate3d(${x}px,${y}px,0)`; if(op!=null) fc.style.opacity = op; };
@@ -537,6 +540,8 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
       const W = l2.clientWidth;
       const tx = w.offsetLeft + w.offsetWidth*.6, ty = w.offsetTop + w.offsetHeight*.55;
       const sx = Math.min(W-30, tx + Math.max(90, w.offsetWidth*.5)), sy = ty + w.offsetHeight*.7;
+      const [c1,c2] = hues[hue]; hue = (hue+1) % hues.length;
+      stops[0].setAttribute('stop-color',c1); stops[1].setAttribute('stop-color',c2); l2.style.setProperty('--fcc',c2);
       fc.classList.remove('ring'); fc.style.transition = 'none'; fc.style.opacity = 0; fc.style.transform = `translate3d(${sx}px,${sy}px,0)`; void fc.offsetWidth;
       move(tx, ty, 900, 1);
       await wait(950);
