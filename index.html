@@ -304,7 +304,7 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
 .frow nav{display:flex;flex-wrap:wrap;margin:0 calc(var(--s3) * -1)}
 .frow a{text-decoration:none;font:400 14px/16.8px var(--font-sans);letter-spacing:0;padding:var(--s2) var(--s3);border-radius:var(--r-md);transition:background .15s}
 .frow a:hover{background:rgba(255,255,255,.1)}
-.mark{margin:clamp(120px,16vw,240px) 0 0;text-align:center;font-family:var(--font-display);font-weight:800;font-size:clamp(44px,12.4vw,190px);line-height:.9;letter-spacing:-.035em;white-space:nowrap;color:transparent;background:linear-gradient(180deg,rgba(150,180,255,.25),rgba(120,160,255,.55));-webkit-background-clip:text;background-clip:text;transform:translateY(.12em)}
+.mark{margin:clamp(120px,16vw,240px) 0 0;padding:0 var(--gutter);text-align:center;font-family:var(--font-display);font-weight:800;font-size:calc((100vw - 40px) * .155);line-height:.9;letter-spacing:-.035em;white-space:nowrap;color:transparent;background:linear-gradient(180deg,rgba(150,180,255,.25),rgba(120,160,255,.55));-webkit-background-clip:text;background-clip:text;transform:translateY(.12em)}
 </style>
 <footer class="foot">
   <div class="frow">
@@ -317,7 +317,7 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
       <a href="Sithum-Lahiru-Resume-2026.pdf" download="Sithum-Lahiru-Resume-2026.pdf" title="Download resume (PDF)">Resume</a>
     </nav>
   </div>
-  <p class="mark" aria-hidden="true">Sithum Lahiru</p>
+  <p class="mark" aria-hidden="true"><span>Sithum Lahiru</span></p>
 </footer>
 
 <script>
@@ -371,6 +371,12 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
     li.classList.toggle('open', open); b.setAttribute('aria-expanded', open);
   });
 
+  // footer name: size the type so it spans the full width between the 20px gutters
+  {
+    const mark = document.querySelector('.foot .mark'), txt = mark.firstElementChild;
+    const fit = () => { mark.style.fontSize = '100px'; const avail = mark.clientWidth - parseFloat(getComputedStyle(mark).paddingLeft)*2; mark.style.fontSize = (100*avail/txt.getBoundingClientRect().width)+'px'; };
+    fit(); addEventListener('resize', fit); if(document.fonts) document.fonts.ready.then(fit);
+  }
   // start the load sequence once the display font is ready (or after 1s)
   if(document.documentElement.classList.contains('ld')){
     const start=()=>{ if(start.done) return; start.done=true; requestAnimationFrame(()=>document.documentElement.classList.add('go')); };
