@@ -534,12 +534,12 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
     const stops = fc.querySelectorAll('stop'); let hue = 0;
     l2.append(sel, fc);
     const wait = ms => new Promise(r=>setTimeout(r,ms));
-    const move = (x,y,ms,op) => { fc.style.transition = `transform ${ms}ms cubic-bezier(.22,1,.36,1), opacity ${Math.min(ms,300)}ms`; fc.style.transform = `translate3d(${x}px,${y}px,0)`; if(op!=null) fc.style.opacity = op; };
+    const move = (x,y,ms,op) => { fc.style.transition = `transform ${ms}ms cubic-bezier(.22,1,.36,1), opacity ${op===0 ? ms*.8 : Math.min(ms,300)}ms`; fc.style.transform = `translate3d(${x}px,${y}px,0)`; if(op!=null) fc.style.opacity = op; };
     const frame = () => { const pad = 6; sel.style.left = (w.offsetLeft-pad)+'px'; sel.style.top = (w.offsetTop+w.offsetHeight*.08)+'px'; sel.style.width = (w.offsetWidth+pad*2)+'px'; sel.style.height = (w.offsetHeight*.92)+'px'; };
     const cycle = async () => {
       const W = l2.clientWidth;
       const tx = w.offsetLeft + w.offsetWidth*.6, ty = w.offsetTop + w.offsetHeight*.55;
-      const sx = Math.min(W-30, tx + Math.max(90, w.offsetWidth*.5)), sy = ty + w.offsetHeight*.7;
+      const sx = Math.min(W-30, tx + Math.max(180, W*.3)), sy = ty + w.offsetHeight*.35;   // enter from the right
       const [c1,c2] = hues[hue]; hue = (hue+1) % hues.length;
       stops[0].setAttribute('stop-color',c1); stops[1].setAttribute('stop-color',c2); l2.style.setProperty('--fcc',c2);
       fc.classList.remove('ring'); fc.style.transition = 'none'; fc.style.opacity = 0; fc.style.transform = `translate3d(${sx}px,${sy}px,0)`; void fc.offsetWidth;
@@ -554,7 +554,7 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
       i = (i+1) % (words.length-1); w.textContent = words[i]; w.classList.replace('out','pre'); void w.offsetWidth; w.classList.remove('pre');
       frame();                                              // the selection box follows the new word's width
       await wait(800);
-      move(Math.min(W-30, tx+70), ty+60, 700, 0);
+      move(tx - Math.max(160, w.offsetWidth*.7), ty + w.offsetHeight*.3, 900, 0);   // leave toward the left, fading out on the way
       sel.style.opacity = 0;
     };
     setTimeout(function loop(){ if(!document.hidden) cycle(); setTimeout(loop, 4600); }, 3600);
