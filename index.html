@@ -534,17 +534,38 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
     const stops = fc.querySelectorAll('stop'); let hue = 0;
     l2.append(sel, fc);
     const wait = ms => new Promise(r=>setTimeout(r,ms));
-    const move = (x,y,ms,op) => { fc.style.transition = `transform ${ms}ms cubic-bezier(.22,1,.36,1), opacity ${op===0 ? ms*.8 : Math.min(ms,300)}ms`; fc.style.transform = `translate3d(${x}px,${y}px,0)`; if(op!=null) fc.style.opacity = op; };
+    // hand-like motion: a curved path (quadratic bezier bowed off the straight line), minimum-jerk timing,
+    // a small overshoot that settles back, a beat of hover before the click, then an accelerating exit
+    let cx = 0, cy = 0;
+    const put = (x,y,o) => { cx = x; cy = y; fc.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`; if(o!=null) fc.style.opacity = o.toFixed(3); };
+    const minJerk = t => t*t*t*(10 - 15*t + 6*t*t);
+    const easeIn = t => t*t*(2.2*t - 1.2*t*t);              // slow lift-off, speeding up as it leaves
+    const easeOut = t => 1 - Math.pow(1-t, 3);
+    const glide = (x1,y1,ms,{bend=0,ease=minJerk,o0=null,o1=null}={}) => new Promise(res=>{
+      const x0 = cx, y0 = cy, dx = x1-x0, dy = y1-y0;
+      const kx = x0 + dx/2 - dy*bend, ky = y0 + dy/2 + dx*bend;   // control point, pushed sideways off the line
+      const t0 = performance.now();
+      const step = now => {
+        const t = Math.min(1, (now-t0)/ms), e = ease(t), u = 1-e;
+        put(u*u*x0 + 2*u*e*kx + e*e*x1, u*u*y0 + 2*u*e*ky + e*e*y1, o0==null ? null : o0 + (o1-o0)*Math.min(1, t*1.6));
+        t<1 ? requestAnimationFrame(step) : res();
+      };
+      requestAnimationFrame(step);
+    });
+    const rnd = (a,b) => a + Math.random()*(b-a);
     const frame = () => { const pad = 6; sel.style.left = (w.offsetLeft-pad)+'px'; sel.style.top = (w.offsetTop+w.offsetHeight*.08)+'px'; sel.style.width = (w.offsetWidth+pad*2)+'px'; sel.style.height = (w.offsetHeight*.92)+'px'; };
     const cycle = async () => {
       const W = l2.clientWidth;
-      const tx = w.offsetLeft + w.offsetWidth*.6, ty = w.offsetTop + w.offsetHeight*.55;
-      const sx = Math.min(W-30, tx + Math.max(180, W*.3)), sy = ty + w.offsetHeight*.35;   // enter from the right
+      const tx = w.offsetLeft + w.offsetWidth*rnd(.5,.68), ty = w.offsetTop + w.offsetHeight*rnd(.48,.6);
+      const sx = Math.min(W-30, tx + Math.max(180, W*.3)), sy = ty + w.offsetHeight*rnd(.25,.45);   // enter from the right
       const [c1,c2] = hues[hue]; hue = (hue+1) % hues.length;
       stops[0].setAttribute('stop-color',c1); stops[1].setAttribute('stop-color',c2); l2.style.setProperty('--fcc',c2);
-      fc.classList.remove('ring'); fc.style.transition = 'none'; fc.style.opacity = 0; fc.style.transform = `translate3d(${sx}px,${sy}px,0)`; void fc.offsetWidth;
-      move(tx, ty, 900, 1);
-      await wait(950);
+      fc.classList.remove('ring'); put(sx, sy, 0);
+      // approach: aim a few px past the word, then settle back onto it
+      const len = Math.hypot(tx-sx, ty-sy) || 1, ox = (tx-sx)/len*rnd(5,9), oy = (ty-sy)/len*rnd(5,9);
+      await glide(tx+ox, ty+oy, rnd(950,1150), {bend:rnd(.12,.2), o0:0, o1:1});
+      await glide(tx, ty, 220, {ease:easeOut});
+      await wait(rnd(140,220));                              // a beat of hover before clicking
       fc.classList.add('press','ring');
       sel.style.transition = 'none'; frame(); void sel.offsetWidth; sel.style.transition = ''; sel.style.opacity = 1;
       await wait(150);
@@ -553,9 +574,10 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
       await wait(450);
       i = (i+1) % (words.length-1); w.textContent = words[i]; w.classList.replace('out','pre'); void w.offsetWidth; w.classList.remove('pre');
       frame();                                              // the selection box follows the new word's width
-      await wait(800);
-      move(tx - Math.max(160, w.offsetWidth*.7), ty + w.offsetHeight*.3, 900, 0);   // leave toward the left, fading out on the way
+      await wait(rnd(650,850));
       sel.style.opacity = 0;
+      // leave toward the left on a gentle arc, fading out before it gets far
+      await glide(tx - Math.max(160, w.offsetWidth*.7), ty + w.offsetHeight*rnd(.15,.35), 900, {bend:-rnd(.08,.14), ease:easeIn, o0:1, o1:0});
     };
     setTimeout(function loop(){ if(!document.hidden) cycle(); setTimeout(loop, 4600); }, 3600);
   }
