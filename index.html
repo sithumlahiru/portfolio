@@ -318,10 +318,17 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
 .draft{display:inline-block;margin-bottom:var(--s7);font:400 13px/18px var(--font-sans);color:var(--text-muted)}
 .cs-still{border-radius:var(--r-md);overflow:hidden;margin:0 0 clamp(48px,6vw,72px)}
 .cs-still img{width:100%;display:block}
-.next{display:block;text-decoration:none;color:var(--ink);border-top:1px solid var(--surface-subtle);padding-top:var(--s10);margin-top:clamp(64px,8vw,100px)}
-.next small{font:400 14px/19.6px var(--font-sans);color:var(--text-muted)}
-.next strong{display:block;font-family:var(--font-display);font-weight:800;font-size:clamp(44px,7vw,96px);line-height:1;letter-spacing:-.035em;transition:color .2s}
-.next:hover strong{color:var(--accent)}
+.next{border-top:1px solid var(--surface-subtle);padding-top:var(--s10);margin-top:clamp(64px,8vw,100px)}
+.next-h{margin:0 0 var(--s5);font:400 14px/19.6px var(--font-sans);color:var(--text-muted);letter-spacing:0}
+.next-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5)}
+/* next-project cards: thumbnail with the project name in front of it */
+.ncard{position:relative;display:block;aspect-ratio:4/3;border-radius:var(--r-md);overflow:hidden;background:var(--surface-subtle);color:#fff;text-decoration:none;isolation:isolate}
+.ncard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease-out)}
+.ncard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.6));z-index:0}
+.ncard-name{position:absolute;left:var(--s5);right:var(--s5);bottom:var(--s5);z-index:1;font-family:var(--font-display);font-weight:800;font-size:clamp(22px,3.2vw,44px);line-height:1;letter-spacing:-.025em;text-shadow:0 1px 12px rgba(0,0,0,.25)}
+.ncard:hover img{transform:scale(1.04)}
+.ncard:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:520px){.next-grid{gap:var(--s3)}.ncard-name{left:var(--s3);right:var(--s3);bottom:var(--s3)}}
 @media(max-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <div id="case" hidden role="dialog" aria-modal="true" aria-labelledby="cs-title"><div class="cs-sheet" tabindex="-1"></div></div>
@@ -675,7 +682,7 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
 
   const home = document.getElementById('top'), cs = document.getElementById('case'), sheet = cs.querySelector('.cs-sheet');
   function renderCase(p){
-    const i = projects.indexOf(p), nx = projects[(i+1)%projects.length];
+    const i = projects.indexOf(p), nexts = [1,2].map(k=>projects[(i+k)%projects.length]);
     const draft = !(p.overview&&p.problem&&p.approach&&p.outcome);
     sheet.innerHTML = `
       <div class="cs-bar">
@@ -712,7 +719,8 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
         ? `<figure><video autoplay muted loop playsinline preload="metadata" aria-label="${esc(p.name)} visual"><source src="media/${esc(f)}"></video></figure>`
         : `<figure><img src="media/${esc(f)}" alt="${esc(p.name)} visual" loading="lazy" decoding="async"></figure>`).join('')}</div>
       ${p.visuals.length?'':`<span class="draft cs-gallery-empty">Add images and videos to <code>visuals</code> for ${esc(p.name)} and they show here.</span>`}
-      <a class="next" href="#${nx.slug}" data-next><small>Next project</small><strong>${esc(nx.name)}</strong></a>
+      <nav class="next" aria-label="Next projects"><p class="next-h">Next projects</p><div class="next-grid">${nexts.map(n=>
+        `<a class="ncard" href="#${n.slug}" data-next><img src="media/${n.poster}" alt="" loading="lazy" decoding="async"><span class="ncard-name">${esc(n.name)}</span></a>`).join('')}</div></nav>
       </div>
       </div>`;
     sheet.querySelectorAll('video').forEach(v=>{ if(still){ v.removeAttribute('autoplay'); v.pause(); } else { v.muted = true; v.play().catch(()=>{}); } });
