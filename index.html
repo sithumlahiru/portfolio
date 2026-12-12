@@ -254,8 +254,8 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
 .cs-bar{--bar-h:64px;position:sticky;top:0;z-index:3;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);align-items:center;gap:var(--s5);height:var(--bar-h);margin:0 calc(var(--gutter) * -1);padding:0 var(--gutter)}
 .cs-bar::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--surface-subtle);opacity:var(--bp,0)}
 .cs-bar-title{font-family:var(--font-display);font-weight:800;font-size:24px;line-height:1;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:var(--bp,0);transform:translate3d(0,calc((1 - var(--bp,0)) * 14px),0)}
-.cs-close{all:unset;flex:none;cursor:pointer;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(235,235,235,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#121212;transition:background .15s}
-.cs-close:hover{background:#dcdcdc}
+.cs-close{all:unset;flex:none;cursor:pointer;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:transparent;color:#121212;transition:background .15s}
+.cs-close:hover{background:#ebebeb}
 /* view switch in the header bar: In-depth (text + visuals) / Visuals (images and videos only) */
 .cs-bar-r{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-width:0}
 .cs-tabs{position:relative;display:inline-flex;padding:3px;border-radius:999px;background:rgba(235,235,235,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
@@ -689,7 +689,7 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
         <div class="cs-bar-r">
         <div class="cs-tabs-wrap"><div class="cs-tabs" role="group" aria-label="View"><button type="button" data-view="deep" aria-pressed="true">In-depth</button><button type="button" data-view="visuals" aria-pressed="false">Visuals</button></div>
         ${tipSeen?'':`<div class="cs-tip" role="note"><p><strong>Two ways to view</strong>In-depth tells the full story. Visuals shows only the images and videos.</p><button type="button" data-tip-ok>Got it</button></div>`}</div>
-        <button class="cs-close" type="button" data-close aria-label="Close case study" title="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+        <button class="cs-close" type="button" data-close aria-label="Close case study" title="Close"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></button>
         </div>
       </div>
       <div class="cs-layout">
