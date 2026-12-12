@@ -259,13 +259,24 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
 /* view switch in the header bar: In-depth (text + visuals) / Visuals (images and videos only) */
 .cs-bar-r{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-width:0}
 .cs-tabs{position:relative;display:inline-flex;padding:3px;border-radius:999px;background:rgba(235,235,235,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.cs-tabs::before{content:"";position:absolute;top:3px;bottom:3px;left:0;width:var(--tw,0);transform:translate3d(var(--tx,0),0,0);border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04);transition:transform .35s var(--ease-out),width .35s var(--ease-out)}
+.cs-tabs::before{content:"";position:absolute;top:3px;bottom:3px;left:0;width:var(--tw,0);transform:translate3d(var(--tx,0),0,0);border-radius:999px;background:#121212;box-shadow:0 2px 6px rgba(0,0,0,.18);transition:transform .35s var(--ease-out),width .35s var(--ease-out)}
 .cs-tabs.nt::before{transition:none}
-.cs-tabs button{all:unset;position:relative;z-index:1;cursor:pointer;padding:7px 16px;border-radius:999px;font:500 14px/18px var(--font-sans);letter-spacing:0;color:var(--text-secondary);white-space:nowrap;transition:color .2s}
+.cs-tabs button{all:unset;position:relative;z-index:1;cursor:pointer;padding:7px 16px;border-radius:999px;font:500 14px/18px var(--font-sans);letter-spacing:0;color:var(--text-secondary);white-space:nowrap;transition:color .25s}
 .cs-tabs button:hover{color:var(--ink)}
-.cs-tabs button[aria-pressed="true"]{color:var(--ink)}
+.cs-tabs button[aria-pressed="true"],.cs-tabs button[aria-pressed="true"]:hover{color:#fff}
 .cs-tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-@media(max-width:900px){.cs-bar{grid-template-columns:minmax(0,1fr) auto;gap:var(--s3)}.cs-tabs button{padding:7px 12px}}
+.cs-tabs-wrap{position:relative;display:inline-flex}
+/* first-visit hint pointing at the view switch */
+.cs-tip{position:absolute;top:calc(100% + 12px);left:0;z-index:5;width:max-content;max-width:min(300px,calc(100vw - 40px));padding:14px 16px;border-radius:14px;background:#121212;color:#fff;box-shadow:0 12px 32px rgba(0,0,0,.25);opacity:0;transform:translate3d(0,-6px,0);pointer-events:none;transition:opacity .3s var(--ease-out),transform .45s var(--ease-out)}
+.cs-tip.show{opacity:1;transform:none;pointer-events:auto}
+.cs-tip::before{content:"";position:absolute;top:-6px;left:28px;width:12px;height:12px;background:#121212;border-radius:2px;transform:rotate(45deg)}
+.cs-tip p{margin:0;font:400 14px/20px var(--font-sans);letter-spacing:0;color:rgba(255,255,255,.75)}
+.cs-tip strong{display:block;margin-bottom:2px;font-weight:600;color:#fff}
+.cs-tip button{all:unset;cursor:pointer;margin-top:12px;padding:6px 12px;border-radius:999px;background:#fff;color:#121212;font:600 13px/16px var(--font-sans);letter-spacing:0}
+.cs-tip button:hover{background:#e6e6e6}
+.cs-tip button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:900px){.cs-bar{grid-template-columns:minmax(0,1fr) auto;gap:var(--s3)}.cs-tabs button{padding:7px 12px}
+  .cs-tip{left:auto;right:-52px}.cs-tip::before{left:auto;right:150px}}
 .cs-close:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 /* two columns: sticky table of contents on the left, the case study on the right */
 .cs-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:var(--s5);align-items:start}
@@ -670,7 +681,8 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
       <div class="cs-bar">
         <span class="cs-bar-title" aria-hidden="true">${esc(p.name)}</span>
         <div class="cs-bar-r">
-        <div class="cs-tabs" role="group" aria-label="View"><button type="button" data-view="deep" aria-pressed="true">In-depth</button><button type="button" data-view="visuals" aria-pressed="false">Visuals</button></div>
+        <div class="cs-tabs-wrap"><div class="cs-tabs" role="group" aria-label="View"><button type="button" data-view="deep" aria-pressed="true">In-depth</button><button type="button" data-view="visuals" aria-pressed="false">Visuals</button></div>
+        ${tipSeen?'':`<div class="cs-tip" role="note"><p><strong>Two ways to view</strong>In-depth tells the full story. Visuals shows only the images and videos.</p><button type="button" data-tip-ok>Got it</button></div>`}</div>
         <button class="cs-close" type="button" data-close aria-label="Close case study" title="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
         </div>
       </div>
@@ -709,6 +721,18 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
     buildToc();
   }
 
+  // first visit: a hint under the view switch, shown once and remembered after it's dismissed
+  let tipSeen = false, tipTimer = 0;
+  try{ tipSeen = localStorage.getItem('csTipSeen')==='1'; }catch(e){}
+  function showTip(){ const t = sheet.querySelector('.cs-tip'); if(!t) return; clearTimeout(tipTimer); tipTimer = setTimeout(()=>t.classList.add('show'), still ? 0 : 900); }
+  function dismissTip(){
+    clearTimeout(tipTimer);
+    const t = sheet.querySelector('.cs-tip');
+    if(!t) return;
+    const wasShown = t.classList.contains('show');
+    t.classList.remove('show'); setTimeout(()=>t.remove(), 350);
+    if(wasShown){ tipSeen = true; try{ localStorage.setItem('csTipSeen','1'); }catch(e){} }
+  }
   // view switch: In-depth (everything) or Visuals (images and videos only); remembered between projects and visits
   let view = 'deep';
   try{ if(localStorage.getItem('csView')==='visuals') view = 'visuals'; }catch(e){}
@@ -791,12 +815,14 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
     }
     cs.scrollTop = 0;
     placeThumb();                                           // needs layout, so only once the sheet is showing
+    showTip();
     paintCase();                                            // now that it's on screen, set the bar and contents state
     sheet.focus({preventScroll:true});
   }
   function hideCase(){
     if(!isOpen) return;
     isOpen = false;
+    dismissTip();
     cs.classList.remove('open');
     behind.forEach(el=>el.inert = false);
     document.title = 'Sithum Lahiru';
@@ -815,8 +841,9 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
   }
   cs.addEventListener('click', e=>{
     if(e.target === cs || e.target.closest('[data-close]')){ e.preventDefault(); closeCase(); return; }
+    if(e.target.closest('[data-tip-ok]')){ dismissTip(); return; }
     const vb = e.target.closest('[data-view]');                  // In-depth / Visuals switch
-    if(vb){ if(vb.dataset.view !== view) setView(vb.dataset.view, true); return; }
+    if(vb){ dismissTip(); if(vb.dataset.view !== view) setView(vb.dataset.view, true); return; }
     const nx = e.target.closest('[data-next]');                 // next project swaps content in place, no new history entry
     if(nx){ e.preventDefault(); location.replace(nx.getAttribute('href')); return; }
     const tl = e.target.closest('[data-toc]');                  // contents link: scroll the sheet, leave the URL alone
