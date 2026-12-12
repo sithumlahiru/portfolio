@@ -866,7 +866,48 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
       h.focus({preventScroll:true});
     }
   });
-  document.addEventListener('keydown', e=>{ if(e.key==='Escape' && isOpen) closeCase(); });
+  // keyboard shortcuts, site-wide:
+  //   w work · r resume · ⌘/Ctrl+1…n open case study n (plain 1…n too, since browsers keep ⌘1–9 for tabs)
+  //   in a case study: Esc close · ←/→ previous/next · c In-depth · v Visuals
+  const goTo = slug => { if(isOpen) location.replace('#'+slug); else location.hash = slug; };
+  document.addEventListener('keydown', e=>{
+    if(e.defaultPrevented || e.isComposing) return;
+    const t = e.target;
+    if(t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;   // never steal typing
+    const mod = e.metaKey || e.ctrlKey;
+    if(e.key==='Escape'){ if(isOpen){ e.preventDefault(); closeCase(); } return; }
+    if(/^[1-9]$/.test(e.key) && !e.altKey && !e.shiftKey){
+      const p = projects[+e.key - 1]; if(!p) return;
+      e.preventDefault();
+      if(!(isOpen && location.hash.slice(1)===p.slug)) goTo(p.slug);
+      return;
+    }
+    if(mod || e.altKey || e.repeat && /^[a-z]$/i.test(e.key)) return;  // leave ⌘C, ⌘R etc. to the browser
+    const k = e.key.toLowerCase();
+    if(isOpen){
+      const i = projects.findIndex(p=>p.slug===location.hash.slice(1));
+      if((k==='arrowright' || k==='arrowleft') && i>-1){
+        e.preventDefault();
+        goTo(projects[(i + (k==='arrowright' ? 1 : -1) + projects.length) % projects.length].slug);
+        return;
+      }
+      if(k==='c' || k==='v'){
+        const v = k==='c' ? 'deep' : 'visuals';
+        e.preventDefault(); dismissTip(); if(v !== view) setView(v, true);
+        return;
+      }
+    }
+    if(k==='w'){
+      e.preventDefault();
+      const toWork = ()=>document.getElementById('work').scrollIntoView({behavior: still ? 'auto' : 'smooth', block:'start'});
+      if(isOpen){ closeCase(); setTimeout(toWork, still ? 0 : 450); } else toWork();
+      return;
+    }
+    if(k==='r'){
+      e.preventDefault();
+      const a = document.querySelector('a[download][href$=".pdf"]'); if(a) a.click();
+    }
+  });
 
   // touch: drag the sheet down from the top of its scroll to close it, like a bottom sheet
   let dragY0 = null, dragDy = 0, dragT0 = 0, dragging = false;
