@@ -267,14 +267,14 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
 .cs-tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .cs-tabs-wrap{position:relative;display:inline-flex}
 /* first-visit hint pointing at the view switch */
-.cs-tip{position:absolute;top:calc(100% + 12px);left:0;z-index:5;width:max-content;max-width:min(300px,calc(100vw - 40px));padding:14px 16px;border-radius:14px;background:var(--accent);color:#fff;box-shadow:0 12px 32px color-mix(in srgb,var(--accent) 35%,transparent);opacity:0;transform:translate3d(0,-6px,0);pointer-events:none;transition:opacity .3s var(--ease-out),transform .45s var(--ease-out)}
+.cs-tip{position:absolute;top:calc(100% + 12px);left:0;z-index:5;width:max-content;max-width:min(300px,calc(100vw - 40px));padding:14px 16px;border-radius:14px;background:#eaf0fd;color:#0b2566;border:1px solid #d3defa;box-shadow:0 12px 32px rgba(25,81,212,.16);opacity:0;transform:translate3d(0,-6px,0);pointer-events:none;transition:opacity .3s var(--ease-out),transform .45s var(--ease-out)}
 .cs-tip.show{opacity:1;transform:none;pointer-events:auto}
-.cs-tip::before{content:"";position:absolute;top:-6px;left:28px;width:12px;height:12px;background:var(--accent);border-radius:2px;transform:rotate(45deg)}
-.cs-tip p{margin:0;font:400 14px/20px var(--font-sans);letter-spacing:0;color:rgba(255,255,255,.85)}
-.cs-tip strong{display:block;margin-bottom:2px;font-weight:600;color:#fff}
-.cs-tip button{all:unset;cursor:pointer;margin-top:12px;padding:6px 12px;border-radius:999px;background:#fff;color:var(--accent);font:600 13px/16px var(--font-sans);letter-spacing:0}
-.cs-tip button:hover{background:#e8eefc}
-.cs-tip button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.cs-tip::before{content:"";position:absolute;top:-6px;left:28px;width:12px;height:12px;background:#eaf0fd;border-top:1px solid #d3defa;border-left:1px solid #d3defa;border-radius:2px 0 0 0;transform:rotate(45deg)}
+.cs-tip p{margin:0;font:400 14px/20px var(--font-sans);letter-spacing:0;color:#2a4380}
+.cs-tip strong{display:block;margin-bottom:2px;font-weight:600;color:#0b2566}
+.cs-tip button{all:unset;cursor:pointer;margin-top:12px;padding:6px 12px;border-radius:999px;background:var(--accent);color:#fff;font:600 13px/16px var(--font-sans);letter-spacing:0}
+.cs-tip button:hover{background:#1543b0}
+.cs-tip button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media(max-width:900px){.cs-bar{grid-template-columns:minmax(0,1fr) auto;gap:var(--s3)}.cs-tabs button{padding:7px 12px}
   .cs-tip{left:auto;right:-52px}.cs-tip::before{left:auto;right:150px}}
 .cs-close:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
