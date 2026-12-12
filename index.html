@@ -251,11 +251,21 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
 /* touch: a grab handle hints the sheet can be dragged down to close */
 @media(pointer:coarse){.cs-sheet::before{content:"";position:absolute;top:8px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:#c8c8c8;z-index:4}}
 /* header bar: project title (fades in as the big title scrolls under it, --bp 0→1) on the left, icon close on the right */
-.cs-bar{--bar-h:64px;position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);height:var(--bar-h);margin:0 calc(var(--gutter) * -1);padding:0 var(--gutter)}
+.cs-bar{--bar-h:64px;position:sticky;top:0;z-index:3;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);align-items:center;gap:var(--s5);height:var(--bar-h);margin:0 calc(var(--gutter) * -1);padding:0 var(--gutter)}
 .cs-bar::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--surface-subtle);opacity:var(--bp,0)}
 .cs-bar-title{font-family:var(--font-display);font-weight:800;font-size:24px;line-height:1;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:var(--bp,0);transform:translate3d(0,calc((1 - var(--bp,0)) * 14px),0)}
 .cs-close{all:unset;flex:none;cursor:pointer;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(235,235,235,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#121212;transition:background .15s}
 .cs-close:hover{background:#dcdcdc}
+/* view switch in the header bar: In-depth (text + visuals) / Visuals (images and videos only) */
+.cs-bar-r{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-width:0}
+.cs-tabs{position:relative;display:inline-flex;padding:3px;border-radius:999px;background:rgba(235,235,235,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.cs-tabs::before{content:"";position:absolute;top:3px;bottom:3px;left:0;width:var(--tw,0);transform:translate3d(var(--tx,0),0,0);border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04);transition:transform .35s var(--ease-out),width .35s var(--ease-out)}
+.cs-tabs.nt::before{transition:none}
+.cs-tabs button{all:unset;position:relative;z-index:1;cursor:pointer;padding:7px 16px;border-radius:999px;font:500 14px/18px var(--font-sans);letter-spacing:0;color:var(--text-secondary);white-space:nowrap;transition:color .2s}
+.cs-tabs button:hover{color:var(--ink)}
+.cs-tabs button[aria-pressed="true"]{color:var(--ink)}
+.cs-tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+@media(max-width:900px){.cs-bar{grid-template-columns:minmax(0,1fr) auto;gap:var(--s3)}.cs-tabs button{padding:7px 12px}}
 .cs-close:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 /* two columns: sticky table of contents on the left, the case study on the right */
 .cs-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:var(--s5);align-items:start}
@@ -279,6 +289,15 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
 .facts dd.todo{color:var(--text-muted);font-weight:400}
 .cs-media{border-radius:var(--r-md);overflow:hidden;aspect-ratio:16/9;background:var(--surface-subtle)}
 .cs-media video,.cs-media img{width:100%;height:100%;object-fit:cover;display:block}
+.cs-gallery{display:grid;gap:var(--s5)}
+.cs-gallery figure{margin:0;border-radius:var(--r-md);overflow:hidden;background:var(--surface-subtle)}
+.cs-gallery img,.cs-gallery video{width:100%;height:auto;display:block}
+.cs-gallery-empty{display:none}
+/* Visuals view: hide the reading parts, keep the columns where they are so nothing jumps sideways */
+.v-visuals .cs-toc{visibility:hidden}
+.v-visuals .facts,.v-visuals .cs-body{display:none}
+.v-visuals .cs-gallery{margin-top:var(--s5)}
+.v-visuals .cs-gallery-empty{display:block;margin-top:var(--s5)}
 .cs-body{margin:0;padding-top:clamp(64px,8vw,100px)}
 .cs-body h3{margin:var(--s7) 0 var(--s2);font:600 16px/22.4px var(--font-sans);letter-spacing:0}
 .cs-body section{margin-bottom:clamp(48px,6vw,72px)}
@@ -627,6 +646,7 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
 
   // ---- case studies ----------------------------------------------------
   // Edit the copy below. Fields left as null show as "Add …" on the page.
+  // visuals: images/videos in media/ shown in both views (Visuals view shows only these), e.g. visuals:['macroactive-01.webp','macroactive-02.mp4']
   const D = 'Draft placeholder — replace with your case study.';
   const projects = [
     {slug:'macroactive', name:'MacroActive', year:'2024', line:'End-to-end solution for any fitness business', tags:['Health & Fitness','SAAS'], poster:'macroactive.jpg', role:'Senior Product Designer', platform:null},
@@ -635,7 +655,7 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
     {slug:'dome', name:'Dome', year:'2025', line:'Real estate investing, reimagined', tags:['Real Estate','0-to-1'], poster:'dome.webp', role:null, platform:null},
     {slug:'duo', name:'Duo', year:'2026', line:'A digital fitness partner for workout, sleep and recover', tags:['Health & Fitness','Concept'], poster:'duo.webp', role:null, platform:null}
   ].map(p=>({
-    overview: null, problem: null, approach: null, outcome: null, ...p
+    overview: null, problem: null, approach: null, outcome: null, visuals: [], ...p
   }));
   const bySlug = Object.fromEntries(projects.map(p=>[p.slug,p]));
   const esc = t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -649,7 +669,10 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
     sheet.innerHTML = `
       <div class="cs-bar">
         <span class="cs-bar-title" aria-hidden="true">${esc(p.name)}</span>
+        <div class="cs-bar-r">
+        <div class="cs-tabs" role="group" aria-label="View"><button type="button" data-view="deep" aria-pressed="true">In-depth</button><button type="button" data-view="visuals" aria-pressed="false">Visuals</button></div>
         <button class="cs-close" type="button" data-close aria-label="Close case study" title="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+        </div>
       </div>
       <div class="cs-layout">
       <nav class="cs-toc" aria-label="On this page"><p class="cs-toc-h">On this page</p><ol></ol></nav>
@@ -672,14 +695,46 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
         ${sec('Approach',p.approach,'The key decisions you made and why: flows you reworked, patterns you introduced, the trade-offs you argued for.')}
         <figure class="cs-still" style="margin-inline:0"><img src="media/${p.poster}" alt="${esc(p.name)} key screen" loading="lazy"></figure>
         ${sec('Outcome',p.outcome,'What shipped and what changed: metrics, adoption, feedback, or what you would do next.')}
-        <a class="next" href="#${nx.slug}" data-next><small>Next project</small><strong>${esc(nx.name)}</strong></a>
       </div>
+      <div class="cs-gallery">${p.visuals.map(f=>/\.(mp4|webm|mov)$/i.test(f)
+        ? `<figure><video autoplay muted loop playsinline preload="metadata" aria-label="${esc(p.name)} visual"><source src="media/${esc(f)}"></video></figure>`
+        : `<figure><img src="media/${esc(f)}" alt="${esc(p.name)} visual" loading="lazy" decoding="async"></figure>`).join('')}</div>
+      ${p.visuals.length?'':`<span class="draft cs-gallery-empty">Add images and videos to <code>visuals</code> for ${esc(p.name)} and they show here.</span>`}
+      <a class="next" href="#${nx.slug}" data-next><small>Next project</small><strong>${esc(nx.name)}</strong></a>
       </div>
       </div>`;
-    { const v=sheet.querySelector('video'); if(still){ v.removeAttribute('autoplay'); v.pause(); } else { v.muted = true; v.play().catch(()=>{}); } }
+    sheet.querySelectorAll('video').forEach(v=>{ if(still){ v.removeAttribute('autoplay'); v.pause(); } else { v.muted = true; v.play().catch(()=>{}); } });
+    setView(view, false);
     document.title = `${p.name} — Sithum Lahiru`;
     buildToc();
   }
+
+  // view switch: In-depth (everything) or Visuals (images and videos only); remembered between projects and visits
+  let view = 'deep';
+  try{ if(localStorage.getItem('csView')==='visuals') view = 'visuals'; }catch(e){}
+  function placeThumb(){
+    const tabs = sheet.querySelector('.cs-tabs'), on = tabs && tabs.querySelector('[aria-pressed="true"]');
+    if(!on || !on.offsetWidth) return;
+    const first = !tabs.style.getPropertyValue('--tw');      // first placement: jump there, don't slide in from the left
+    if(first) tabs.classList.add('nt');
+    tabs.style.setProperty('--tx', on.offsetLeft+'px'); tabs.style.setProperty('--tw', on.offsetWidth+'px');
+    if(first){ void tabs.offsetWidth; tabs.classList.remove('nt'); }
+  }
+  function setView(v, user){
+    view = v;
+    sheet.classList.toggle('v-visuals', v==='visuals');
+    sheet.querySelectorAll('.cs-tabs [data-view]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.view===v ? 'true' : 'false'));
+    placeThumb();
+    if(!user) return;
+    try{ localStorage.setItem('csView', v); }catch(e){}
+    // if we were reading further down, bring the visuals into view instead of leaving a blank stretch
+    const media = sheet.querySelector('.cs-media'), barH = sheet.querySelector('.cs-bar').offsetHeight;
+    const y = media.getBoundingClientRect().top - cs.getBoundingClientRect().top + cs.scrollTop - barH - 20;
+    if(cs.scrollTop > y) cs.scrollTo({top: y, behavior: still ? 'auto' : 'smooth'});
+    paintCase();
+  }
+  addEventListener('resize', ()=>{ if(!cs.hidden) placeThumb(); });
+  if(document.fonts) document.fonts.ready.then(()=>{ if(!cs.hidden) placeThumb(); });
 
   // table of contents: every H2/H3 in the case study, with ids (never touching location.hash, which routes projects)
   let tocLinks = [], tocHeads = [];
@@ -735,6 +790,7 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
       cs.classList.add('open');
     }
     cs.scrollTop = 0;
+    placeThumb();                                           // needs layout, so only once the sheet is showing
     paintCase();                                            // now that it's on screen, set the bar and contents state
     sheet.focus({preventScroll:true});
   }
@@ -759,6 +815,8 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
   }
   cs.addEventListener('click', e=>{
     if(e.target === cs || e.target.closest('[data-close]')){ e.preventDefault(); closeCase(); return; }
+    const vb = e.target.closest('[data-view]');                  // In-depth / Visuals switch
+    if(vb){ if(vb.dataset.view !== view) setView(vb.dataset.view, true); return; }
     const nx = e.target.closest('[data-next]');                 // next project swaps content in place, no new history entry
     if(nx){ e.preventDefault(); location.replace(nx.getAttribute('href')); return; }
     const tl = e.target.closest('[data-toc]');                  // contents link: scroll the sheet, leave the URL alone
