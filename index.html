@@ -89,7 +89,7 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
 .links a:hover{background:var(--surface-subtle)}
 </style>
 <header class="wrap nav">
-  <a class="brand" href="#top" aria-label="Sithum Lahiru, home">
+  <a class="brand" href="/" data-home aria-label="Sithum Lahiru, home">
     <svg viewBox="0 0 18 14" aria-hidden="true"><path d="M1 0h2.6l5.2 14H6.2zM6.6 0h2.6l5.2 14h-2.6z" fill="currentColor"/></svg>
     Sithum Lahiru
   </a>
@@ -914,6 +914,15 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
     }
   });
 
+  // logo: reload the home page from the very top (no #hash, no restored scroll)
+  try{ if(sessionStorage.getItem('toTop')){ sessionStorage.removeItem('toTop'); history.scrollRestoration = 'manual'; scrollTo(0,0); } }catch(e){}
+  document.querySelector('[data-home]').addEventListener('click', e=>{
+    if(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;   // let new-tab clicks through
+    e.preventDefault();
+    try{ sessionStorage.setItem('toTop','1'); }catch(err){}
+    history.scrollRestoration = 'manual';
+    location.assign(location.pathname);
+  });
   // shortcut hints on hover / keyboard focus
   document.querySelectorAll('a.card').forEach(a=>{
     const i = projects.findIndex(p=>'#'+p.slug===a.getAttribute('href'));
