@@ -729,7 +729,7 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
         : `<figure><img src="media/${esc(f)}" alt="${esc(p.name)} visual" loading="lazy" decoding="async"></figure>`).join('')}</div>
       ${p.visuals.length?'':`<span class="draft cs-gallery-empty">Add images and videos to <code>visuals</code> for ${esc(p.name)} and they show here.</span>`}
       <nav class="next" aria-label="More projects"><h3 class="next-h" data-no-toc>More projects</h3><div class="next-grid">${nexts.map((n,k)=>
-        `<a class="ncard" href="#${n.slug}" data-next data-kbd="${k?'→':'←'}" data-kbd-label="${k?'Next':'Previous'} project"><img src="media/${n.poster}" alt="" loading="lazy" decoding="async"><span class="ncard-name">${esc(n.name)}</span></a>`).join('')}</div></nav>
+        `<a class="ncard" href="#${n.slug}" data-next data-kbd="${k?'D':'A'}" data-kbd-label="${k?'Next':'Previous'} project"><img src="media/${n.poster}" alt="" loading="lazy" decoding="async"><span class="ncard-name">${esc(n.name)}</span></a>`).join('')}</div></nav>
       </div>
       </div>`;
     sheet.querySelectorAll('video').forEach(v=>{ if(still){ v.removeAttribute('autoplay'); v.pause(); } else { v.muted = true; v.play().catch(()=>{}); } });
@@ -873,7 +873,7 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
   });
   // keyboard shortcuts, site-wide:
   //   w work · r resume · ⌘/Ctrl+1…n open case study n (plain 1…n too, since browsers keep ⌘1–9 for tabs)
-  //   in a case study: Esc close · ←/→ previous/next · w Walkthrough · s Showcase (w is View work everywhere else)
+  //   in a case study: Esc close · a/d previous/next · w Walkthrough · s Showcase (w is View work everywhere else)
   const goTo = slug => { if(isOpen) location.replace('#'+slug); else location.hash = slug; };
   document.addEventListener('keydown', e=>{
     if(e.defaultPrevented || e.isComposing) return;
@@ -891,9 +891,9 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
     const k = e.key.toLowerCase();
     if(isOpen){
       const i = projects.findIndex(p=>p.slug===location.hash.slice(1));
-      if((k==='arrowright' || k==='arrowleft') && i>-1){
+      if((k==='d' || k==='a') && i>-1){
         e.preventDefault();
-        goTo(projects[(i + (k==='arrowright' ? 1 : -1) + projects.length) % projects.length].slug);
+        goTo(projects[(i + (k==='d' ? 1 : -1) + projects.length) % projects.length].slug);
         return;
       }
       if(k==='w' || k==='s'){
