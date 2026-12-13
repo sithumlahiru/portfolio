@@ -639,7 +639,7 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
     }
   }
   // rotating hero word — the one accent moment
-  const words = ['possibilities','experiences','products','possibilities'];
+  const words = ['possibilities','products','experiences','worlds'];   // shown first in the page, then products → experiences → worlds → back
   const w = document.getElementById('word');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let i = 0;
@@ -677,7 +677,7 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
     const swap = async () => {
       w.classList.add('out');
       await wait(450);
-      i = (i+1) % (words.length-1); w.textContent = words[i]; w.classList.replace('out','pre'); void w.offsetWidth; w.classList.remove('pre');
+      i = (i+1) % words.length; w.textContent = words[i]; w.classList.replace('out','pre'); void w.offsetWidth; w.classList.remove('pre');
       frame();                                              // the box follows the new word's width
     };
     setTimeout(function loop(){ if(!document.hidden) swap(); setTimeout(loop, 3200); }, 3200);
