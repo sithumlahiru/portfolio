@@ -88,7 +88,7 @@ html.sp.sp-out .splash .s1{animation-delay:.14s}
 <script>
 try{ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
   document.documentElement.classList.add('ld');
-  if(!sessionStorage.getItem('splashSeen')) document.documentElement.classList.add('sp');   // splash once per visit
+  if(!location.hash || location.hash==='#work') document.documentElement.classList.add('sp');   // splash on every home load (not when a link opens a case study)
 } }catch(e){}
 </script>
 <style>
@@ -472,7 +472,6 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
     if(splash){
       // let the bars finish drawing (and the font load), then wipe the splash away and start the hero underneath
       const out = ()=>{ if(out.done) return; out.done = true;
-        try{ sessionStorage.setItem('splashSeen','1'); }catch(e){}
         root.classList.add('sp-out'); setTimeout(start, 180);
         setTimeout(()=>root.classList.remove('sp','sp-out'), 1150); };
       Promise.all([fontsReady, new Promise(r=>setTimeout(r,1250))]).then(out); setTimeout(out, 2600);
