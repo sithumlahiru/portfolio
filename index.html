@@ -738,7 +738,7 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
       </div>
       </div>`;
     sheet.querySelectorAll('video').forEach(v=>{ if(still){ v.removeAttribute('autoplay'); v.pause(); } else { v.muted = true; v.play().catch(()=>{}); } });
-    setView('deep', false);
+    setView(view, false);                                   // open in the mode the visitor last chose
     document.title = `${p.name} — Sithum Lahiru`;
     buildToc();
   }
@@ -755,9 +755,10 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
     t.classList.remove('show'); setTimeout(()=>t.remove(), 350);
     if(wasShown){ tipSeen = true; try{ localStorage.setItem('csTipSeen','1'); }catch(e){} }
   }
-  // view switch: Walkthrough (everything) or Showcase (images and videos only); every case study opens in Walkthrough
+  // view switch: Walkthrough (everything) or Showcase (images and videos only); the last choice is remembered
+  // the chosen mode is remembered site-wide (every case study, and on return visits)
   let view = 'deep';
-  try{ localStorage.removeItem('csView'); }catch(e){}       // clear the choice older versions remembered
+  try{ if(localStorage.getItem('csView')==='visuals') view = 'visuals'; }catch(e){}
   function placeThumb(){
     const tabs = sheet.querySelector('.cs-tabs'), on = tabs && tabs.querySelector('[aria-pressed="true"]');
     if(!on || !on.offsetWidth) return;
@@ -772,6 +773,7 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
     sheet.querySelectorAll('.cs-tabs [data-view]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.view===v ? 'true' : 'false'));
     placeThumb();
     if(!user) return;
+    try{ localStorage.setItem('csView', v); }catch(e){}
     // if we were reading further down, bring the visuals into view instead of leaving a blank stretch
     const media = sheet.querySelector('.cs-media'), barH = sheet.querySelector('.cs-bar').offsetHeight;
     const y = media.getBoundingClientRect().top - cs.getBoundingClientRect().top + cs.scrollTop - barH - 20;
