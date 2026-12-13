@@ -61,12 +61,35 @@ html.ld.go .intro .ln>span{animation:inUp 1.3s var(--ease-soft) .95s both}
 html.ld.go .intro .ln:nth-child(2)>span{animation-delay:1.07s}
 html.ld.go .grid .col:first-child>.card:first-child{animation:inRise 1.7s var(--ease-out) 1.15s both}
 html.ld.go .grid .col:last-child>.card:first-child{animation:inRise 1.7s var(--ease-out) 1.3s both}
+/* loading splash: the two \\ bars sweep in, then three slanted panels (white, ink, blue) wipe off along the same angle */
+.splash{display:none}
+html.sp{overflow:hidden}
+html.sp .splash{display:block;position:fixed;inset:0;z-index:2147483646;pointer-events:none;--sl:37vh}
+.splash>i{position:absolute;inset:0;clip-path:polygon(calc(var(--sl) * -1) 0,calc(100vw + var(--sl)) 0,calc(100vw + var(--sl)) 100%,0 100%)}
+.splash .s1{background:#1951d4}
+.splash .s2{background:#121212}
+.splash .s3{background:#fff;display:grid;place-items:center}
+.splash svg{width:clamp(64px,9vw,104px);height:auto;overflow:visible}
+.splash path{fill:#121212;clip-path:inset(0 0 100% 0)}
+html.sp .splash path{animation:spBar .6s cubic-bezier(.65,0,.35,1) .12s forwards}
+html.sp .splash path+path{animation-delay:.3s}
+.splash .shine{fill:none;stroke:#1951d4;stroke-width:1.2;clip-path:none;opacity:0}
+html.sp .splash .shine{animation:spShine .55s cubic-bezier(.65,0,.35,1) .82s forwards}
+html.sp.sp-out .splash>i{animation:spWipe .8s cubic-bezier(.76,0,.24,1) forwards}
+html.sp.sp-out .splash .s2{animation-delay:.07s}
+html.sp.sp-out .splash .s1{animation-delay:.14s}
+@keyframes spBar{to{clip-path:inset(0 0 0 0)}}
+@keyframes spShine{0%{opacity:1;stroke-dasharray:0 60}100%{opacity:0;stroke-dasharray:60 0}}
+@keyframes spWipe{to{clip-path:polygon(100vw 0,calc(100vw + var(--sl)) 0,calc(100vw + var(--sl)) 100%,calc(100vw + var(--sl)) 100%)}}
 /* cards after the first two rise in as they scroll into view */
 .card.rv{opacity:0;transform:translate3d(0,72px,0);transition:opacity 1.1s var(--ease-soft),transform 1.6s var(--ease-out);will-change:transform,opacity}
 .card.rv.in{opacity:1;transform:none}
 </style>
 <script>
-try{ if(!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('ld'); }catch(e){}
+try{ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  document.documentElement.classList.add('ld');
+  if(!sessionStorage.getItem('splashSeen')) document.documentElement.classList.add('sp');   // splash once per visit
+} }catch(e){}
 </script>
 <style>
 /* custom cursor: contrast dot (difference blend: black on light, white on dark, inverts text it covers), 14px → 26px over anything clickable (fine pointers only) */
@@ -79,6 +102,7 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
 </style>
 </head>
 <body>
+<div class="splash" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"><svg viewBox="0 0 18 14"><path d="M1 0h2.6l5.2 14H6.2z"/><path d="M6.6 0h2.6l5.2 14h-2.6z"/><path class="shine" pathLength="60" d="M2.3 0L7.5 14M7.9 0L13.1 14"/></svg></i></div>
 
 <style>
 .nav{display:flex;justify-content:space-between;align-items:center;padding-top:16px;padding-bottom:16px}
@@ -440,10 +464,21 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
   }
   // start the load sequence once the display font is ready (or after 1s)
   if(document.documentElement.classList.contains('ld')){
-    const start=()=>{ if(start.done) return; start.done=true; requestAnimationFrame(()=>document.documentElement.classList.add('go')); };
-    (document.fonts&&document.fonts.ready||Promise.resolve()).then(start); setTimeout(start,1000);
-    // drop the intro hooks when finished so nothing lingers
-    setTimeout(()=>document.documentElement.classList.remove('ld','go'),3400);
+    const root = document.documentElement, splash = root.classList.contains('sp');
+    const start=()=>{ if(start.done) return; start.done=true; requestAnimationFrame(()=>root.classList.add('go'));
+      // drop the intro hooks when finished so nothing lingers
+      setTimeout(()=>root.classList.remove('ld','go'),3400); };
+    const fontsReady = (document.fonts&&document.fonts.ready||Promise.resolve());
+    if(splash){
+      // let the bars finish drawing (and the font load), then wipe the splash away and start the hero underneath
+      const out = ()=>{ if(out.done) return; out.done = true;
+        try{ sessionStorage.setItem('splashSeen','1'); }catch(e){}
+        root.classList.add('sp-out'); setTimeout(start, 180);
+        setTimeout(()=>root.classList.remove('sp','sp-out'), 1150); };
+      Promise.all([fontsReady, new Promise(r=>setTimeout(r,1250))]).then(out); setTimeout(out, 2600);
+    } else {
+      fontsReady.then(start); setTimeout(start,1000);
+    }
   }
   // hero fades away (with a soft blur) as the work grid scrolls over it
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
