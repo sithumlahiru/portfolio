@@ -691,7 +691,7 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
 
   const home = document.getElementById('top'), cs = document.getElementById('case'), sheet = cs.querySelector('.cs-sheet');
   function renderCase(p){
-    const i = projects.indexOf(p), nexts = [1,2].map(k=>projects[(i+k)%projects.length]);
+    const i = projects.indexOf(p), nexts = [-1,1].map(k=>projects[(i+k+projects.length)%projects.length]);   // previous, next (wraps)
     const draft = !(p.overview&&p.problem&&p.approach&&p.outcome);
     sheet.innerHTML = `
       <div class="cs-bar">
@@ -728,8 +728,8 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
         ? `<figure><video autoplay muted loop playsinline preload="metadata" aria-label="${esc(p.name)} visual"><source src="media/${esc(f)}"></video></figure>`
         : `<figure><img src="media/${esc(f)}" alt="${esc(p.name)} visual" loading="lazy" decoding="async"></figure>`).join('')}</div>
       ${p.visuals.length?'':`<span class="draft cs-gallery-empty">Add images and videos to <code>visuals</code> for ${esc(p.name)} and they show here.</span>`}
-      <nav class="next" aria-label="Next projects"><h3 class="next-h" data-no-toc>Next projects</h3><div class="next-grid">${nexts.map((n,k)=>
-        `<a class="ncard" href="#${n.slug}" data-next${k?'':' data-kbd="→" data-kbd-label="Next project"'}><img src="media/${n.poster}" alt="" loading="lazy" decoding="async"><span class="ncard-name">${esc(n.name)}</span></a>`).join('')}</div></nav>
+      <nav class="next" aria-label="More projects"><h3 class="next-h" data-no-toc>More projects</h3><div class="next-grid">${nexts.map((n,k)=>
+        `<a class="ncard" href="#${n.slug}" data-next data-kbd="${k?'→':'←'}" data-kbd-label="${k?'Next':'Previous'} project"><img src="media/${n.poster}" alt="" loading="lazy" decoding="async"><span class="ncard-name">${esc(n.name)}</span></a>`).join('')}</div></nav>
       </div>
       </div>`;
     sheet.querySelectorAll('video').forEach(v=>{ if(still){ v.removeAttribute('autoplay'); v.pause(); } else { v.muted = true; v.play().catch(()=>{}); } });
