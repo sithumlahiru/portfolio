@@ -1,0 +1,13 @@
+# kept off the public site (Cloudflare reads this from the site root)
+.git
+.gitignore
+.assetsignore
+.DS_Store
+.claude
+.vscode
+.conductor
+.astro
+.wrangler
+node_modules
+wrangler.jsonc
+vercel.json
