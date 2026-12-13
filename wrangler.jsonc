@@ -6,6 +6,9 @@
   "assets": {
     "directory": "."
   },
+  // keep the workers.dev address and per-branch preview links (e.g. staging) on; listing custom domains below turns them off otherwise
+  "workers_dev": true,
+  "preview_urls": true,
   // sithum.design's DNS is on Cloudflare: each production deploy attaches these hostnames (DNS record + certificate are made automatically)
   "routes": [
     { "pattern": "sithum.design", "custom_domain": true },
