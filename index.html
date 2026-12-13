@@ -658,8 +658,20 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
     const sel = document.createElement('span'); sel.className = 'fsel'; sel.setAttribute('aria-hidden','true'); sel.innerHTML = '<b></b><b></b><b></b><b></b>';
     l2.append(sel);
     const wait = ms => new Promise(r=>setTimeout(r,ms));
-    const frame = () => { const pad = 6; sel.style.left = (w.offsetLeft-pad)+'px'; sel.style.top = (w.offsetTop+w.offsetHeight*.08)+'px'; sel.style.width = (w.offsetWidth+pad*2)+'px'; sel.style.height = (w.offsetHeight*.92)+'px'; };
-    const place = () => { sel.style.transition = 'none'; frame(); void sel.offsetWidth; sel.style.transition = ''; sel.style.opacity = 1; };
+    // vertical extent comes from the real letter shapes (tallest ascender to deepest descender of all the words),
+    // so the box never clips them and keeps one height for every word
+    let vTop = 0, vH = 0;
+    const measure = () => {
+      const cs = getComputedStyle(w), fs = parseFloat(cs.fontSize), pad = Math.max(6, fs*.07);
+      const probe = document.createElement('span'); probe.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+      w.append(probe); const base = probe.offsetTop; probe.remove();
+      const c = document.createElement('canvas').getContext('2d'); c.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      let asc = 0, desc = 0;
+      words.forEach(t=>{ const m = c.measureText(t); asc = Math.max(asc, m.actualBoundingBoxAscent); desc = Math.max(desc, m.actualBoundingBoxDescent); });
+      vTop = base - asc - pad; vH = asc + desc + pad*2;
+    };
+    const frame = () => { const pad = 6; sel.style.left = (w.offsetLeft-pad)+'px'; sel.style.top = vTop+'px'; sel.style.width = (w.offsetWidth+pad*2)+'px'; sel.style.height = vH+'px'; };
+    const place = () => { measure(); sel.style.transition = 'none'; frame(); void sel.offsetWidth; sel.style.transition = ''; sel.style.opacity = 1; };
     place(); (document.fonts && document.fonts.ready || Promise.resolve()).then(place); addEventListener('resize', place);
     const swap = async () => {
       w.classList.add('out');
