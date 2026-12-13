@@ -1,7 +1,7 @@
 // Cloudflare deploy config: a static site served straight from the repo root (no build step).
 // Files listed in .assetsignore are kept off the public site.
 {
-  "name": "sithum-portfolio",
+  "name": "portfolio",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "."
