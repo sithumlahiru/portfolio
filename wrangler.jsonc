@@ -5,5 +5,10 @@
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "."
-  }
+  },
+  // sithum.design's DNS is on Cloudflare: each production deploy attaches these hostnames (DNS record + certificate are made automatically)
+  "routes": [
+    { "pattern": "sithum.design", "custom_domain": true },
+    { "pattern": "www.sithum.design", "custom_domain": true }
+  ]
 }
