@@ -618,22 +618,31 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
       if(pdf) go(pdf); else fetch(RESUME).then(r=>r.blob()).then(go).catch(()=>{});
     });
   }
-  // highlights sweep in once, paragraph by paragraph, as each one scrolls up into the reading area
+  // highlights sweep in one after another, with a short beat between each, as the about text scrolls into view
   {
     const marks=[...document.querySelectorAll('#about mark')];
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches && marks.length && 'IntersectionObserver' in window){
       marks.forEach(m=>{ m.style.transition='none'; m.style.setProperty('--p',0); });
       void document.body.offsetWidth;
-      marks.forEach(m=>m.style.transition='background-size .9s cubic-bezier(.65,0,.35,1)');
+      marks.forEach(m=>m.style.transition='background-size .8s cubic-bezier(.65,0,.35,1)');
+      const GAP=550;                                   // ms between one highlight starting and the next
+      const queue=[]; let nextAt=0, timer=0;
+      const run=()=>{
+        timer=0; if(!queue.length) return;
+        const now=performance.now();
+        if(now<nextAt){ timer=setTimeout(run,nextAt-now); return; }
+        queue.shift().style.setProperty('--p',1);
+        nextAt=now+GAP;
+        if(queue.length) timer=setTimeout(run,GAP);
+      };
       const io=new IntersectionObserver(es=>{
-        es.forEach(e=>{
-          if(!e.isIntersecting) return;
-          io.unobserve(e.target);
-          // marks in the same paragraph follow one another
-          [...e.target.querySelectorAll('mark')].forEach((m,k)=>{ m.style.transitionDelay=(k*.35)+'s'; m.style.setProperty('--p',1); });
+        // queue in reading order, even if several arrive in the same frame
+        es.filter(e=>e.isIntersecting).map(e=>e.target).sort((a,b)=>marks.indexOf(a)-marks.indexOf(b)).forEach(m=>{
+          io.unobserve(m); queue.push(m);
         });
-      },{rootMargin:'0px 0px -30% 0px', threshold:.6});
-      new Set(marks.map(m=>m.closest('p'))).forEach(p=>io.observe(p));
+        if(!timer) run();
+      },{rootMargin:'0px 0px -25% 0px', threshold:1});
+      marks.forEach(m=>io.observe(m));
     }
   }
   // rotating hero word — the one accent moment
