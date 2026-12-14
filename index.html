@@ -476,8 +476,8 @@ html.fg-wait .foot.glow::before{opacity:1;transform:none;transition:opacity 1.4s
       // let the bars finish drawing (and the font load), then wipe the splash away and start the hero underneath
       const out = ()=>{ if(out.done) return; out.done = true;
         root.classList.add('sp-out'); setTimeout(start, 180);
-        setTimeout(()=>root.classList.remove('sp','sp-out'), 1150); };
-      Promise.all([fontsReady, new Promise(r=>setTimeout(r,880))]).then(out); setTimeout(out, 2600);
+        setTimeout(()=>root.classList.remove('sp','sp-out'), 1000); };
+      Promise.all([fontsReady, new Promise(r=>setTimeout(r,620))]).then(out); setTimeout(out, 2600);
     } else {
       fontsReady.then(start); setTimeout(start,1000);
     }
