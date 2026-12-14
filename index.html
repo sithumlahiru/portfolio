@@ -328,10 +328,17 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
 .cs-main{max-width:900px;width:100%}
 .cs-main h2,.cs-main h3{scroll-margin-top:calc(64px + var(--s5))}
 @media(max-width:900px){.cs-layout{grid-template-columns:minmax(0,1fr)}.cs-toc{display:none}}
-/* opening a case study: the contents list comes in first, then the content fades and slides up a beat later */
+/* opening a case study: the contents list comes in first, then the content follows piece by piece —
+   title, description, the four facts one after another, then the visual and the rest */
 @media(prefers-reduced-motion:no-preference){
   .cs-toc{animation:csToc .5s var(--ease-out) .12s both}
-  .cs-main{animation:csMain .65s var(--ease-out) .32s both}
+  .cs-name,.cs-line,.facts>div,.cs-main>:not(.cs-head){animation:csMain .65s var(--ease-out) .3s both}
+  .cs-line{animation-delay:.4s}
+  .facts>div:nth-child(1){animation-delay:.5s}
+  .facts>div:nth-child(2){animation-delay:.56s}
+  .facts>div:nth-child(3){animation-delay:.62s}
+  .facts>div:nth-child(4){animation-delay:.68s}
+  .cs-main>:not(.cs-head){animation-delay:.8s}
 }
 @keyframes csToc{from{opacity:0;transform:translate3d(-16px,0,0)}to{opacity:1;transform:none}}
 @keyframes csMain{from{opacity:0;transform:translate3d(0,28px,0)}to{opacity:1;transform:none}}
