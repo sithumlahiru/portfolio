@@ -65,6 +65,7 @@ html.ld.go .grid .col:first-child>.card:first-child{animation:inRise 1.7s var(--
 html.ld.go .grid .col:last-child>.card:first-child{animation:inRise 1.7s var(--ease-out) 1.3s both}
 /* loading splash: the two \\ bars sweep in, then three slanted panels (white, ink, blue) wipe off along the same angle */
 .splash{display:none}
+html{scrollbar-gutter:stable}   /* keep the scrollbar's space reserved, so hiding it during the splash doesn't shift the layout when it comes back */
 html.sp{overflow:hidden}
 html.sp .splash{display:block;position:fixed;inset:0;z-index:2147483646;pointer-events:none;--sl:62.3vh}
 .splash>i{position:absolute;inset:0;clip-path:polygon(calc(var(--sl) * -1) 0,calc(100vw + var(--sl)) 0,calc(100vw + var(--sl)) 100%,0 100%)}
