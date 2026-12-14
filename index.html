@@ -73,6 +73,7 @@ html.sp .splash{display:block;position:fixed;inset:0;z-index:2147483646;pointer-
 .splash .s3{background:#fff;display:grid;place-items:center}
 .splash svg{width:clamp(64px,9vw,104px);height:auto;overflow:visible}
 .splash path{fill:#121212;clip-path:inset(0 0 100% 0)}
+.splash .b2{clip-path:inset(100% 0 0 0)}  /* first bar grows down, second grows up */
 html.sp .splash path{animation:spBar .6s cubic-bezier(.65,0,.35,1) .12s forwards}
 html.sp .splash path+path{animation-delay:.3s}
 .splash .shine{fill:none;stroke:#1951d4;stroke-width:7.9;clip-path:none;opacity:0}
@@ -104,7 +105,7 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
 </style>
 </head>
 <body>
-<div class="splash" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"><svg viewBox="0 0 91 73"><path d="M0 0H17.1724L62.6724 73H45.5L0 0Z"/><path d="M28.3276 0H45.5L91 73H73.8276L28.3276 0Z"/><path class="shine" pathLength="60" d="M8.586 0L54.086 73M36.914 0L82.414 73"/></svg></i></div>
+<div class="splash" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"><svg viewBox="0 0 91 73"><path d="M0 0H17.1724L62.6724 73H45.5L0 0Z"/><path class="b2" d="M28.3276 0H45.5L91 73H73.8276L28.3276 0Z"/><path class="shine" pathLength="60" d="M8.586 0L54.086 73M36.914 0L82.414 73"/></svg></i></div>
 
 <style>
 .nav{display:flex;justify-content:space-between;align-items:center;padding-top:16px;padding-bottom:16px}
