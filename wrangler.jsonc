@@ -15,15 +15,5 @@
   "routes": [
     { "pattern": "sithum.design", "custom_domain": true },
     { "pattern": "www.sithum.design", "custom_domain": true }
-  ],
-  // staging copy on dev.sithum.design: a second Worker, deployed from the staging branch with `npx wrangler deploy --env staging`
-  "env": {
-    "staging": {
-      "name": "portfolio-staging",
-      "workers_dev": false,
-      "routes": [
-        { "pattern": "dev.sithum.design", "custom_domain": true }
-      ]
-    }
-  }
+  ]
 }
