@@ -408,10 +408,10 @@ html.fg-wait .foot.glow::before{opacity:1;transform:none;transition:opacity 1.4s
   <div class="frow">
     <small>© 2026, Made with love &amp; lots of procrastination</small>
     <nav aria-label="Elsewhere">
-      <a href="https://www.linkedin.com/" target="_blank" rel="noopener">Linkedin</a>
-      <a href="https://www.behance.net/" target="_blank" rel="noopener">Behance</a>
-      <a href="https://dribbble.com/" target="_blank" rel="noopener">Dribbble</a>
-      <a href="#" id="email">Email</a>
+      <a href="https://www.linkedin.com/in/sithumlahiru/" target="_blank" rel="noopener">Linkedin</a>
+      <a href="https://www.behance.net/sithumlahiru" target="_blank" rel="noopener">Behance</a>
+      <a href="https://dribbble.com/sithumlahiru" target="_blank" rel="noopener">Dribbble</a>
+      <a href="mailto:sithumlahiru.ux@gmail.com" id="email">Email</a>
       <a href="Sithum-Lahiru-Resume-2026.pdf" download="Sithum-Lahiru-Resume-2026.pdf" data-kbd="R" data-kbd-label="Get resume">Resume</a>
     </nav>
   </div>
@@ -719,8 +719,6 @@ html.fg-wait .foot.glow::before{opacity:1;transform:none;transition:opacity 1.4s
     setTimeout(function loop(){ if(!document.hidden) swap(); setTimeout(loop, 3200); }, 3200);
   }
 
-  document.getElementById('email').addEventListener('click', e=>{ e.preventDefault(); });
-  document.addEventListener('click', e=>{ const c = e.target.closest('[data-contact]'); if(c){ e.preventDefault(); document.getElementById('email').click(); } });   // NDA banner: same as the footer Email link
 
   // ---- case studies ----------------------------------------------------
   // Edit the copy below. Fields left as null show as "Add …" on the page.
@@ -772,7 +770,7 @@ html.fg-wait .foot.glow::before{opacity:1;transform:none;transition:opacity 1.4s
           <svg class="nda-i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
           <h2 id="nda-h">This project is under an NDA</h2>
           <p>The full case study can't be shared publicly. Get in touch and I'm happy to walk you through the work, the process and the outcomes.</p>
-          <a class="nda-cta" href="#" data-contact>Get in touch</a>
+          <a class="nda-cta" href="mailto:sithumlahiru.ux@gmail.com?subject=Case%20study%20walkthrough">Get in touch</a>
         </section>
       </div>
       <div class="cs-gallery">${p.visuals.map(f=>/\.(mp4|webm|mov)$/i.test(f)
