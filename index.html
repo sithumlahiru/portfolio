@@ -66,7 +66,7 @@ html.ld.go .grid .col:last-child>.card:first-child{animation:inRise 1.7s var(--e
 /* loading splash: the two \\ bars sweep in, then three slanted panels (white, ink, blue) wipe off along the same angle */
 .splash{display:none}
 html.sp{overflow:hidden}
-html.sp .splash{display:block;position:fixed;inset:0;z-index:2147483646;pointer-events:none;--sl:37vh}
+html.sp .splash{display:block;position:fixed;inset:0;z-index:2147483646;pointer-events:none;--sl:62.3vh}
 .splash>i{position:absolute;inset:0;clip-path:polygon(calc(var(--sl) * -1) 0,calc(100vw + var(--sl)) 0,calc(100vw + var(--sl)) 100%,0 100%)}
 .splash .s1{background:#1951d4}
 .splash .s2{background:#121212}
@@ -75,7 +75,7 @@ html.sp .splash{display:block;position:fixed;inset:0;z-index:2147483646;pointer-
 .splash path{fill:#121212;clip-path:inset(0 0 100% 0)}
 html.sp .splash path{animation:spBar .6s cubic-bezier(.65,0,.35,1) .12s forwards}
 html.sp .splash path+path{animation-delay:.3s}
-.splash .shine{fill:none;stroke:#1951d4;stroke-width:1.2;clip-path:none;opacity:0}
+.splash .shine{fill:none;stroke:#1951d4;stroke-width:7.9;clip-path:none;opacity:0}
 html.sp .splash .shine{animation:spShine .55s cubic-bezier(.65,0,.35,1) .82s forwards}
 html.sp.sp-out .splash>i{animation:spWipe .8s cubic-bezier(.76,0,.24,1) forwards}
 html.sp.sp-out .splash .s2{animation-delay:.07s}
@@ -104,7 +104,7 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
 </style>
 </head>
 <body>
-<div class="splash" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"><svg viewBox="0 0 18 14"><path d="M1 0h2.6l5.2 14H6.2z"/><path d="M6.6 0h2.6l5.2 14h-2.6z"/><path class="shine" pathLength="60" d="M2.3 0L7.5 14M7.9 0L13.1 14"/></svg></i></div>
+<div class="splash" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"><svg viewBox="0 0 91 73"><path d="M0 0H17.1724L62.6724 73H45.5L0 0Z"/><path d="M28.3276 0H45.5L91 73H73.8276L28.3276 0Z"/><path class="shine" pathLength="60" d="M8.586 0L54.086 73M36.914 0L82.414 73"/></svg></i></div>
 
 <style>
 .nav{display:flex;justify-content:space-between;align-items:center;padding-top:16px;padding-bottom:16px}
