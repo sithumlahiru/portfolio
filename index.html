@@ -394,10 +394,17 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
 
 <style>
 .foot{position:relative;background:var(--surface-inverse);color:var(--on-inverse);overflow:hidden;isolation:isolate}
-.foot::before{content:"";position:absolute;inset:auto -10% 0 -10%;height:62%;background:radial-gradient(70% 100% at 50% 100%,#2a63f0 0,rgba(25,81,212,.75) 30%,rgba(25,81,212,.25) 60%,transparent 85%);z-index:-1;transform-origin:50% 100%}
-/* The glow fades and rises in when half the footer is visible. */
-html.fg-wait .foot::before{opacity:0;transform:translate3d(0,25%,0) scaleY(.7);transition:opacity .3s ease,transform .4s var(--ease-out)}
-html.fg-wait .foot.glow::before{opacity:1;transform:none;transition:opacity .7s ease,transform .9s var(--ease-out)}
+.foot::before,.foot::after{content:"";position:absolute;inset:auto -10% 0;height:74%;z-index:-1;pointer-events:none;transform-origin:50% 100%}
+/* The base spreads from the bottom centre while a softer wash rises and fades away. */
+.foot::before{background:radial-gradient(70% 100% at 50% 100%,#2a63f0 0,rgba(25,81,212,.75) 30%,rgba(25,81,212,.25) 60%,transparent 85%)}
+html.fg-wait .foot::before{opacity:0;transform:scale(.45,.08);transition:opacity .3s ease,transform .4s var(--ease-out)}
+html.fg-wait .foot.glow::before{opacity:1;transform:none;transition:opacity .7s ease-out,transform .9s cubic-bezier(.32,.05,.22,1)}
+html.fg-wait .foot.glow::after{background:radial-gradient(48% 48% at center,#689aff,transparent 100%);opacity:0;animation:sunrise 1.1s ease-in-out}
+@keyframes sunrise{
+  from{opacity:0;transform:translateY(18%) scale(.45,.35)}
+  35%{opacity:.36}
+  to{opacity:0;transform:translateY(-5%) scale(1.1,1)}
+}
 .frow{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--s3);margin:0 auto;padding:var(--s10) var(--gutter)}
 .frow small{font:400 14px/19.6px var(--font-sans);color:rgba(255,255,255,.6)}
 .frow nav{display:flex;flex-wrap:wrap;margin:0 calc(var(--s3) * -1)}
@@ -470,14 +477,14 @@ html.fg-wait .foot.glow::before{opacity:1;transform:none;transition:opacity .7s 
     li.classList.toggle('open', open); b.setAttribute('aria-expanded', open);
   });
 
-  // footer glow fades in once half the footer is on screen, and back out when it has mostly left
+  // Start near the bottom so the first light is visible even on a slow scroll.
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
     const foot = document.querySelector('footer.foot'); let queued = false;
     document.documentElement.classList.add('fg-wait');
     const check = () => { queued = false;
       const r = foot.getBoundingClientRect(), shown = Math.max(0, Math.min(innerHeight, r.bottom) - Math.max(0, r.top));
       const p = shown / Math.min(r.height, innerHeight);
-      if(p >= .5) foot.classList.add('glow'); else if(p < .2) foot.classList.remove('glow'); };
+      if(p >= .85) foot.classList.add('glow'); else if(p < .2) foot.classList.remove('glow'); };
     const req = () => { if(!queued){ queued = true; requestAnimationFrame(check); } };
     addEventListener('scroll', req, {passive:true}); addEventListener('resize', req); check();
   }
