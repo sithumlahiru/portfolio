@@ -395,9 +395,9 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
 <style>
 .foot{position:relative;background:var(--surface-inverse);color:var(--on-inverse);overflow:hidden;isolation:isolate}
 .foot::before{content:"";position:absolute;inset:auto -10% 0 -10%;height:62%;background:radial-gradient(70% 100% at 50% 100%,#2a63f0 0,rgba(25,81,212,.75) 30%,rgba(25,81,212,.25) 60%,transparent 85%);z-index:-1;transform-origin:50% 100%}
-/* the glow waits until the footer is mostly on screen, then fades and rises in; it fades back out on the way up */
-html.fg-wait .foot::before{opacity:0;transform:translate3d(0,25%,0) scaleY(.7);transition:opacity .6s ease,transform .8s var(--ease-out)}
-html.fg-wait .foot.glow::before{opacity:1;transform:none;transition:opacity 1.4s ease,transform 1.8s var(--ease-out)}
+/* The glow fades and rises in when half the footer is visible. */
+html.fg-wait .foot::before{opacity:0;transform:translate3d(0,25%,0) scaleY(.7);transition:opacity .3s ease,transform .4s var(--ease-out)}
+html.fg-wait .foot.glow::before{opacity:1;transform:none;transition:opacity .7s ease,transform .9s var(--ease-out)}
 .frow{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--s3);margin:0 auto;padding:var(--s10) var(--gutter)}
 .frow small{font:400 14px/19.6px var(--font-sans);color:rgba(255,255,255,.6)}
 .frow nav{display:flex;flex-wrap:wrap;margin:0 calc(var(--s3) * -1)}
