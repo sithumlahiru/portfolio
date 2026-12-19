@@ -377,12 +377,22 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
 .st,.cs-body .st{margin:0 0 clamp(64px,8vw,112px);scroll-margin-top:calc(64px + var(--s5));outline:none}
 .cs-main .st h2{margin:0 0 var(--s5);font:600 clamp(28px,3vw,40px)/1.15 var(--font-sans);letter-spacing:-.9px;color:var(--ink)}
 .st p{margin:0 0 1em;max-width:62ch;font:400 18px/1.6 var(--font-sans);letter-spacing:-.2px;color:var(--text-secondary)}
-.feat{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:var(--s5);padding:clamp(24px,3vw,36px) 0;border-top:1px solid var(--surface-subtle)}
-.feat-shot{margin:clamp(20px,2.5vw,28px) 0 0;display:flex;justify-content:center;gap:5%;height:clamp(260px,30vw,380px);overflow:hidden;border-radius:var(--r-lg);background:#FBE1EB}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start;padding:clamp(28px,3.5vw,44px) 0;border-top:1px solid var(--surface-subtle)}
+.feat.no-shot .feat-b{grid-column:2}
+.feat-shot{margin:0;display:flex;justify-content:center;gap:5%;height:clamp(260px,30vw,380px);overflow:hidden;border-radius:var(--r-lg);background:#FBE1EB}
 .feat-shot img{width:42%;max-width:220px;height:auto;align-self:flex-start;margin-top:7%;border-radius:18px 18px 0 0;box-shadow:0 14px 40px rgba(120,30,70,.18)}
-.feat-b p:has(+ .feat-shot){margin-bottom:0}
+.mock-phone{width:42%;max-width:220px;align-self:flex-start;margin-top:7%;height:120%;display:flex;flex-direction:column;border-radius:18px 18px 0 0;overflow:hidden;background:#fff;box-shadow:0 14px 40px rgba(120,30,70,.18);font-family:Poppins,var(--font-sans);color:#111}
+.mock-top{height:17%;flex:none;background:linear-gradient(160deg,#6c6c6c,#3a3a3a)}
+.mock-sheet{flex:1;margin-top:-14px;padding:14% 9% 0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;border-radius:16px 16px 0 0;background:#fff;position:relative}
+.mock-x{position:absolute;top:8px;right:12px;font:300 20px/1 var(--font-sans);color:#222}
+.mock-check{display:grid;place-items:center;width:44px;height:44px;margin-bottom:4px;border-radius:50%;background:#FDB913;box-shadow:0 6px 16px rgba(253,185,19,.4)}
+.mock-h{font:700 clamp(13px,1.3vw,16px)/1.2 Poppins,var(--font-sans)}
+.mock-d{font:600 11px/1.3 Poppins,var(--font-sans);color:#111}
+.mock-p{font:400 9.5px/1.4 Poppins,var(--font-sans);color:#555;max-width:16em}
+.mock-row{display:flex;justify-content:space-between;width:100%;margin-top:8px;padding:8px 10px;border-radius:8px;background:#f4f4f4;font:500 10px/1 Poppins,var(--font-sans)}
+.mock-btn{width:100%;margin-top:8px;padding:9px 0;border-radius:999px;background:#FDB913;color:#fff;font:700 11px/1 Poppins,var(--font-sans)}
 .feat:last-child{border-bottom:1px solid var(--surface-subtle)}
-.cs-main .feat-h h3{margin:0;font:600 clamp(20px,2vw,24px)/1.25 var(--font-sans);letter-spacing:-.4px;color:var(--ink)}
+.cs-main .feat-b h3{margin:0 0 var(--s3);font:600 clamp(20px,2vw,24px)/1.25 var(--font-sans);letter-spacing:-.4px;color:var(--ink)}
 .feat-b p:last-child{margin-bottom:0}
 .states{list-style:none;display:grid;gap:var(--s2);margin:0 0 1em;padding:0}
 .states li{display:grid;gap:2px;padding:var(--s3) var(--s5);border-radius:var(--r-md);background:#f4f4f4;border-left:3px solid #f38bb1}
@@ -403,7 +413,13 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
 .st-points>div{padding-top:16px;border-top:1px solid var(--border,#e6e6e6)}
 .st-points h4{margin:0 0 var(--s2);font:600 18px/1.3 var(--font-sans);letter-spacing:-.2px;color:var(--ink)}
 .st-points p{margin:0;font-size:16px;line-height:1.55}
-@media(max-width:700px){.st-points,.feat{grid-template-columns:minmax(0,1fr)}.feat{gap:var(--s3)}}
+.st-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3);margin-top:clamp(28px,3.5vw,44px)}
+.st-stats>div{padding:clamp(18px,2vw,24px);border-radius:var(--r-lg);background:#FBE1EB}
+.st-stats b{display:block;margin-bottom:var(--s5);font:400 clamp(36px,4vw,52px)/1 var(--font-display);letter-spacing:-1px;color:var(--ink);white-space:nowrap}
+.st-stats h4{margin:0 0 6px;font:600 16px/1.3 var(--font-sans);color:var(--ink)}
+.st-stats p{margin:0;font-size:14px;line-height:1.5}
+@media(max-width:900px){.st-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.st-points,.feat{grid-template-columns:minmax(0,1fr)}.feat{gap:var(--s5)}.feat.no-shot .feat-b{grid-column:auto}}
 .nda{display:grid;justify-items:start;gap:var(--s3);padding:clamp(28px,4vw,48px);border-radius:var(--r-lg);background:#f4f4f4;outline:none}
 .nda-i{color:var(--ink)}
 .nda h2{margin:var(--s2) 0 0;font:600 clamp(22px,2.2vw,28px)/1.3 var(--font-sans);letter-spacing:-.5px;color:var(--ink)}
@@ -768,31 +784,46 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
       <section class="st" id="cs-features" tabindex="-1">
         <h2>Feature Breakdown</h2>
         <div class="feat">
-          <div class="feat-h"><h3>Personalised Cycle Setup</h3></div>
+          <figure class="feat-shot"><img src="media/pt-length.jpg" alt="Setup step asking how long a period lasts on average" loading="lazy" decoding="async"></figure>
           <div class="feat-b">
+            <h3>Personalised Cycle Setup</h3>
             <p>The experience begins with a guided onboarding process that helps users configure their cycle information. Users can enter their average cycle length, period duration, and the date of their last period.</p>
             <p>The step-by-step approach keeps the initial setup focused and establishes the information needed for cycle tracking and predictions. Users can also revisit and update their details when needed.</p>
-            <figure class="feat-shot"><img src="media/pt-length.jpg" alt="Setup step asking how long a period lasts on average" loading="lazy" decoding="async"></figure>
           </div>
         </div>
         <div class="feat">
-          <div class="feat-h"><h3>Interactive Cycle Calendar</h3></div>
+          <figure class="feat-shot"><img src="media/pt-calendar.jpg" alt="Calendar with the dates of the most recent period selected" loading="lazy" decoding="async"></figure>
           <div class="feat-b">
+            <h3>Interactive Cycle Calendar</h3>
             <p>The calendar acts as the central interaction point for cycle tracking, bringing historical records, predicted dates and period management into one interface.</p>
             <p>Logged and predicted dates are presented visually, helping users understand their tracking history and anticipate upcoming periods. Date selection and editing interactions also allow users to record new periods or correct existing information.</p>
-            <figure class="feat-shot"><img src="media/pt-calendar.jpg" alt="Calendar with the dates of the most recent period selected" loading="lazy" decoding="async"></figure>
           </div>
         </div>
         <div class="feat">
-          <div class="feat-h"><h3>Period Logging &amp; Management</h3></div>
+          <figure class="feat-shot" aria-label="Illustration of a period logged confirmation screen">
+            <div class="mock-phone" aria-hidden="true">
+              <div class="mock-top"></div>
+              <div class="mock-sheet">
+                <span class="mock-x">&times;</span>
+                <span class="mock-check"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <b class="mock-h">Period Logged!</b>
+                <span class="mock-d">16 – 19 October 2022</span>
+                <span class="mock-p">Your cycle predictions have been updated.</span>
+                <span class="mock-row"><span>Edit dates</span><span>&rsaquo;</span></span>
+                <span class="mock-btn">Done</span>
+              </div>
+            </div>
+          </figure>
           <div class="feat-b">
+            <h3>Period Logging &amp; Management</h3>
             <p>Users can record their periods and make changes to existing entries through dedicated logging and editing flows.</p>
             <p>Confirmation, saving and success states provide feedback throughout these interactions, helping users understand when information is being updated and when changes have been completed.</p>
           </div>
         </div>
         <div class="feat">
-          <div class="feat-h"><h3>Contextual Dashboard Integration</h3></div>
+          <figure class="feat-shot"><img src="media/pt-popup.jpg" alt="Pop-up announcing period predictions on the dashboard" loading="lazy" decoding="async"><img src="media/pt-dashboard-widget.jpg" alt="Dashboard with the Period Tracker widget in its first-time state" loading="lazy" decoding="async"></figure>
           <div class="feat-b">
+            <h3>Contextual Dashboard Integration</h3>
             <p>The Period Tracker extends beyond its dedicated calendar through an integrated dashboard widget. Rather than displaying the same information to everyone, the widget adapts to different tracking scenarios:</p>
             <ul class="states">
               <li><strong>First-time users</strong><span>An entry point into the tracking experience.</span></li>
@@ -800,7 +831,6 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
               <li><strong>Upcoming period</strong><span>Relevant predicted-period information for users with sufficient tracking history.</span></li>
             </ul>
             <p>This state-based approach keeps dashboard information relevant to the user's progress and avoids presenting predictions when there isn't enough tracking information.</p>
-            <figure class="feat-shot"><img src="media/pt-popup.jpg" alt="Pop-up announcing period predictions on the dashboard" loading="lazy" decoding="async"><img src="media/pt-dashboard-widget.jpg" alt="Dashboard with the Period Tracker widget in its first-time state" loading="lazy" decoding="async"></figure>
           </div>
         </div>
       </section>
@@ -808,21 +838,17 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
       <section class="st st-story" id="cs-outcomes" tabindex="-1">
         <h2>Outcomes</h2>
         <p class="st-statement">MacroActive grew from fitness and nutrition into wellness.</p>
-        <div class="st-pair">
-          <figure class="st-shot"><img src="media/pt-calendar.jpg" alt="Calendar for selecting the dates of the most recent period" loading="lazy" decoding="async"></figure>
-          <figure class="st-shot"><img src="media/pt-dashboard.jpg" alt="MacroActive dashboard with the Period Tracker widget" loading="lazy" decoding="async"></figure>
-        </div>
-        <div class="st-points">
-          <div><h4>Expanded Product Offering</h4><p>Added menstrual cycle tracking as a new wellness feature, broadening the range of experiences available within MacroActive.</p></div>
-          <div><h4>Connected Tracking Experience</h4><p>Brought cycle setup, calendar interactions, period logging and dashboard visibility together into a cohesive feature experience.</p></div>
-          <div><h4>Adaptive User Experience</h4><p>Established dedicated interface states for different tracking scenarios, accommodating first-time users, limited tracking history and upcoming period predictions.</p></div>
-          <div><h4>Flexible Cycle Management</h4><p>Enabled users to review, record and update their cycle information through dedicated interactions.</p></div>
+        <div class="st-stats">
+          <div><b>1</b><h4>New wellness capability</h4><p>Cycle tracking added to MacroActive alongside fitness and nutrition.</p></div>
+          <div><b>4</b><h4>Connected flows</h4><p>Setup, calendar, logging and dashboard, working as one feature.</p></div>
+          <div><b>3</b><h4>Adaptive widget states</h4><p>First-time, limited history and upcoming period.</p></div>
+          <div><b>24/7</b><h4>Editable cycle data</h4><p>Users can review, record and correct their cycle information.</p></div>
         </div>
       </section>`
   };
   const projects = [
     {slug:'macroactive', name:'MacroActive', year:'2024', line:'End-to-end solution for any fitness business', tags:['Health & Fitness','SAAS'], poster:'macroactive.jpg', intro:'Period Tracker', hero:'period-tracker.mp4', heroPoster:'period-tracker.jpg', story:PERIOD_TRACKER,
-      head:{title:'Period Tracker', line:"Bringing menstrual cycle tracking into MacroActive's fitness and nutrition ecosystem, for a more holistic wellness experience.", hl:'wellness', tags:['Wellness','Feature design','Health & Fitness']},
+      head:{title:'Period Tracker', line:"Bringing menstrual cycle tracking into MacroActive's fitness and nutrition ecosystem, for a more holistic wellness experience.", hl:'wellness'},
       role:'Senior Product Designer', platform:'Mobile, Web, Watch', visuals:['macroactive-current-signup.mp4']},
     {slug:'fitzky', name:'Fitzky', year:'2026', line:'Single membership for fitness, shopping & event booking', tags:['Health & Fitness','eCommerce'], poster:'fitzky.webp', role:'Senior Product Designer', platform:'Web, Mobile', visuals:['fitzky-cs.mp4']},
     {slug:'eventbook', name:'EventBook', year:'2025', line:'Schedule, plan and execute events with AI', tags:['AI','0-to-1'], poster:'eventbook.webp', role:'Design Lead', platform:'Web, Mobile', visuals:['eventbook-cs.mp4']},
@@ -855,7 +881,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
       <header class="cs-head">${p.head ? `
         <h1 class="cs-name" id="cs-title">${esc(p.head.title)}</h1>
         <p class="cs-line cs-line-wide">${p.head.hl ? esc(p.head.line).replace(esc(p.head.hl), `<span class="cs-hl">${esc(p.head.hl)}</span>`) : esc(p.head.line)}</p>
-        <div class="cs-tags">${p.head.tags.map(t=>`<span class="tag n">${esc(t)}</span>`).join('')}</div>` : `
+        ${(p.head.tags||[]).length ? `<div class="cs-tags">${p.head.tags.map(t=>`<span class="tag n">${esc(t)}</span>`).join('')}</div>` : ''}` : `
         <h1 class="cs-name" id="cs-title">${esc(p.name)}</h1>
         <p class="cs-line">${esc(p.line)}</p>
         <dl class="facts">
