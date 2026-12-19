@@ -378,6 +378,9 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
 .cs-main .st h2{margin:0 0 var(--s5);font:600 clamp(28px,3vw,40px)/1.15 var(--font-sans);letter-spacing:-.9px;color:var(--ink)}
 .st p{margin:0 0 1em;max-width:62ch;font:400 18px/1.6 var(--font-sans);letter-spacing:-.2px;color:var(--text-secondary)}
 .feat{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:var(--s5);padding:clamp(24px,3vw,36px) 0;border-top:1px solid var(--surface-subtle)}
+.feat-shot{margin:clamp(20px,2.5vw,28px) 0 0;display:flex;justify-content:center;gap:5%;height:clamp(260px,30vw,380px);overflow:hidden;border-radius:var(--r-lg);background:#FBE1EB}
+.feat-shot img{width:42%;max-width:220px;height:auto;align-self:flex-start;margin-top:7%;border-radius:18px 18px 0 0;box-shadow:0 14px 40px rgba(120,30,70,.18)}
+.feat-b p:has(+ .feat-shot){margin-bottom:0}
 .feat:last-child{border-bottom:1px solid var(--surface-subtle)}
 .cs-main .feat-h h3{margin:0;font:600 clamp(20px,2vw,24px)/1.25 var(--font-sans);letter-spacing:-.4px;color:var(--ink)}
 .feat-b p:last-child{margin-bottom:0}
@@ -391,6 +394,10 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
 .st-story p{max-width:56ch}
 .st-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);margin:clamp(28px,3.5vw,44px) 0 0}
 .st-shot{margin:0;aspect-ratio:4/5;overflow:hidden;border-radius:var(--r-lg);background:#FBC0D6 center/cover no-repeat;display:flex;justify-content:center}
+.st-banner{container-type:inline-size;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:clamp(6px,2.6cqw,10px);padding:8%;color:#fff}
+.st-banner span{font:500 clamp(11px,4cqw,15px)/1.2 var(--font-sans);letter-spacing:.01em;opacity:.85}
+.st-banner strong{font:400 clamp(20px,16cqw,60px)/.95 var(--font-display);letter-spacing:-1px;text-shadow:0 2px 24px rgba(0,0,0,.18)}
+.st-photo{background:linear-gradient(180deg,rgba(20,10,40,0) 42%,rgba(20,10,40,.42)),linear-gradient(115deg,#f06a9f 0%,#c46fb0 45%,#2f7fb5 100%),var(--photo) var(--pos,center)/cover no-repeat;background-blend-mode:normal,color,normal}
 .st-shot img{width:64%;height:auto;margin-top:12%;align-self:flex-start;border-radius:22px 22px 0 0;box-shadow:0 18px 48px rgba(120,30,70,.22)}
 .st-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px var(--s7);margin-top:clamp(36px,4.5vw,56px)}
 .st-points>div{padding-top:16px;border-top:1px solid var(--border,#e6e6e6)}
@@ -747,8 +754,8 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
         <p class="st-statement">Period tracking had to feel native in an app built for workouts and meals.</p>
         <p>It had to stay simple for first-timers, useful with little history, and easy to correct as dates change.</p>
         <div class="st-pair">
-          <figure class="st-shot" style="background-image:url(media/pt-bg-grid.jpg)"><img src="media/pt-popup.jpg" alt="Announcement pop-up introducing period tracking in MacroActive" loading="lazy" decoding="async"></figure>
-          <figure class="st-shot" style="background-image:url(media/pt-bg-yellow.jpg)"><img src="media/pt-length.jpg" alt="Cycle setup screen for entering average cycle length" loading="lazy" decoding="async"></figure>
+          <figure class="st-shot st-banner st-photo" style="--photo:url(media/pt-photo-sky.jpg);--pos:60% 30%"><span>Built for</span><strong>Workouts<br>&amp; meals</strong></figure>
+          <figure class="st-shot st-banner st-photo" style="--photo:url(media/pt-photo-mat.jpg);--pos:40% 40%"><span>Now making room for</span><strong>The cycle</strong></figure>
         </div>
         <div class="st-points">
           <div><h4>Simplifying cycle setup</h4><p>Making the initial configuration process clear without overwhelming users with too much information.</p></div>
@@ -765,6 +772,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
           <div class="feat-b">
             <p>The experience begins with a guided onboarding process that helps users configure their cycle information. Users can enter their average cycle length, period duration, and the date of their last period.</p>
             <p>The step-by-step approach keeps the initial setup focused and establishes the information needed for cycle tracking and predictions. Users can also revisit and update their details when needed.</p>
+            <figure class="feat-shot"><img src="media/pt-length.jpg" alt="Setup step asking how long a period lasts on average" loading="lazy" decoding="async"></figure>
           </div>
         </div>
         <div class="feat">
@@ -772,6 +780,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
           <div class="feat-b">
             <p>The calendar acts as the central interaction point for cycle tracking, bringing historical records, predicted dates and period management into one interface.</p>
             <p>Logged and predicted dates are presented visually, helping users understand their tracking history and anticipate upcoming periods. Date selection and editing interactions also allow users to record new periods or correct existing information.</p>
+            <figure class="feat-shot"><img src="media/pt-calendar.jpg" alt="Calendar with the dates of the most recent period selected" loading="lazy" decoding="async"></figure>
           </div>
         </div>
         <div class="feat">
@@ -791,13 +800,14 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
               <li><strong>Upcoming period</strong><span>Relevant predicted-period information for users with sufficient tracking history.</span></li>
             </ul>
             <p>This state-based approach keeps dashboard information relevant to the user's progress and avoids presenting predictions when there isn't enough tracking information.</p>
+            <figure class="feat-shot"><img src="media/pt-popup.jpg" alt="Pop-up announcing period predictions on the dashboard" loading="lazy" decoding="async"><img src="media/pt-dashboard-widget.jpg" alt="Dashboard with the Period Tracker widget in its first-time state" loading="lazy" decoding="async"></figure>
           </div>
         </div>
       </section>
 
       <section class="st st-story" id="cs-outcomes" tabindex="-1">
         <h2>Outcomes</h2>
-        <p class="st-statement">The Period Tracker introduced a new wellness capability to MacroActive, extending the platform's experience beyond fitness and nutrition.</p>
+        <p class="st-statement">MacroActive grew from fitness and nutrition into wellness.</p>
         <div class="st-pair">
           <figure class="st-shot"><img src="media/pt-calendar.jpg" alt="Calendar for selecting the dates of the most recent period" loading="lazy" decoding="async"></figure>
           <figure class="st-shot"><img src="media/pt-dashboard.jpg" alt="MacroActive dashboard with the Period Tracker widget" loading="lazy" decoding="async"></figure>
