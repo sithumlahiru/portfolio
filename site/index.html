@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Site tools · Sithum Lahiru</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;800&display=swap">
+<style>
+@font-face{font-family:"PP Palma Heavy";src:url("/fonts/PPPalma-Heavy.otf") format("opentype");font-weight:800;font-display:swap}
+:root{color-scheme:light;--ink:#121212;--muted:#767676;--secondary:#555;--subtle:#ebebeb;--accent:#1951d4;--font-display:"PP Palma Heavy","Arial Black",sans-serif;--font-sans:"Host Grotesk",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:500 16px/20.8px var(--font-sans);letter-spacing:-.32px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{padding:0 20px 120px}
+.hero{padding:clamp(56px,9vw,120px) 0 clamp(32px,5vw,56px)}
+.hero h1{margin:0;font:800 clamp(52px,9.6vw,148px)/1.04 var(--font-display);letter-spacing:-.035em}
+.hero p{margin:20px 0 0;max-width:52ch;font:400 18px/1.6 var(--font-sans);letter-spacing:-.2px;color:var(--secondary)}
+h2{margin:48px 0 16px;padding-bottom:12px;border-bottom:1px solid var(--ink);font:600 clamp(22px,2.2vw,28px)/1.3 var(--font-sans);letter-spacing:-.5px}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.tool{display:grid;gap:12px;align-content:start;padding:24px;border:1px solid var(--subtle);border-radius:12px;text-decoration:none;transition:border-color .15s,transform .15s}
+.tool:hover{border-color:#bbb;transform:translateY(-2px)}
+.tool svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tool b{font:600 20px/1.25 var(--font-sans);letter-spacing:-.3px}
+.tool p{margin:0;font:400 15px/1.5 var(--font-sans);letter-spacing:0;color:var(--secondary)}
+.tool ul{margin:0;padding:0 0 0 1.1em;font:400 14px/1.6 var(--font-sans);letter-spacing:0;color:var(--muted)}
+.tool .status{justify-self:start;padding:4px 8px;border-radius:4px;background:var(--subtle);font:600 13px/18px var(--font-sans);letter-spacing:0}
+.tool .status.warn{background:#fff3d6;color:#8a5a00}.tool .status.ok{background:#dcf5e6;color:#1a7f4b}
+.tool .go{font:600 14px/1 var(--font-sans);letter-spacing:0;color:var(--accent)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.list a{display:flex;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:8px;background:#f4f4f4;text-decoration:none;font:500 15px/20px var(--font-sans);letter-spacing:0}
+.list a:hover{background:var(--subtle)}
+.list a span{color:var(--muted);font-weight:400}
+@media (prefers-reduced-motion:reduce){.tool{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <h1>Site tools</h1>
+    <p>Pages for looking after sithum.design. They aren’t linked from the site and search engines are told to skip them.</p>
+  </div>
+
+  <h2 data-nav="Tools">Tools</h2>
+  <div class="tools">
+    <a class="tool" href="/site/seo/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <b>SEO console</b>
+      <p>Edit the title, description, share card, profile links and verification codes, then apply them to staging or the live site.</p>
+      <ul><li>Google and share-card previews</li><li>Checks for missing or too-long text</li><li>Commits straight to GitHub</li></ul>
+      <span class="status" id="seoStatus">Checking…</span>
+      <span class="go">Open SEO console →</span>
+    </a>
+    <a class="tool" href="/site/styles/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A4.6 4.6 0 0 0 22 9.8C22 6 17.5 3 12 3Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15.5" cy="7.5" r="1"/></svg>
+      <b>Styles</b>
+      <p>Every colour, font and text style the site uses, with live samples and the CSS behind each one.</p>
+      <ul><li>44 colours, click to copy</li><li>3 font families</li><li>35 text styles</li></ul>
+      <span class="status">Updated by hand when the site’s CSS changes</span>
+      <span class="go">Open styles →</span>
+    </a>
+  </div>
+
+  <h2 data-nav="Site files">Site files</h2>
+  <div class="list">
+    <a href="/robots.txt" target="_blank" rel="noopener">robots.txt<span>↗</span></a>
+    <a href="/sitemap.xml" target="_blank" rel="noopener">sitemap.xml<span>↗</span></a>
+    <a href="/media/share.png" target="_blank" rel="noopener">Share image<span>1200 × 630 ↗</span></a>
+    <a href="/Sithum-Lahiru-Resume-2026.pdf" target="_blank" rel="noopener">Resume PDF<span>↗</span></a>
+  </div>
+
+  <h2 data-nav="Environments">Environments</h2>
+  <div class="list">
+    <a href="https://sithum.design" target="_blank" rel="noopener">Live<span>sithum.design ↗</span></a>
+    <a href="https://staging-portfolio.sithumlahiru-ux.workers.dev" target="_blank" rel="noopener">Staging<span>workers.dev ↗</span></a>
+    <a href="https://github.com/sithumlahiru/portfolio" target="_blank" rel="noopener">GitHub<span>repo ↗</span></a>
+  </div>
+</main>
+
+<script type="module">
+import { checks } from '/site/seo/seo.js';
+const el = document.getElementById('seoStatus');
+try {
+  const list = checks(await (await fetch('/site/seo/settings.json', { cache: 'no-store' })).json());
+  const issues = list.filter((c) => c.level !== 'ok').length;
+  el.textContent = issues ? `${issues} check${issues > 1 ? 's' : ''} to look at` : 'All checks pass';
+  el.classList.add(issues ? 'warn' : 'ok');
+} catch { el.textContent = 'Couldn’t read the settings'; }
+</script>
+<script src="/site/nav.js" defer></script>
+</body>
+</html>
