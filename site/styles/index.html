@@ -21,15 +21,21 @@ body{margin:0;background:var(--surface);color:var(--ink);font:500 16px/20.8px va
 a{color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;padding:16px var(--gutter);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--surface-subtle)}
+.top .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.top .brand img{width:20px;height:20px}
+.top nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.top nav a{text-decoration:none;font:400 14px/16.8px var(--font-sans);letter-spacing:0;padding:8px 12px;border-radius:8px}
+.top nav a:hover{background:var(--surface-subtle)}
+.top .brand{white-space:nowrap}
+@media (max-width:480px){.top .brand span{display:none}.top nav{flex-wrap:nowrap}.top nav a{padding:8px}}
 
 main{padding:0 var(--gutter) 120px}
 .hero{padding:clamp(56px,9vw,120px) 0 clamp(40px,6vw,72px)}
 .hero h1{margin:0;font:800 clamp(52px,9.6vw,148px)/1.04 var(--font-display);letter-spacing:-.035em}
 .hero p{margin:20px 0 0;max-width:52ch;font:400 18px/1.6 var(--font-sans);letter-spacing:-.2px;color:var(--text-secondary)}
 
-section,[data-nav-sub]{scroll-margin-top:24px}
-section{padding:56px 0 0}
-@media (max-width:899px){section,[data-nav-sub]{scroll-margin-top:72px}}
+section{padding:56px 0 0;scroll-margin-top:72px}
 .sh{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:0 0 16px;margin:0 0 24px;border-bottom:1px solid var(--ink)}
 .sh h2{margin:0;font:600 clamp(28px,3vw,40px)/1.15 var(--font-sans);letter-spacing:-.9px}
 .sh span{font:400 14px/19.6px var(--font-sans);letter-spacing:0;color:var(--text-muted)}
@@ -84,27 +90,36 @@ mark{background:var(--highlight);color:inherit;padding:0 .08em;border-radius:2px
 </head>
 <body>
 
+<header class="top">
+  <a class="brand" href="/" aria-label="Sithum Lahiru, home"><img src="/favicon-32.png" alt=""><span>Sithum Lahiru</span></a>
+  <nav aria-label="Sections">
+    <a href="#colours">Colours</a>
+    <a href="#fonts">Fonts</a>
+    <a href="#text">Text styles</a>
+  </nav>
+</header>
+
 <main>
   <div class="hero">
     <h1>Styles</h1>
     <p>Every colour, font and text style used on sithum.design, taken from the site’s CSS. Click a colour to copy its value.</p>
   </div>
 
-  <section id="colours" data-nav="Colours">
+  <section id="colours">
     <div class="sh"><h2>Colours</h2><span id="colourCount"></span></div>
-    <h3 class="sub" data-nav-sub="Core tokens">Core tokens<small>The CSS variables the whole site is built on.</small></h3>
+    <h3 class="sub">Core tokens<small>The CSS variables the whole site is built on.</small></h3>
     <div class="swatches" data-group="core"></div>
-    <h3 class="sub" data-nav-sub="Neutrals">Neutrals<small>Greys used for panels, cards, borders and the phone mockups.</small></h3>
+    <h3 class="sub">Neutrals<small>Greys used for panels, cards, borders and the phone mockups.</small></h3>
     <div class="swatches" data-group="neutral"></div>
-    <h3 class="sub" data-nav-sub="Accents">Accents<small>One-off colours with a single job each.</small></h3>
+    <h3 class="sub">Accents<small>One-off colours with a single job each.</small></h3>
     <div class="swatches" data-group="accent"></div>
-    <h3 class="sub" data-nav-sub="Overlays">Overlays<small>See-through colours laid over images, video and dark surfaces.</small></h3>
+    <h3 class="sub">Overlays<small>See-through colours laid over images, video and dark surfaces.</small></h3>
     <div class="swatches" data-group="overlay"></div>
-    <h3 class="sub" data-nav-sub="Gradients">Gradients</h3>
+    <h3 class="sub">Gradients</h3>
     <div class="grads swatches" data-group="gradient"></div>
   </section>
 
-  <section id="fonts" data-nav="Fonts">
+  <section id="fonts">
     <div class="sh"><h2>Fonts</h2><span>3 families</span></div>
     <div class="fonts">
       <article class="font">
@@ -131,13 +146,13 @@ mark{background:var(--highlight);color:inherit;padding:0 .08em;border-radius:2px
     </div>
   </section>
 
-  <section id="text" data-nav="Text styles">
+  <section id="text">
     <div class="sh"><h2>Text styles</h2><span id="textCount"></span></div>
-    <div data-text="display" data-nav-sub="Display"></div>
-    <div data-text="heading" data-nav-sub="Headings"></div>
-    <div data-text="body" data-nav-sub="Body"></div>
-    <div data-text="ui" data-nav-sub="Interface"></div>
-    <div data-text="mock" data-nav-sub="Mockups"></div>
+    <div data-text="display"></div>
+    <div data-text="heading"></div>
+    <div data-text="body"></div>
+    <div data-text="ui"></div>
+    <div data-text="mock"></div>
   </section>
 </main>
 
@@ -304,6 +319,5 @@ function show(msg) {
   t = setTimeout(() => el.classList.remove('on'), 1800);
 }
 </script>
-<script src="/site/nav.js" defer></script>
 </body>
 </html>

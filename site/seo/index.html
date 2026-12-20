@@ -26,7 +26,7 @@ button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#bdbdbd}
 .pill::before{content:"";width:8px;height:8px;border-radius:50%;background:#777}
 .pill.on::before{background:#3ccf7e}
-@media (max-width:640px){.bar{gap:8px;padding:10px 12px}.bar h1{flex:1;overflow:hidden;text-overflow:ellipsis}.bar h1 span,.bar .sp,.pill,.m-hide{display:none}.bar .btn,.bar select{padding:0 8px}}
+@media (max-width:640px){.bar{gap:8px}.bar h1 span{display:none}.pill{font-size:0;gap:0}.bar .btn,.bar select{padding:0 8px}}
 
 .btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:6px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-weight:600;font-size:13px;white-space:nowrap}
 .btn:hover{border-color:#bbb}
@@ -38,7 +38,7 @@ select{height:32px;padding:0 8px;border-radius:6px;border:1px solid var(--line);
 .layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:20px;padding:20px 20px 96px;align-items:start}
 @media (max-width:980px){.layout{grid-template-columns:1fr}}
 
-.card{scroll-margin-top:76px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;margin:0 0 16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;margin:0 0 16px}
 .card h2{margin:0 0 4px;font-size:15px;font-weight:600}
 .card>p{margin:0 0 16px;color:var(--muted)}
 .field{display:grid;gap:6px;margin:0 0 14px;align-content:start}
@@ -99,7 +99,7 @@ pre.out{margin:0 0 14px;padding:12px;background:var(--subtle);border-radius:6px;
 .console .ok{color:#6fdc9c}.console .err{color:#ff8a8a}.console .dim{color:#8a8a8a}
 .console a{color:#8fb1ff}
 
-.foot{position:fixed;left:var(--sn-w,0px);right:0;bottom:0;z-index:5;display:flex;align-items:center;gap:12px;padding:12px 20px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;gap:12px;padding:12px 20px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
 .foot .status{font-weight:600;white-space:nowrap}
 .foot .status.dirty{color:var(--accent)}
 .foot input{flex:1;max-width:520px}
@@ -116,7 +116,7 @@ dialog .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
 </head>
 <body>
 
-<header class="bar" data-nav-slot>
+<header class="bar">
   <h1>SEO console <span>· sithum.design</span></h1>
   <div class="sp"></div>
   <label class="pill" id="pill">Not connected</label>
@@ -130,7 +130,7 @@ dialog .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
 <div class="layout">
   <form id="form" autocomplete="off" onsubmit="return false">
 
-    <section class="card" data-nav="Search result">
+    <section class="card">
       <h2>Search result</h2>
       <p>What Google shows for the site, and the address it treats as the real one.</p>
       <div class="field">
@@ -167,7 +167,7 @@ dialog .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
       </div>
     </section>
 
-    <section class="card" data-nav="Indexing">
+    <section class="card">
       <h2>Indexing</h2>
       <p>Whether search engines may list the site, and the robots.txt they read first. The /site/ pages are always kept out.</p>
       <label class="toggle"><input type="checkbox" data-path="robots.index"><span>Let search engines index the site<small>Turn off to hide the whole site from search results.</small></span></label>
@@ -182,7 +182,7 @@ dialog .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
       </div>
     </section>
 
-    <section class="card" data-nav="Sharing">
+    <section class="card">
       <h2>Sharing</h2>
       <p>The card people see when the link is posted on LinkedIn, X, Slack or iMessage. Leave title and description empty to reuse the search ones.</p>
       <div class="row">
@@ -218,7 +218,7 @@ dialog .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
       </div>
     </section>
 
-    <section class="card" data-nav="About you">
+    <section class="card">
       <h2>About you</h2>
       <p>Structured data that tells Google who the site belongs to and which profiles are yours.</p>
       <div class="row">
@@ -257,7 +257,7 @@ dialog .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
       </div>
     </section>
 
-    <section class="card" data-nav="Verification">
+    <section class="card">
       <h2>Verification</h2>
       <p>Codes from Google Search Console and Bing Webmaster Tools. Paste only the content value, not the whole tag.</p>
       <div class="row">
@@ -533,7 +533,7 @@ function updatePill() {
   const on = !!getToken();
   $('#pill').textContent = on ? 'Connected' : 'Not connected';
   $('#pill').classList.toggle('on', on);
-  $('#connectBtn').innerHTML = on ? 'Token' : 'Connect<span class="m-hide"> GitHub</span>';
+  $('#connectBtn').textContent = on ? 'Token' : 'Connect GitHub';
 }
 $('#connectBtn').onclick = () => { $('#token').value = getToken(); $('#connect').showModal(); };
 $('#disconnectBtn').onclick = () => { setToken(''); updatePill(); render(); $('#connect').close(); log('Token forgotten on this browser.', 'dim'); };
@@ -617,6 +617,5 @@ $('#applyBtn').onclick = async () => {
 updatePill();
 load();
 </script>
-<script src="/site/nav.js" defer></script>
 </body>
 </html>
