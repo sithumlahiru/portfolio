@@ -21,21 +21,48 @@ body{margin:0;background:var(--surface);color:var(--ink);font:500 16px/20.8px va
 a{color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;padding:16px var(--gutter);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--surface-subtle)}
-.top .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-.top .brand img{width:20px;height:20px}
-.top nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
-.top nav a{text-decoration:none;font:400 14px/16.8px var(--font-sans);letter-spacing:0;padding:8px 12px;border-radius:8px}
-.top nav a:hover{background:var(--surface-subtle)}
-.top .brand{white-space:nowrap}
-@media (max-width:480px){.top .brand span{display:none}.top nav{flex-wrap:nowrap}.top nav a{padding:8px}}
+/* side menu: fixed on wide screens, a slide-out drawer on phones */
+.side{position:fixed;inset:0 auto 0 0;z-index:30;width:240px;display:flex;flex-direction:column;background:var(--surface);border-right:1px solid var(--surface-subtle)}
+.side .brand{display:flex;align-items:center;gap:10px;padding:16px var(--gutter);text-decoration:none;white-space:nowrap;border-bottom:1px solid var(--surface-subtle)}
+.side .brand img{width:20px;height:20px}
+.side nav{flex:1;overflow-y:auto;padding:16px 12px 24px;overscroll-behavior:contain}
+.side .label{margin:0 8px 8px;font:600 11px/1 var(--font-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)}
+.side ol{list-style:none;margin:0;padding:0}
+.side ol ol{margin:2px 0 10px 8px;border-left:1px solid var(--surface-subtle)}
+.side a.l1{display:flex;justify-content:space-between;align-items:baseline;padding:8px;border-radius:8px;text-decoration:none;font:600 15px/20px var(--font-sans);letter-spacing:-.1px}
+.side a.l1 span{font:400 12px/1 var(--font-sans);color:var(--text-muted);letter-spacing:0}
+.side a.l1:hover{background:#f4f4f4}
+.side a.l2{display:block;margin-left:-1px;padding:5px 8px 5px 14px;border-left:2px solid transparent;text-decoration:none;font:400 14px/19.6px var(--font-sans);letter-spacing:0;color:var(--text-muted);transition:color .15s,border-color .15s}
+.side a.l2:hover{color:var(--ink)}
+.side a[aria-current=true]{color:var(--ink)}
+.side a.l2[aria-current=true]{font-weight:600;border-left-color:var(--accent)}
+.side .close{display:none}
+.top{display:none}
+.scrim{display:none}
+.mbtn{all:unset;box-sizing:border-box;display:inline-grid;place-items:center;width:36px;height:36px;border-radius:8px;cursor:pointer}
+.mbtn:hover{background:var(--surface-subtle)}
+.mbtn:focus-visible{outline:2px solid var(--accent)}
+.mbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+@media (min-width:900px){body{padding-left:240px}}
+@media (max-width:899px){
+  .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:10px 12px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--surface-subtle);font:600 15px/1 var(--font-sans)}
+  .side{width:min(280px,86vw);transform:translateX(-100%);transition:transform .25s cubic-bezier(.16,1,.3,1)}
+  .side .close{display:inline-grid;position:absolute;top:8px;right:8px}
+  .scrim{display:block;position:fixed;inset:0;z-index:25;background:rgba(18,18,18,.4);opacity:0;pointer-events:none;transition:opacity .2s}
+  html.menu-open .side{transform:none;box-shadow:0 0 40px rgba(0,0,0,.18)}
+  html.menu-open .scrim{opacity:1;pointer-events:auto}
+  html.menu-open{overflow:hidden}
+}
+@media (prefers-reduced-motion:reduce){.side,.scrim{transition:none}}
 
 main{padding:0 var(--gutter) 120px}
 .hero{padding:clamp(56px,9vw,120px) 0 clamp(40px,6vw,72px)}
 .hero h1{margin:0;font:800 clamp(52px,9.6vw,148px)/1.04 var(--font-display);letter-spacing:-.035em}
 .hero p{margin:20px 0 0;max-width:52ch;font:400 18px/1.6 var(--font-sans);letter-spacing:-.2px;color:var(--text-secondary)}
 
-section{padding:56px 0 0;scroll-margin-top:72px}
+section{padding:56px 0 0}
+section,.sub,[data-text]{scroll-margin-top:24px}
+@media (max-width:899px){section,.sub,[data-text]{scroll-margin-top:72px}}
 .sh{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:0 0 16px;margin:0 0 24px;border-bottom:1px solid var(--ink)}
 .sh h2{margin:0;font:600 clamp(28px,3vw,40px)/1.15 var(--font-sans);letter-spacing:-.9px}
 .sh span{font:400 14px/19.6px var(--font-sans);letter-spacing:0;color:var(--text-muted)}
@@ -91,13 +118,37 @@ mark{background:var(--highlight);color:inherit;padding:0 .08em;border-radius:2px
 <body>
 
 <header class="top">
-  <a class="brand" href="/" aria-label="Sithum Lahiru, home"><img src="/favicon-32.png" alt=""><span>Sithum Lahiru</span></a>
-  <nav aria-label="Sections">
-    <a href="#colours">Colours</a>
-    <a href="#fonts">Fonts</a>
-    <a href="#text">Text styles</a>
-  </nav>
+  <button class="mbtn" type="button" id="menuBtn" aria-label="Open menu" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  Styles
 </header>
+
+<aside class="side" id="side">
+  <a class="brand" href="/" aria-label="Sithum Lahiru, home"><img src="/favicon-32.png" alt=""><span>Sithum Lahiru</span></a>
+  <button class="mbtn close" type="button" id="menuClose" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <nav aria-label="Sections">
+    <p class="label">Styles</p>
+    <ol>
+      <li><a class="l1" href="#colours">Colours <span>44</span></a>
+        <ol>
+          <li><a class="l2" href="#core">Core tokens</a></li>
+          <li><a class="l2" href="#neutrals">Neutrals</a></li>
+          <li><a class="l2" href="#accents">Accents</a></li>
+          <li><a class="l2" href="#overlays">Overlays</a></li>
+          <li><a class="l2" href="#gradients">Gradients</a></li>
+        </ol></li>
+      <li><a class="l1" href="#fonts">Fonts <span>3</span></a></li>
+      <li><a class="l1" href="#text">Text styles <span>35</span></a>
+        <ol>
+          <li><a class="l2" href="#t-display">Display</a></li>
+          <li><a class="l2" href="#t-heading">Headings</a></li>
+          <li><a class="l2" href="#t-body">Body</a></li>
+          <li><a class="l2" href="#t-ui">Interface</a></li>
+          <li><a class="l2" href="#t-mock">Mockups</a></li>
+        </ol></li>
+    </ol>
+  </nav>
+</aside>
+<div class="scrim" id="scrim"></div>
 
 <main>
   <div class="hero">
@@ -107,15 +158,15 @@ mark{background:var(--highlight);color:inherit;padding:0 .08em;border-radius:2px
 
   <section id="colours">
     <div class="sh"><h2>Colours</h2><span id="colourCount"></span></div>
-    <h3 class="sub">Core tokens<small>The CSS variables the whole site is built on.</small></h3>
+    <h3 class="sub" id="core">Core tokens<small>The CSS variables the whole site is built on.</small></h3>
     <div class="swatches" data-group="core"></div>
-    <h3 class="sub">Neutrals<small>Greys used for panels, cards, borders and the phone mockups.</small></h3>
+    <h3 class="sub" id="neutrals">Neutrals<small>Greys used for panels, cards, borders and the phone mockups.</small></h3>
     <div class="swatches" data-group="neutral"></div>
-    <h3 class="sub">Accents<small>One-off colours with a single job each.</small></h3>
+    <h3 class="sub" id="accents">Accents<small>One-off colours with a single job each.</small></h3>
     <div class="swatches" data-group="accent"></div>
-    <h3 class="sub">Overlays<small>See-through colours laid over images, video and dark surfaces.</small></h3>
+    <h3 class="sub" id="overlays">Overlays<small>See-through colours laid over images, video and dark surfaces.</small></h3>
     <div class="swatches" data-group="overlay"></div>
-    <h3 class="sub">Gradients</h3>
+    <h3 class="sub" id="gradients">Gradients</h3>
     <div class="grads swatches" data-group="gradient"></div>
   </section>
 
@@ -148,11 +199,11 @@ mark{background:var(--highlight);color:inherit;padding:0 .08em;border-radius:2px
 
   <section id="text">
     <div class="sh"><h2>Text styles</h2><span id="textCount"></span></div>
-    <div data-text="display"></div>
-    <div data-text="heading"></div>
-    <div data-text="body"></div>
-    <div data-text="ui"></div>
-    <div data-text="mock"></div>
+    <div data-text="display" id="t-display"></div>
+    <div data-text="heading" id="t-heading"></div>
+    <div data-text="body" id="t-body"></div>
+    <div data-text="ui" id="t-ui"></div>
+    <div data-text="mock" id="t-mock"></div>
   </section>
 </main>
 
@@ -318,6 +369,36 @@ function show(msg) {
   clearTimeout(t);
   t = setTimeout(() => el.classList.remove('on'), 1800);
 }
+
+// ---------- side menu ----------
+const menuBtn = document.getElementById('menuBtn');
+const setMenu = (open) => {
+  document.documentElement.classList.toggle('menu-open', open);
+  menuBtn.setAttribute('aria-expanded', String(open));
+  (open ? document.getElementById('menuClose') : menuBtn).focus();
+};
+menuBtn.onclick = () => setMenu(true);
+document.getElementById('menuClose').onclick = () => setMenu(false);
+document.getElementById('scrim').onclick = () => setMenu(false);
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.documentElement.classList.contains('menu-open')) setMenu(false); });
+document.querySelector('.side nav').addEventListener('click', (e) => { if (e.target.closest('a')) document.documentElement.classList.remove('menu-open'); });
+
+// highlight the section in view
+const navLinks = [...document.querySelectorAll('.side nav a')];
+const spyTargets = navLinks.map((a) => document.getElementById(a.hash.slice(1)));
+function spy() {
+  const line = innerHeight * 0.3;
+  let i = 0;
+  spyTargets.forEach((el, n) => { if (el.getBoundingClientRect().top <= line) i = n; });
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) i = spyTargets.length - 1;
+  const active = navLinks[i];
+  const parent = active.classList.contains('l2') ? active.closest('ol').previousElementSibling : null;
+  for (const a of navLinks) a.setAttribute('aria-current', String(a === active || a === parent));
+}
+let spyRaf = 0;
+addEventListener('scroll', () => { cancelAnimationFrame(spyRaf); spyRaf = requestAnimationFrame(spy); }, { passive: true });
+addEventListener('resize', spy);
+spy();
 </script>
 </body>
 </html>
