@@ -1,0 +1,48 @@
+{
+  "siteUrl": "https://sithum.design",
+  "canonical": "/",
+  "title": "Sithum Lahiru · Product Designer in New Zealand",
+  "description": "Product designer based in New Zealand with 8 years of experience. Design Lead at Type B Digital, designing health, fitness, SaaS and eCommerce products.",
+  "author": "Sithum Lahiru",
+  "locale": "en_NZ",
+  "themeColor": "#ffffff",
+  "robots": {
+    "index": true,
+    "follow": true,
+    "extra": ""
+  },
+  "og": {
+    "siteName": "Sithum Lahiru",
+    "title": "",
+    "description": "",
+    "image": "/media/share.png",
+    "imageWidth": "1200",
+    "imageHeight": "630",
+    "imageAlt": "Sithum Lahiru, Product Designer"
+  },
+  "twitter": {
+    "card": "summary_large_image",
+    "handle": ""
+  },
+  "person": {
+    "name": "Sithum Lahiru",
+    "jobTitle": "Product Designer",
+    "image": "",
+    "email": "",
+    "worksForName": "Type B Digital",
+    "worksForUrl": "https://typeb.digital",
+    "country": "NZ",
+    "sameAs": [
+      "https://www.linkedin.com/in/sithumlahiru/",
+      "https://dribbble.com/sithumlahiru",
+      "https://www.behance.net/sithumlahiru"
+    ]
+  },
+  "verification": {
+    "google": "",
+    "bing": ""
+  },
+  "sitemap": {
+    "extra": []
+  }
+}

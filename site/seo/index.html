@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SEO console · Sithum Lahiru</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;800&display=swap">
+<style>
+:root{color-scheme:light;--surface:#fff;--subtle:#f4f4f4;--line:#e4e4e4;--ink:#121212;--muted:#666;--faint:#8a8a8a;--accent:#1951d4;--ok:#1a7f4b;--warn:#a15c00;--error:#c0262d;
+  --r:8px;--font:"Host Grotesk",system-ui,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--subtle);color:var(--ink);font:500 14px/1.45 var(--font);letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:12px 20px;background:var(--ink);color:#fff}
+.bar h1{margin:0;font-size:15px;font-weight:600;white-space:nowrap}
+.bar h1 span{color:#9a9a9a;font-weight:500}
+.bar .sp{flex:1}
+.bar select,.bar .btn{background:#2a2a2a;border:1px solid #3a3a3a;color:#fff}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#bdbdbd}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:#777}
+.pill.on::before{background:#3ccf7e}
+@media (max-width:640px){.bar{gap:8px}.bar h1 span{display:none}.pill{font-size:0;gap:0}.bar .btn,.bar select{padding:0 8px}}
+
+.btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:6px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-weight:600;font-size:13px;white-space:nowrap}
+.btn:hover{border-color:#bbb}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:#1444b4}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+select{height:32px;padding:0 8px;border-radius:6px;border:1px solid var(--line);background:var(--surface)}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:20px;padding:20px 20px 96px;align-items:start}
+@media (max-width:980px){.layout{grid-template-columns:1fr}}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;margin:0 0 16px}
+.card h2{margin:0 0 4px;font-size:15px;font-weight:600}
+.card>p{margin:0 0 16px;color:var(--muted)}
+.field{display:grid;gap:6px;margin:0 0 14px;align-content:start}
+.field:last-child{margin-bottom:0}
+.field label,.field .lbl{font-weight:600;font-size:13px;display:flex;justify-content:space-between;gap:8px}
+.field small{color:var(--faint);font-weight:500}
+.field small.over{color:var(--warn)}
+.hint{color:var(--muted);font-size:12.5px;margin:0}
+input[type=text],input[type=url],input[type=password],input[type=email],textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#fff}
+input:focus,textarea:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(25,81,212,.12)}
+textarea{resize:vertical;min-height:64px}
+textarea.code{font:12.5px/1.5 var(--mono)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}
+.row:last-child{margin-bottom:0}
+.row>.field{margin:0}
+@media (max-width:640px){.row{grid-template-columns:1fr}}
+.toggle{display:flex;align-items:center;gap:10px;padding:8px 0;font-weight:600;font-size:13px;cursor:pointer}
+.toggle input{width:16px;height:16px;accent-color:var(--accent)}
+.toggle span small{display:block;font-weight:500;color:var(--muted)}
+.imgrow{display:flex;gap:8px}
+.imgrow input{flex:1}
+
+.side{position:sticky;top:72px;display:grid;gap:16px}
+@media (max-width:980px){.side{position:static}}
+.tabs{display:flex;gap:4px;margin:-6px 0 14px;border-bottom:1px solid var(--line)}
+.tabs button{border:0;background:none;padding:8px 10px;margin-bottom:-1px;border-bottom:2px solid transparent;cursor:pointer;font-weight:600;color:var(--muted)}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+.panel[hidden]{display:none}
+.eyebrow{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);margin:0 0 8px}
+
+.serp{font-family:Arial,sans-serif;letter-spacing:0;margin:0 0 20px}
+.serp .site{display:flex;align-items:center;gap:10px;margin:0 0 4px}
+.serp .site img{width:26px;height:26px;border-radius:50%;background:#f1f3f4;padding:4px}
+.serp .site b{display:block;font-weight:400;font-size:14px;color:#202124}
+.serp .site span{font-size:12px;color:#4d5156}
+.serp .t{font-size:20px;line-height:1.3;color:#1a0dab;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.serp .d{font-size:14px;line-height:1.58;color:#4d5156;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+.share{border:1px solid var(--line);border-radius:10px;overflow:hidden;font-family:system-ui,sans-serif;letter-spacing:0}
+.share .img{aspect-ratio:1200/630;background:#eee center/cover no-repeat;display:grid;place-items:center;color:var(--faint);font-size:13px}
+.share .meta{padding:10px 12px;background:#f7f7f7}
+.share .meta span{font-size:12px;color:#666;text-transform:uppercase}
+.share .meta b{display:block;font-size:15px;line-height:1.3;margin:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.share .meta p{margin:0;font-size:13px;color:#555;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.checks li{display:grid;grid-template-columns:16px 1fr;gap:8px;font-size:13px}
+.checks li::before{content:"";width:8px;height:8px;border-radius:50%;margin-top:6px;background:var(--ok)}
+.checks li.warn::before{background:var(--warn)}
+.checks li.error::before{background:var(--error)}
+
+pre.out{margin:0 0 14px;padding:12px;background:var(--subtle);border-radius:6px;font:12px/1.5 var(--mono);white-space:pre-wrap;word-break:break-all;max-height:320px;overflow:auto}
+
+.console{background:var(--ink);color:#d6d6d6;border-radius:12px;padding:14px 16px;font:12px/1.6 var(--mono);min-height:120px;max-height:260px;overflow:auto}
+.console .h{display:flex;justify-content:space-between;color:#8a8a8a;margin:0 0 6px}
+.console .h button{background:none;border:0;color:#8a8a8a;cursor:pointer;font:inherit;padding:0}
+.console div.l{white-space:pre-wrap;word-break:break-word}
+.console .ok{color:#6fdc9c}.console .err{color:#ff8a8a}.console .dim{color:#8a8a8a}
+.console a{color:#8fb1ff}
+
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;gap:12px;padding:12px 20px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+.foot .status{font-weight:600;white-space:nowrap}
+.foot .status.dirty{color:var(--accent)}
+.foot input{flex:1;max-width:520px}
+.foot .sp{flex:1}
+@media (max-width:640px){.foot{flex-wrap:wrap}.foot input{order:5;max-width:none;flex-basis:100%}.foot .sp{display:none}}
+
+dialog{border:0;border-radius:12px;padding:24px;width:min(480px,calc(100vw - 40px));box-shadow:0 20px 60px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(18,18,18,.5)}
+dialog h2{margin:0 0 8px;font-size:17px}
+dialog ol{margin:0 0 16px;padding-left:20px;color:var(--muted)}
+dialog ol li{margin:0 0 4px}
+dialog .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <h1>SEO console <span>· sithum.design</span></h1>
+  <div class="sp"></div>
+  <label class="pill" id="pill">Not connected</label>
+  <select id="branch" aria-label="Branch to read and write">
+    <option value="staging">staging</option>
+    <option value="main">main (live site)</option>
+  </select>
+  <button class="btn" id="connectBtn" type="button">Connect GitHub</button>
+</header>
+
+<div class="layout">
+  <form id="form" autocomplete="off" onsubmit="return false">
+
+    <section class="card">
+      <h2>Search result</h2>
+      <p>What Google shows for the site, and the address it treats as the real one.</p>
+      <div class="field">
+        <label for="f-title">Page title <small data-count="title" data-max="60"></small></label>
+        <input type="text" id="f-title" data-path="title">
+      </div>
+      <div class="field">
+        <label for="f-desc">Description <small data-count="description" data-max="160"></small></label>
+        <textarea id="f-desc" data-path="description" rows="3"></textarea>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="f-site">Site address</label>
+          <input type="url" id="f-site" data-path="siteUrl">
+        </div>
+        <div class="field">
+          <label for="f-canon">Canonical path</label>
+          <input type="text" id="f-canon" data-path="canonical">
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="f-author">Author</label>
+          <input type="text" id="f-author" data-path="author">
+        </div>
+        <div class="field">
+          <label for="f-locale">Locale</label>
+          <input type="text" id="f-locale" data-path="locale" placeholder="en_NZ">
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-theme">Browser theme colour</label>
+        <input type="text" id="f-theme" data-path="themeColor" placeholder="#ffffff">
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Indexing</h2>
+      <p>Whether search engines may list the site, and the robots.txt they read first. The /site/ pages are always kept out.</p>
+      <label class="toggle"><input type="checkbox" data-path="robots.index"><span>Let search engines index the site<small>Turn off to hide the whole site from search results.</small></span></label>
+      <label class="toggle"><input type="checkbox" data-path="robots.follow"><span>Let search engines follow links</span></label>
+      <div class="field" style="margin-top:10px">
+        <label for="f-robots">Extra robots.txt lines</label>
+        <textarea id="f-robots" class="code" data-path="robots.extra" rows="3" placeholder="Disallow: /media/"></textarea>
+      </div>
+      <div class="field">
+        <label for="f-sitemap">Extra sitemap pages <small>one path per line</small></label>
+        <textarea id="f-sitemap" class="code" data-path="sitemap.extra" data-list rows="2" placeholder="/Sithum-Lahiru-Resume-2026.pdf"></textarea>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Sharing</h2>
+      <p>The card people see when the link is posted on LinkedIn, X, Slack or iMessage. Leave title and description empty to reuse the search ones.</p>
+      <div class="row">
+        <div class="field">
+          <label for="f-ogsite">Site name</label>
+          <input type="text" id="f-ogsite" data-path="og.siteName">
+        </div>
+        <div class="field">
+          <label for="f-tw">X (Twitter) handle</label>
+          <input type="text" id="f-tw" data-path="twitter.handle" placeholder="@handle">
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-ogtitle">Share title</label>
+        <input type="text" id="f-ogtitle" data-path="og.title" data-fallback="title">
+      </div>
+      <div class="field">
+        <label for="f-ogdesc">Share description</label>
+        <textarea id="f-ogdesc" data-path="og.description" data-fallback="description" rows="2"></textarea>
+      </div>
+      <div class="field">
+        <label for="f-ogimg">Share image <small>1200 × 630 works everywhere</small></label>
+        <div class="imgrow">
+          <input type="text" id="f-ogimg" data-path="og.image" placeholder="/media/share.png">
+          <button class="btn" type="button" id="uploadBtn">Upload…</button>
+          <input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden>
+        </div>
+        <p class="hint" id="uploadNote" hidden></p>
+      </div>
+      <div class="field">
+        <label for="f-ogalt">Image alt text</label>
+        <input type="text" id="f-ogalt" data-path="og.imageAlt">
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>About you</h2>
+      <p>Structured data that tells Google who the site belongs to and which profiles are yours.</p>
+      <div class="row">
+        <div class="field">
+          <label for="f-name">Name</label>
+          <input type="text" id="f-name" data-path="person.name">
+        </div>
+        <div class="field">
+          <label for="f-job">Job title</label>
+          <input type="text" id="f-job" data-path="person.jobTitle">
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="f-co">Works for</label>
+          <input type="text" id="f-co" data-path="person.worksForName">
+        </div>
+        <div class="field">
+          <label for="f-courl">Company site</label>
+          <input type="url" id="f-courl" data-path="person.worksForUrl">
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="f-country">Country code</label>
+          <input type="text" id="f-country" data-path="person.country" placeholder="NZ">
+        </div>
+        <div class="field">
+          <label for="f-photo">Photo <small>optional</small></label>
+          <input type="text" id="f-photo" data-path="person.image" placeholder="/media/me.jpg">
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-same">Profile links <small>one per line</small></label>
+        <textarea id="f-same" class="code" data-path="person.sameAs" data-list rows="4"></textarea>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Verification</h2>
+      <p>Codes from Google Search Console and Bing Webmaster Tools. Paste only the content value, not the whole tag.</p>
+      <div class="row">
+        <div class="field">
+          <label for="f-gv">Google</label>
+          <input type="text" id="f-gv" data-path="verification.google">
+        </div>
+        <div class="field">
+          <label for="f-bv">Bing</label>
+          <input type="text" id="f-bv" data-path="verification.bing">
+        </div>
+      </div>
+    </section>
+  </form>
+
+  <aside class="side">
+    <section class="card">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-tab="preview">Preview</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="checks">Checks <span id="checkCount"></span></button>
+        <button type="button" role="tab" aria-selected="false" data-tab="output">Output</button>
+      </div>
+      <div class="panel" data-panel="preview">
+        <p class="eyebrow">Google</p>
+        <div class="serp">
+          <div class="site"><img src="/favicon-32.png" alt=""><div><b id="p-sitename"></b><span id="p-url"></span></div></div>
+          <div class="t" id="p-title"></div>
+          <div class="d" id="p-desc"></div>
+        </div>
+        <p class="eyebrow">Shared link</p>
+        <div class="share">
+          <div class="img" id="p-img"></div>
+          <div class="meta"><span id="p-domain"></span><b id="p-ogtitle"></b><p id="p-ogdesc"></p></div>
+        </div>
+      </div>
+      <div class="panel" data-panel="checks" hidden><ul class="checks" id="checks"></ul></div>
+      <div class="panel" data-panel="output" hidden>
+        <p class="eyebrow">index.html &lt;head&gt;</p><pre class="out" id="o-head"></pre>
+        <p class="eyebrow">robots.txt</p><pre class="out" id="o-robots"></pre>
+        <p class="eyebrow">sitemap.xml</p><pre class="out" id="o-sitemap"></pre>
+      </div>
+    </section>
+    <section class="console" aria-live="polite">
+      <div class="h"><span>console</span><button type="button" id="clearLog">clear</button></div>
+      <div id="log"></div>
+    </section>
+  </aside>
+</div>
+
+<footer class="foot">
+  <span class="status" id="status">No changes</span>
+  <button class="btn" type="button" id="resetBtn" disabled>Discard</button>
+  <div class="sp"></div>
+  <input type="text" id="message" placeholder="Commit message (optional)" aria-label="Commit message">
+  <button class="btn primary" type="button" id="applyBtn" disabled>Apply to staging</button>
+</footer>
+
+<dialog id="connect">
+  <form method="dialog">
+    <h2>Connect GitHub</h2>
+    <p class="hint" style="margin:0 0 12px">Apply commits straight to the repo. It needs a token that can write to <b>sithumlahiru/portfolio</b>:</p>
+    <ol>
+      <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → New fine-grained token</a>.</li>
+      <li>Repository access: only <b>portfolio</b>.</li>
+      <li>Permissions: <b>Contents</b> → Read and write.</li>
+      <li>Generate it and paste it below.</li>
+    </ol>
+    <div class="field">
+      <label for="token">Token</label>
+      <input type="password" id="token" placeholder="github_pat_…" spellcheck="false">
+    </div>
+    <label class="toggle"><input type="checkbox" id="remember" checked><span>Remember on this browser<small>Kept only in this browser’s storage. Turn off on a shared computer.</small></span></label>
+    <div class="actions">
+      <button class="btn" type="button" id="disconnectBtn">Forget token</button>
+      <span style="flex:1"></span>
+      <button class="btn" value="cancel">Cancel</button>
+      <button class="btn primary" type="button" id="saveToken">Connect</button>
+    </div>
+  </form>
+</dialog>
+
+<script type="module">
+import * as seo from '/site/seo/seo.js';
+
+const REPO = 'sithumlahiru/portfolio';
+const API = 'https://api.github.com';
+const LIVE = { staging: 'https://staging-portfolio.sithumlahiru-ux.workers.dev', main: 'https://sithum.design' };
+const TOKEN_KEY = 'seo-console-token';
+
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+let settings = null;     // what the form shows
+let saved = '';          // settings as last loaded/applied, for the unsaved-changes check
+let pendingImage = null; // { path, base64, url } chosen with Upload…
+let busy = false;
+
+// ---------- console log ----------
+function log(text, cls = '') {
+  const line = document.createElement('div');
+  line.className = 'l ' + cls;
+  const t = new Date().toTimeString().slice(0, 8);
+  line.innerHTML = `<span class="dim">${t}</span> `;
+  if (text instanceof Node) line.append(text); else line.append(text);
+  $('#log').append(line);
+  line.scrollIntoView({ block: 'nearest' });
+}
+function linkNode(text, href) { const a = document.createElement('a'); a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = text; return a; }
+$('#clearLog').onclick = () => { $('#log').textContent = ''; };
+
+// ---------- token ----------
+const getToken = () => sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY) || '';
+function setToken(t, remember) {
+  localStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem(TOKEN_KEY);
+  if (t) (remember ? localStorage : sessionStorage).setItem(TOKEN_KEY, t);
+}
+
+async function gh(path, opts = {}) {
+  const res = await fetch(API + path, {
+    ...opts,
+    headers: { Authorization: 'Bearer ' + getToken(), Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(opts.body ? { 'Content-Type': 'application/json' } : {}), ...(opts.headers || {}) },
+  });
+  if (!res.ok) {
+    let msg = res.status + ' ' + res.statusText;
+    try { const j = await res.json(); if (j.message) msg += ' · ' + j.message; } catch {}
+    const err = new Error(msg); err.status = res.status; throw err;
+  }
+  return res.headers.get('content-type')?.includes('json') ? res.json() : res.text();
+}
+const getRaw = (path, ref) => gh(`/repos/${REPO}/contents/${path}?ref=${encodeURIComponent(ref)}`, { headers: { Accept: 'application/vnd.github.raw+json' } });
+
+// ---------- settings ----------
+const DEFAULTS = {
+  siteUrl: 'https://sithum.design', canonical: '/', title: '', description: '', author: '', locale: 'en_NZ', themeColor: '#ffffff',
+  robots: { index: true, follow: true, extra: '' },
+  og: { siteName: '', title: '', description: '', image: '', imageWidth: '1200', imageHeight: '630', imageAlt: '' },
+  twitter: { card: 'summary_large_image', handle: '' },
+  person: { name: '', jobTitle: '', image: '', email: '', worksForName: '', worksForUrl: '', country: '', sameAs: [] },
+  verification: { google: '', bing: '' },
+  sitemap: { extra: [] },
+};
+function merge(def, val) {
+  if (Array.isArray(def)) return Array.isArray(val) ? val.slice() : def.slice();
+  if (def && typeof def === 'object') { const o = {}; for (const k of Object.keys(def)) o[k] = merge(def[k], val?.[k]); return o; }
+  return val === undefined || val === null ? def : val;
+}
+const get = (obj, path) => path.split('.').reduce((o, k) => o?.[k], obj);
+function set(obj, path, v) { const ks = path.split('.'); const last = ks.pop(); ks.reduce((o, k) => o[k], obj)[last] = v; }
+const branch = () => $('#branch').value;
+const isDirty = () => !!settings && (JSON.stringify(settings) !== saved || !!pendingImage);
+
+async function load() {
+  if (isDirty() && !confirm('Discard the changes you haven’t applied?')) return false;
+  const b = branch();
+  try {
+    let json;
+    if (getToken()) {
+      log(`Reading settings from ${b}…`, 'dim');
+      json = JSON.parse(await getRaw('site/seo/settings.json', b));
+      log(`Loaded settings from ${b}.`, 'ok');
+    } else {
+      json = await (await fetch('/site/seo/settings.json', { cache: 'no-store' })).json();
+      log('Loaded the settings this page was built with. Connect GitHub to read and apply to a branch.', 'dim');
+    }
+    settings = merge(DEFAULTS, json);
+  } catch (e) {
+    log(`Couldn’t read settings (${e.message}). Starting from defaults.`, 'err');
+    settings = merge(DEFAULTS, {});
+  }
+  saved = JSON.stringify(settings);
+  clearImage();
+  fill(); render();
+  return true;
+}
+
+function fill() {
+  for (const el of $$('[data-path]')) {
+    const v = get(settings, el.dataset.path);
+    if (el.type === 'checkbox') el.checked = v !== false;
+    else if (el.hasAttribute('data-list')) el.value = (v || []).join('\n');
+    else el.value = v ?? '';
+  }
+}
+
+$('#form').addEventListener('input', (e) => {
+  const el = e.target.closest('[data-path]');
+  if (!el) return;
+  let v;
+  if (el.type === 'checkbox') v = el.checked;
+  else if (el.hasAttribute('data-list')) v = el.value.split('\n').map((s) => s.trim()).filter(Boolean);
+  else v = el.value;
+  set(settings, el.dataset.path, v);
+  if (el.dataset.path === 'og.image' && pendingImage && el.value !== '/' + pendingImage.path) clearImage();
+  render();
+});
+
+// ---------- previews ----------
+function render() {
+  const s = settings;
+  const url = seo.canonical(s);
+  const host = (() => { try { return new URL(url).host; } catch { return ''; } })();
+  $('#p-sitename').textContent = s.og.siteName || s.person.name || host;
+  $('#p-url').textContent = url;
+  $('#p-title').textContent = s.title || 'Untitled';
+  $('#p-desc').textContent = s.description || 'No description: Google will choose text from the page.';
+  $('#p-domain').textContent = host;
+  $('#p-ogtitle').textContent = s.og.title || s.title;
+  $('#p-ogdesc').textContent = s.og.description || s.description;
+  const img = pendingImage ? pendingImage.url : (s.og.image ? new URL(s.og.image, location.origin).href : '');
+  const box = $('#p-img');
+  box.style.backgroundImage = img ? `url("${img}")` : '';
+  box.textContent = img ? '' : 'No share image';
+
+  for (const el of $$('[data-fallback]')) el.placeholder = get(s, el.dataset.fallback) || '';
+  for (const c of $$('[data-count]')) {
+    const n = (get(s, c.dataset.count) || '').length, max = +c.dataset.max;
+    c.textContent = `${n} / ${max}`;
+    c.classList.toggle('over', n > max);
+  }
+
+  const list = seo.checks(s);
+  $('#checks').replaceChildren(...list.map((c) => { const li = document.createElement('li'); li.className = c.level; li.textContent = c.text; return li; }));
+  const issues = list.filter((c) => c.level !== 'ok').length;
+  $('#checkCount').textContent = issues ? `(${issues})` : '';
+
+  $('#o-head').textContent = seo.buildHead(s);
+  $('#o-robots').textContent = seo.buildRobots(s);
+  $('#o-sitemap').textContent = seo.buildSitemap(s);
+
+  const dirty = isDirty();
+  $('#status').textContent = dirty ? 'Unapplied changes' : 'No changes';
+  $('#status').classList.toggle('dirty', dirty);
+  $('#resetBtn').disabled = !dirty || busy;
+  $('#applyBtn').disabled = !dirty || busy || !getToken();
+  $('#applyBtn').textContent = busy ? 'Applying…' : `Apply to ${branch()}`;
+  $('#applyBtn').title = getToken() ? '' : 'Connect GitHub first';
+}
+
+for (const t of $$('[data-tab]')) t.onclick = () => {
+  for (const b of $$('[data-tab]')) b.setAttribute('aria-selected', b === t);
+  for (const p of $$('[data-panel]')) p.hidden = p.dataset.panel !== t.dataset.tab;
+};
+
+// ---------- image upload ----------
+$('#uploadBtn').onclick = () => $('#file').click();
+$('#file').onchange = async () => {
+  const f = $('#file').files[0];
+  if (!f) return;
+  if (f.size > 5 * 1024 * 1024) { log('That image is over 5 MB. Pick a smaller one.', 'err'); return; }
+  const name = f.name.toLowerCase().replace(/[^a-z0-9.\-_]+/g, '-');
+  const base64 = await new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.readAsDataURL(f); });
+  const dims = await new Promise((ok) => { const i = new Image(); i.onload = () => ok([i.naturalWidth, i.naturalHeight]); i.onerror = () => ok([0, 0]); i.src = URL.createObjectURL(f); });
+  clearImage();
+  pendingImage = { path: 'media/' + name, base64, url: URL.createObjectURL(f) };
+  settings.og.image = '/' + pendingImage.path;
+  if (dims[0]) { settings.og.imageWidth = String(dims[0]); settings.og.imageHeight = String(dims[1]); }
+  $('#f-ogimg').value = settings.og.image;
+  const note = $('#uploadNote');
+  note.hidden = false;
+  note.textContent = `${f.name} (${dims[0]} × ${dims[1]}) will be added as /${pendingImage.path} when you apply.`;
+  log(`Image ready: /${pendingImage.path}`, 'dim');
+  $('#file').value = '';
+  render();
+};
+function clearImage() {
+  if (pendingImage) URL.revokeObjectURL(pendingImage.url);
+  pendingImage = null;
+  $('#uploadNote').hidden = true;
+}
+
+// ---------- connect ----------
+function updatePill() {
+  const on = !!getToken();
+  $('#pill').textContent = on ? 'Connected' : 'Not connected';
+  $('#pill').classList.toggle('on', on);
+  $('#connectBtn').textContent = on ? 'Token' : 'Connect GitHub';
+}
+$('#connectBtn').onclick = () => { $('#token').value = getToken(); $('#connect').showModal(); };
+$('#disconnectBtn').onclick = () => { setToken(''); updatePill(); render(); $('#connect').close(); log('Token forgotten on this browser.', 'dim'); };
+$('#saveToken').onclick = async () => {
+  const t = $('#token').value.trim();
+  if (!t) return;
+  setToken(t, $('#remember').checked);
+  try {
+    const repo = await gh(`/repos/${REPO}`);
+    if (repo.permissions && repo.permissions.push === false) throw new Error('this token can read the repo but not write to it');
+    $('#connect').close();
+    updatePill();
+    log(`Connected to ${REPO}.`, 'ok');
+    await load();
+  } catch (e) {
+    setToken('');
+    updatePill();
+    log(`Couldn’t connect: ${e.message}`, 'err');
+    alert('That token didn’t work: ' + e.message);
+  }
+};
+
+// ---------- branch / reset ----------
+let lastBranch = branch();
+$('#branch').onchange = async () => {
+  if (branch() === 'main') log('main is the live site: applying there publishes to sithum.design.', 'dim');
+  if (await load()) lastBranch = branch(); else $('#branch').value = lastBranch;
+  render();
+};
+$('#resetBtn').onclick = () => { settings = merge(DEFAULTS, JSON.parse(saved)); clearImage(); fill(); render(); log('Changes discarded.', 'dim'); };
+addEventListener('beforeunload', (e) => { if (isDirty()) e.preventDefault(); });
+
+// ---------- apply ----------
+$('#applyBtn').onclick = async () => {
+  const b = branch();
+  if (b === 'main' && !confirm('This publishes straight to the live site, sithum.design. Continue?')) return;
+  const errors = seo.checks(settings).filter((c) => c.level === 'error');
+  if (errors.length && !confirm('There are problems:\n\n' + errors.map((e) => '• ' + e.text).join('\n') + '\n\nApply anyway?')) return;
+  busy = true; render();
+  try {
+    log(`Reading ${b}…`, 'dim');
+    const ref = await gh(`/repos/${REPO}/git/ref/heads/${b}`);
+    const head = ref.object.sha;
+    const base = await gh(`/repos/${REPO}/git/commits/${head}`);
+    const html = await getRaw('index.html', head);
+    const nextHtml = seo.applyHead(html, seo.buildHead(settings));
+
+    const tree = [
+      { path: 'index.html', mode: '100644', type: 'blob', content: nextHtml },
+      { path: 'site/seo/settings.json', mode: '100644', type: 'blob', content: JSON.stringify(settings, null, 2) + '\n' },
+      { path: 'robots.txt', mode: '100644', type: 'blob', content: seo.buildRobots(settings) },
+      { path: 'sitemap.xml', mode: '100644', type: 'blob', content: seo.buildSitemap(settings) },
+    ];
+    if (pendingImage) {
+      log(`Uploading /${pendingImage.path}…`, 'dim');
+      const blob = await gh(`/repos/${REPO}/git/blobs`, { method: 'POST', body: JSON.stringify({ content: pendingImage.base64, encoding: 'base64' }) });
+      tree.push({ path: pendingImage.path, mode: '100644', type: 'blob', sha: blob.sha });
+    }
+    const newTree = await gh(`/repos/${REPO}/git/trees`, { method: 'POST', body: JSON.stringify({ base_tree: base.tree.sha, tree }) });
+    if (newTree.sha === base.tree.sha) {
+      log(`Nothing to change: ${b} already has these settings.`, 'ok');
+    } else {
+      const message = $('#message').value.trim() || 'Update SEO settings from the SEO console';
+      const commit = await gh(`/repos/${REPO}/git/commits`, { method: 'POST', body: JSON.stringify({ message, tree: newTree.sha, parents: [head] }) });
+      await gh(`/repos/${REPO}/git/refs/heads/${b}`, { method: 'PATCH', body: JSON.stringify({ sha: commit.sha, force: false }) });
+      const line = document.createElement('span');
+      line.append(`Committed ${commit.sha.slice(0, 7)} to ${b}. `, linkNode('View commit', `https://github.com/${REPO}/commit/${commit.sha}`), ' · ', linkNode('Open site', LIVE[b]), ' (Cloudflare takes a minute or two to build)');
+      log(line, 'ok');
+    }
+    saved = JSON.stringify(settings);
+    clearImage();
+    $('#message').value = '';
+  } catch (e) {
+    const hint = e.status === 422 ? ' Someone pushed to this branch just now: press Apply again.' : e.status === 401 || e.status === 403 ? ' Check the token can write to the repo.' : '';
+    log(`Apply failed: ${e.message}.${hint}`, 'err');
+  } finally {
+    busy = false; render();
+  }
+};
+
+updatePill();
+load();
+</script>
+</body>
+</html>
