@@ -102,6 +102,11 @@ try{ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
 .cdot i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:#fff;transform:scale(1);transition:transform .35s cubic-bezier(.16,1,.3,1)}
 .cdot.on{opacity:1}
 .cdot.big i{transform:scale(1.857)}
+/* labelled cursor (e.g. "View More" over the experience rows): a solid pill instead of the blend dot */
+.cdot b{position:absolute;left:0;top:0;padding:9px 14px;border-radius:999px;background:#121212;color:#fff;font:500 13px/1 var(--font-sans);white-space:nowrap;transform:translate(-50%,-50%) scale(.3);opacity:0;transition:transform .35s cubic-bezier(.16,1,.3,1),opacity .2s}
+.cdot.lbl{mix-blend-mode:normal}
+.cdot.lbl i{transform:scale(0)}
+.cdot.lbl b{transform:translate(-50%,-50%) scale(1);opacity:1}
 html.has-cdot,html.has-cdot *{cursor:none!important}
 html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textarea{cursor:text!important}
 </style>
@@ -399,20 +404,43 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
 .states strong{font:600 16px/1.4 var(--font-sans);color:var(--ink)}
 .states span{font:400 15px/1.5 var(--font-sans);color:var(--text-secondary)}
 /* Story sections: small label, big statement, supporting text, two images */
-.cs-main .st-story h2{margin:0 0 16px;font:500 16px/1.2 var(--font-sans);letter-spacing:0;color:var(--text-muted)}
+.cs-body .st-feature{margin:0;border-bottom:1px solid var(--surface-subtle)}
+.cs-body .st-feature:first-child{border-top:1px solid var(--surface-subtle)}
+.cs-main .st-feature>h2.st-fh{margin:0;font:inherit;letter-spacing:0}
+.st-tog{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--s5);padding:clamp(28px,3.5vw,44px) 0;cursor:pointer}
+.st-tog:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:var(--r-md)}
+.st-ft{display:block;font:400 clamp(36px,4.6vw,64px)/1 var(--font-display);letter-spacing:-1.5px;color:var(--ink)}
+.st-tog .st-lede{grid-column:1;display:block;max-width:46ch;margin-top:var(--s3);font:500 clamp(18px,1.8vw,24px)/1.35 var(--font-sans);letter-spacing:-.5px;color:var(--text-secondary)}
+.st-tog .chev{grid-column:2;grid-row:1;align-self:center;margin:0;color:var(--ink)}
+.st-feature.open .st-tog .chev{transform:rotate(180deg)}
+.st-fb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.16,1,.3,1)}
+.st-feature.open .st-fb{grid-template-rows:1fr}
+.st-fb>div{overflow:hidden;min-height:0}
+.st-fb>div>:last-child{margin-bottom:clamp(48px,6vw,80px)}
+.st-fb>div>.st-feature-media{margin-top:4px}
+.st-feature-media{border-radius:var(--r-md);overflow:hidden;aspect-ratio:16/9;background:var(--surface-subtle)}
+.st-feature-media video{width:100%;height:100%;object-fit:cover;display:block}
+.st-mock-banner{display:flex;justify-content:center;gap:4%;background:#f2f2f2}
+.st-mock-banner .mock-phone{width:26%;margin-top:6%}
+@media(max-width:700px){.st-mock-banner .mock-phone{width:48%}.st-mock-banner .mock-phone:not(:nth-child(2)){display:none}}
+.mock-big{margin:10px 0 4px;font:700 clamp(24px,2.6vw,32px)/1 Poppins,var(--font-sans);letter-spacing:-.5px}
+.mock-big small{display:block;margin-top:4px;font:500 10px/1 Poppins,var(--font-sans);color:#777;letter-spacing:0}
+.mock-ring{display:grid;place-content:center;width:62%;aspect-ratio:1;margin:10px 0 4px;border-radius:50%;background:radial-gradient(closest-side,#fff 78%,transparent 79%),conic-gradient(#FDB913 calc(var(--v)*360deg),#eee 0)}
+.mock-ring b{font:700 clamp(14px,1.5vw,18px)/1 Poppins,var(--font-sans)}
+.mock-ring small{margin-top:3px;font:500 9px/1 Poppins,var(--font-sans);color:#777}
+.mock-bars{display:flex;align-items:flex-end;gap:7%;width:100%;height:42%;margin-top:12px}
+.mock-bars i{flex:1;height:calc(var(--h)*100%);border-radius:4px;background:#e6e6e6}
+.mock-bars i.on{background:#FDB913}
+.mock-days{display:flex;gap:7%;width:100%;font:500 8.5px/1 Poppins,var(--font-sans);color:#888}
+.mock-days span{flex:1}
+.st-sub{margin-top:clamp(64px,8vw,112px)}
+.cs-main .st-eye{margin:0 0 16px;font:500 16px/1.2 var(--font-sans);letter-spacing:0;color:var(--text-muted)}
 .st-story p.st-statement{margin:0 0 var(--s5);max-width:32ch;font:500 clamp(26px,3vw,40px)/1.15 var(--font-sans);letter-spacing:-1.2px;color:var(--ink);text-wrap:balance}
 .st-story p{max-width:56ch}
-.st-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);margin:clamp(28px,3.5vw,44px) 0 0}
-.st-shot{margin:0;aspect-ratio:4/5;overflow:hidden;border-radius:var(--r-lg);background:#f2f2f2 center/cover no-repeat;display:flex;justify-content:center}
-.st-banner{container-type:inline-size;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:clamp(6px,2.6cqw,10px);padding:8%;color:#fff}
-.st-banner span{font:500 clamp(11px,4cqw,15px)/1.2 var(--font-sans);letter-spacing:.01em;opacity:.85}
-.st-banner strong{font:400 clamp(20px,16cqw,60px)/.95 var(--font-display);letter-spacing:-1px;text-shadow:0 2px 24px rgba(0,0,0,.18)}
-.st-photo{background:linear-gradient(180deg,rgba(0,0,0,0) 42%,rgba(0,0,0,.42)),linear-gradient(#888,#888),var(--photo) var(--pos,center)/cover no-repeat;background-blend-mode:normal,color,normal}
-.st-shot img{width:64%;height:auto;margin-top:12%;align-self:flex-start;border-radius:22px 22px 0 0;box-shadow:0 18px 48px rgba(0,0,0,.14)}
-.st-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px var(--s7);margin-top:clamp(36px,4.5vw,56px)}
-.st-points>div{padding-top:16px;border-top:1px solid var(--border,#e6e6e6)}
-.st-points h4{margin:0 0 var(--s2);font:600 18px/1.3 var(--font-sans);letter-spacing:-.2px;color:var(--ink)}
-.st-points p{margin:0;font-size:16px;line-height:1.55}
+.st-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);margin-top:clamp(28px,3.5vw,44px)}
+.st-points>div{padding:clamp(18px,2vw,24px);border-radius:var(--r-lg);background:#f2f2f2}
+.st-points h4{margin:0 0 6px;font:600 16px/1.3 var(--font-sans);letter-spacing:-.1px;color:var(--ink)}
+.st-points p{margin:0;font-size:15px;line-height:1.5}
 .st-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3);margin-top:clamp(28px,3.5vw,44px)}
 .st-stats>div{padding:clamp(18px,2vw,24px);border-radius:var(--r-lg);background:#f2f2f2}
 .st-stats b{display:block;margin-bottom:var(--s5);font:400 clamp(36px,4vw,52px)/1 var(--font-display);letter-spacing:-1px;color:var(--ink);white-space:nowrap}
@@ -640,7 +668,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
   }
   // custom cursor dot
   if(matchMedia('(hover:hover) and (pointer:fine)').matches){
-    const dot=document.createElement('div'); dot.className='cdot'; dot.setAttribute('aria-hidden','true'); dot.innerHTML='<i></i>';
+    const dot=document.createElement('div'); dot.className='cdot'; dot.setAttribute('aria-hidden','true'); dot.innerHTML='<i></i><b></b>'; const lbl=dot.querySelector('b');
     document.body.appendChild(dot); document.documentElement.classList.add('has-cdot');
     const CLICK='a[href],button:not([disabled]),select,summary,label,[role=button],[onclick],.card,.th,input[type=checkbox],input[type=radio],input[type=submit]';
     const smooth=!matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -653,10 +681,16 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
       x=e.clientX; y=e.clientY;
       if(!dot.classList.contains('on')){ cx=x; cy=y; dot.classList.add('on'); }
       const t=e.target.closest?e.target:null;
-      dot.classList.toggle('big',!!(t&&t.closest(CLICK)));
+      // experience rows show a "View More" / "View Less" pill instead of the dot
+      const xp=t&&t.closest('.xp button,.st-tog');
+      if(xp) lbl.textContent = xp.getAttribute('aria-expanded')==='true' ? 'View Less' : 'View More';
+      dot.classList.toggle('lbl',!!xp);
+      dot.classList.toggle('big',!xp&&!!(t&&t.closest(CLICK)));
       dot.style.visibility = t&&t.closest('input:not([type=checkbox]):not([type=radio]),textarea') ? 'hidden' : '';
       if(smooth){ if(!raf) raf=requestAnimationFrame(tick); } else { cx=x; cy=y; dot.style.transform=`translate3d(${x}px,${y}px,0)`; }
     },{passive:true});
+    // flip the pill's text straight after a row opens or closes, without waiting for the mouse to move
+    document.addEventListener('click',e=>{ const xp=e.target.closest&&e.target.closest('.xp button,.st-tog'); if(xp) setTimeout(()=>{ lbl.textContent = xp.getAttribute('aria-expanded')==='true' ? 'View Less' : 'View More'; }); });
     document.documentElement.addEventListener('pointerleave',()=>dot.classList.remove('on'));
     addEventListener('blur',()=>dot.classList.remove('on'));
     // in full screen only the full-screen element is drawn, so hand the native cursor back
@@ -763,26 +797,28 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
 
   // Full write-up for the Period Tracker case study (shown in place of the NDA note).
   // Each <section class="st"> gets a sidebar link from its <h2>.
-  const PERIOD_TRACKER = {
+  // MacroActive write-up: one chapter per feature (each .st h2 becomes a sidebar link)
+  const MACROACTIVE_FEATURES = {
     body: `
-      <section class="st st-story" id="cs-challenge" tabindex="-1">
-        <h2>Design Challenge</h2>
+      <section class="st st-feature" id="cs-period-tracker" tabindex="-1">
+        <h2 class="st-fh"><button type="button" class="st-tog" aria-expanded="false" aria-controls="cs-period-tracker-b"><span class="st-ft">Period Tracker</span><span class="st-lede">Bringing menstrual cycle tracking into MacroActive's fitness and nutrition ecosystem, for a more holistic wellness experience.</span><svg class="chev" width="20" height="20" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
+        <div class="st-fb" id="cs-period-tracker-b"><div>
+        <div class="st-feature-media"><video autoplay muted loop playsinline preload="metadata" poster="media/period-tracker.jpg" aria-label="Period Tracker preview"><source src="media/period-tracker.mp4" type="video/mp4"></video></div>
+
+      <div class="st-sub st-story">
+        <h3 class="st-eye">Design Challenge</h3>
         <p class="st-statement">Period tracking had to feel native in an app built for workouts and meals.</p>
         <p>It had to stay simple for first-timers, useful with little history, and easy to correct as dates change.</p>
-        <div class="st-pair">
-          <figure class="st-shot st-banner st-photo" style="--photo:url(media/pt-photo-sky.jpg);--pos:60% 30%"><span>Built for</span><strong>Workouts<br>&amp; meals</strong></figure>
-          <figure class="st-shot st-banner st-photo" style="--photo:url(media/pt-photo-mat.jpg);--pos:40% 40%"><span>Now making room for</span><strong>The cycle</strong></figure>
-        </div>
         <div class="st-points">
           <div><h4>Simplifying cycle setup</h4><p>Making the initial configuration process clear without overwhelming users with too much information.</p></div>
           <div><h4>Supporting changing information</h4><p>Allowing users to record, edit and manage cycle dates as their tracking information changes.</p></div>
           <div><h4>Handling different tracking scenarios</h4><p>Designing appropriate experiences for users with limited history as well as those with available predictions.</p></div>
           <div><h4>Integrating the experience</h4><p>Making cycle information accessible through the dashboard without separating it from the wider MacroActive experience.</p></div>
         </div>
-      </section>
+      </div>
 
-      <section class="st" id="cs-features" tabindex="-1">
-        <h2>Feature Breakdown</h2>
+      <div class="st-sub">
+        <h3 class="st-eye">Feature Breakdown</h3>
         <div class="feat">
           <figure class="feat-shot"><img src="media/pt-length.jpg" alt="Setup step asking how long a period lasts on average" loading="lazy" decoding="async"></figure>
           <div class="feat-b">
@@ -833,10 +869,10 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
             <p>This state-based approach keeps dashboard information relevant to the user's progress and avoids presenting predictions when there isn't enough tracking information.</p>
           </div>
         </div>
-      </section>
+      </div>
 
-      <section class="st st-story" id="cs-outcomes" tabindex="-1">
-        <h2>Outcomes</h2>
+      <div class="st-sub st-story">
+        <h3 class="st-eye">Outcomes</h3>
         <p class="st-statement">MacroActive grew from fitness and nutrition into wellness.</p>
         <div class="st-stats">
           <div><b>1</b><h4>New wellness capability</h4><p>Cycle tracking added to MacroActive alongside fitness and nutrition.</p></div>
@@ -844,11 +880,102 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
           <div><b>3</b><h4>Adaptive widget states</h4><p>First-time, limited history and upcoming period.</p></div>
           <div><b>24/7</b><h4>Editable cycle data</h4><p>Users can review, record and correct their cycle information.</p></div>
         </div>
+      </div>
+        </div></div>
+      </section>
+
+      <section class="st st-feature" id="cs-step-tracker" tabindex="-1">
+        <h2 class="st-fh"><button type="button" class="st-tog" aria-expanded="false" aria-controls="cs-step-tracker-b"><span class="st-ft">Step Tracker</span><span class="st-lede">Turning everyday movement into a daily goal members can see, track and build on inside MacroActive.</span><svg class="chev" width="20" height="20" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
+        <div class="st-fb" id="cs-step-tracker-b"><div>
+        <div class="st-feature-media st-mock-banner" aria-label="Illustration of Step Tracker screens"><div class="mock-phone" aria-hidden="true"><div class="mock-top"></div><div class="mock-sheet">
+                <span class="mock-x">&times;</span>
+                <b class="mock-h">Set your daily goal</b>
+                <span class="mock-p">Pick a step target that fits your routine.</span>
+                <span class="mock-big">8,000<small>steps</small></span>
+                <span class="mock-row"><span>Suggested for you</span><span>&rsaquo;</span></span>
+                <span class="mock-btn">Save goal</span>
+              </div></div><div class="mock-phone" aria-hidden="true"><div class="mock-top"></div><div class="mock-sheet">
+                <b class="mock-h">Today</b>
+                <span class="mock-ring" style="--v:.78"><b>6,240</b><small>of 8,000</small></span>
+                <span class="mock-row"><span>4.6 km</span><span>312 kcal</span></span>
+              </div></div><div class="mock-phone" aria-hidden="true"><div class="mock-top"></div><div class="mock-sheet">
+                <b class="mock-h">This week</b>
+                <span class="mock-p">Avg 7,420 steps a day</span>
+                <span class="mock-bars"><i style="--h:.62"></i><i style="--h:.9"></i><i style="--h:.48"></i><i style="--h:1"></i><i style="--h:.74"></i><i style="--h:.55"></i><i class="on" style="--h:.78"></i></span>
+                <span class="mock-days"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></span>
+              </div></div></div>
+
+      <div class="st-sub st-story">
+        <h3 class="st-eye">Design Challenge</h3>
+        <p class="st-statement">Steps had to count without asking members to log anything.</p>
+        <p>The tracker needed to sync quietly from the phone or watch, stay motivating on low days, and sit naturally beside workouts and meals.</p>
+        <div class="st-points">
+          <div><h4>Setting a realistic goal</h4><p>Helping members choose a daily target that fits their routine rather than a fixed number.</p></div>
+          <div><h4>Syncing without effort</h4><p>Bringing in steps from connected devices automatically, with clear states when data is missing.</p></div>
+          <div><h4>Keeping progress motivating</h4><p>Showing progress in a way that encourages members on slower days as well as active ones.</p></div>
+          <div><h4>Connecting to the wider app</h4><p>Placing step data alongside workouts and nutrition so activity feels part of one picture.</p></div>
+        </div>
+      </div>
+
+      <div class="st-sub">
+        <h3 class="st-eye">Feature Breakdown</h3>
+        <div class="feat">
+          <figure class="feat-shot" aria-label="Illustration of the daily goal setup screen"><div class="mock-phone" aria-hidden="true"><div class="mock-top"></div><div class="mock-sheet">
+                <span class="mock-x">&times;</span>
+                <b class="mock-h">Set your daily goal</b>
+                <span class="mock-p">Pick a step target that fits your routine.</span>
+                <span class="mock-big">8,000<small>steps</small></span>
+                <span class="mock-row"><span>Suggested for you</span><span>&rsaquo;</span></span>
+                <span class="mock-btn">Save goal</span>
+              </div></div></figure>
+          <div class="feat-b">
+            <h3>Daily Goal Setup</h3>
+            <p>Members start by choosing a daily step goal, with a suggested target based on their activity level.</p>
+            <p>The goal can be changed at any time, so the target keeps pace as members get more active.</p>
+          </div>
+        </div>
+        <div class="feat">
+          <figure class="feat-shot" aria-label="Illustration of today's step progress ring"><div class="mock-phone" aria-hidden="true"><div class="mock-top"></div><div class="mock-sheet">
+                <b class="mock-h">Today</b>
+                <span class="mock-ring" style="--v:.78"><b>6,240</b><small>of 8,000</small></span>
+                <span class="mock-row"><span>4.6 km</span><span>312 kcal</span></span>
+              </div></div></figure>
+          <div class="feat-b">
+            <h3>Live Progress Ring</h3>
+            <p>A progress ring shows today's steps against the goal at a glance, with distance and calories underneath.</p>
+            <p>Steps sync from connected devices in the background, so members never need to log them by hand.</p>
+          </div>
+        </div>
+        <div class="feat">
+          <figure class="feat-shot" aria-label="Illustration of the weekly step history"><div class="mock-phone" aria-hidden="true"><div class="mock-top"></div><div class="mock-sheet">
+                <b class="mock-h">This week</b>
+                <span class="mock-p">Avg 7,420 steps a day</span>
+                <span class="mock-bars"><i style="--h:.62"></i><i style="--h:.9"></i><i style="--h:.48"></i><i style="--h:1"></i><i style="--h:.74"></i><i style="--h:.55"></i><i class="on" style="--h:.78"></i></span>
+                <span class="mock-days"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></span>
+              </div></div></figure>
+          <div class="feat-b">
+            <h3>Weekly History</h3>
+            <p>A weekly view shows daily totals and the average, helping members spot patterns in their activity.</p>
+            <p>Days that hit the goal stand out, giving members a simple sense of consistency over time.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="st-sub st-story">
+        <h3 class="st-eye">Outcomes</h3>
+        <p class="st-statement">Everyday movement became part of every member's progress.</p>
+        <div class="st-stats">
+          <div><b>0</b><h4>Manual logging</h4><p>Steps sync automatically from connected devices.</p></div>
+          <div><b>3</b><h4>Core views</h4><p>Goal setup, today's progress and weekly history.</p></div>
+          <div><b>1</b><h4>Daily goal</h4><p>A personal target members can adjust at any time.</p></div>
+          <div><b>7</b><h4>Day history</h4><p>A weekly view of totals, averages and goals met.</p></div>
+        </div>
+      </div>
+        </div></div>
       </section>`
   };
   const projects = [
-    {slug:'macroactive', name:'MacroActive', year:'2024', line:'End-to-end solution for any fitness business', tags:['Health & Fitness','SAAS'], poster:'macroactive.jpg', intro:'Period Tracker', hero:'period-tracker.mp4', heroPoster:'period-tracker.jpg', story:PERIOD_TRACKER,
-      head:{title:'Period Tracker', line:"Bringing menstrual cycle tracking into MacroActive's fitness and nutrition ecosystem, for a more holistic wellness experience.", hl:'wellness'},
+    {slug:'macroactive', name:'MacroActive', year:'2024', line:'End-to-end solution for any fitness business', tags:['Health & Fitness','SAAS'], poster:'macroactive.jpg', story:MACROACTIVE_FEATURES,
       role:'Senior Product Designer', platform:'Mobile, Web, Watch', visuals:['macroactive-current-signup.mp4']},
     {slug:'fitzky', name:'Fitzky', year:'2026', line:'Single membership for fitness, shopping & event booking', tags:['Health & Fitness','eCommerce'], poster:'fitzky.webp', role:'Senior Product Designer', platform:'Web, Mobile', visuals:['fitzky-cs.mp4']},
     {slug:'eventbook', name:'EventBook', year:'2025', line:'Schedule, plan and execute events with AI', tags:['AI','0-to-1'], poster:'eventbook.webp', role:'Design Lead', platform:'Web, Mobile', visuals:['eventbook-cs.mp4']},
@@ -960,15 +1087,21 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
     const used = new Set();
     // stops: the top, then each write-up section (or the NDA banner when there is no write-up)
     const head = sheet.querySelector('.cs-head'); head.id = 'cs-intro'; head.tabIndex = -1;
-    const secs = [...sheet.querySelectorAll('.st')].map(s=>[s, s.querySelector('h2').textContent]);
-    const stops = [[head, p.intro || 'Intro'], ...(secs.length ? secs : [[sheet.querySelector('.nda'),'Overview']])].filter(x=>x[0]);
+    // a feature chapter also lists its parts (Design Challenge, Feature Breakdown, ...), shown only while it is open
+    const secs = [...sheet.querySelectorAll('.st')].flatMap(s=>[[s, (s.querySelector('.st-ft')||s.querySelector('h2')).textContent, 'l2'],
+      ...[...s.querySelectorAll('.st-sub')].map((d,k)=>{ d.id = d.id || `${s.id}-${k+1}`; d.tabIndex = -1; return [d, d.querySelector('.st-eye').textContent, 'l3', s.id]; })]);
+    const stops = [[head, p.intro || 'Intro', 'l2'], ...(secs.length ? secs : [[sheet.querySelector('.nda'),'Overview','l2']])].filter(x=>x[0]);
     tocHeads = stops.map(x=>x[0]);
-    sheet.querySelector('.cs-toc ol').innerHTML = stops.map(([el,label])=>`<li class="l2"><a href="#${el.id}" data-toc>${label}</a></li>`).join('');
+    sheet.querySelector('.cs-toc ol').innerHTML = stops.map(([el,label,lv,par])=>`<li class="${lv}"${par?` data-parent="${par}" hidden`:''}><a href="#${el.id}" data-toc>${label}</a></li>`).join('');
     tocLinks = [...sheet.querySelectorAll('[data-toc]')];
     paintCase();
   }
   // on overlay scroll: slide the project title into the header bar and mark the section being read
   let caseQueued = false;
+  function tocParts(sec){
+    sheet.querySelectorAll(`.cs-toc li[data-parent="${sec.id}"]`).forEach(li=>{ li.hidden = !sec.classList.contains('open'); });
+    paintCase();
+  }
   function paintCase(){
     caseQueued = false;
     const bar = sheet.querySelector('.cs-bar'), h1 = sheet.querySelector('#cs-title');
@@ -978,9 +1111,10 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
     const p = Math.min(1, Math.max(0, (barBottom - (r.top + r.height*.25)) / (r.height*.6)));
     bar.style.setProperty('--bp', p.toFixed(3));
     let active = 0;
-    tocHeads.forEach((h,i)=>{ if(h.getBoundingClientRect().top - barBottom <= 48) active = i; });
+    const shown = i => !tocLinks[i].parentElement.hidden;     // parts of a closed chapter are hidden and skipped
+    tocHeads.forEach((h,i)=>{ if(shown(i) && h.getBoundingClientRect().top - barBottom <= 48) active = i; });
     // at the very bottom of the sheet the last section may never reach the top, so mark it then
-    if(cs.scrollTop + cs.clientHeight >= cs.scrollHeight - 4) active = tocHeads.length - 1;
+    if(cs.scrollTop + cs.clientHeight >= cs.scrollHeight - 4){ for(let i = tocHeads.length - 1; i >= 0; i--) if(shown(i)){ active = i; break; } }
     tocLinks.forEach((a,i)=>a.setAttribute('aria-current', i===active ? 'true' : 'false'));
   }
   cs.addEventListener('scroll', ()=>{ if(!caseQueued){ caseQueued = true; requestAnimationFrame(paintCase); } }, {passive:true});
@@ -1039,10 +1173,18 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
     if(vb){ dismissTip(); if(vb.dataset.view !== view) setView(vb.dataset.view, true); return; }
     const nx = e.target.closest('[data-next]');                 // next project swaps content in place, no new history entry
     if(nx){ e.preventDefault(); location.replace(nx.getAttribute('href')); return; }
+    const tg = e.target.closest('.st-tog');                     // feature chapter: expand / collapse
+    if(tg){ const sec = tg.closest('.st-feature'), open = !sec.classList.contains('open'); sec.classList.toggle('open', open); tg.setAttribute('aria-expanded', open); tocParts(sec);
+      // closing from further down: bring the chapter's title back under the bar so the reader isn't left elsewhere
+      const barB = sheet.querySelector('.cs-bar').getBoundingClientRect().bottom, top = sec.getBoundingClientRect().top;
+      if(!open && top < barB) cs.scrollTo({top: cs.scrollTop + top - barB - 20, behavior: still ? 'auto' : 'smooth'});
+      return; }
     const tl = e.target.closest('[data-toc]');                  // contents link: scroll the sheet, leave the URL alone
     if(tl){
       e.preventDefault();
       const h = document.getElementById(tl.getAttribute('href').slice(1)); if(!h) return;
+      const ht = h.querySelector(':scope > .st-fh .st-tog');
+      if(ht && !h.classList.contains('open')){ h.classList.add('open'); ht.setAttribute('aria-expanded', true); tocParts(h); }
       const barH = sheet.querySelector('.cs-bar').offsetHeight;
       const top = h.id==='cs-intro' ? 0 : h.getBoundingClientRect().top - cs.getBoundingClientRect().top + cs.scrollTop - barH - 20;
       cs.scrollTo({top, behavior: still ? 'auto' : 'smooth'});
