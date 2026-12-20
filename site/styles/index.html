@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Styles · Sithum Lahiru</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;800&display=swap">
+<style>
+/* Mirrors the tokens in /index.html. When the site's styles change, update this page too. */
+@font-face{font-family:"PP Palma Heavy";src:url("/fonts/PPPalma-Heavy.otf") format("opentype");font-weight:800;font-display:swap}
+:root{color-scheme:light;
+  --surface:#fff;--surface-subtle:#ebebeb;--surface-inverse:#121212;--ink:#121212;--text-secondary:#555;--text-muted:#767676;--on-inverse:#fff;
+  --accent:#1951d4;--overlay-tag:rgba(0,0,0,.16);--highlight:color-mix(in srgb,#2f6bff 26%,#fff);
+  --gutter:20px;--font-display:"PP Palma Heavy","Arial Black",sans-serif;--font-sans:"Host Grotesk",system-ui,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--surface);color:var(--ink);font:500 16px/20.8px var(--font-sans);letter-spacing:-.32px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;padding:16px var(--gutter);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--surface-subtle)}
+.top .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.top .brand img{width:20px;height:20px}
+.top nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.top nav a{text-decoration:none;font:400 14px/16.8px var(--font-sans);letter-spacing:0;padding:8px 12px;border-radius:8px}
+.top nav a:hover{background:var(--surface-subtle)}
+.top .brand{white-space:nowrap}
+@media (max-width:480px){.top .brand span{display:none}.top nav{flex-wrap:nowrap}.top nav a{padding:8px}}
+
+main{padding:0 var(--gutter) 120px}
+.hero{padding:clamp(56px,9vw,120px) 0 clamp(40px,6vw,72px)}
+.hero h1{margin:0;font:800 clamp(52px,9.6vw,148px)/1.04 var(--font-display);letter-spacing:-.035em}
+.hero p{margin:20px 0 0;max-width:52ch;font:400 18px/1.6 var(--font-sans);letter-spacing:-.2px;color:var(--text-secondary)}
+
+section{padding:56px 0 0;scroll-margin-top:72px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:0 0 16px;margin:0 0 24px;border-bottom:1px solid var(--ink)}
+.sh h2{margin:0;font:600 clamp(28px,3vw,40px)/1.15 var(--font-sans);letter-spacing:-.9px}
+.sh span{font:400 14px/19.6px var(--font-sans);letter-spacing:0;color:var(--text-muted)}
+h3.sub{margin:40px 0 16px;font:600 18px/25.2px var(--font-sans);letter-spacing:0}
+h3.sub small{display:block;font:400 14px/19.6px var(--font-sans);color:var(--text-muted)}
+
+/* colours */
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.sw{all:unset;cursor:pointer;display:grid;grid-template-rows:auto 1fr;align-content:start;border-radius:12px;overflow:hidden;border:1px solid var(--surface-subtle);background:#fff;transition:transform .15s}
+.sw:hover{transform:translateY(-2px)}
+.sw:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sw .chip{height:112px;position:relative;background-image:linear-gradient(45deg,#f0f0f0 25%,transparent 25%,transparent 75%,#f0f0f0 75%),linear-gradient(45deg,#f0f0f0 25%,#fff 25%,#fff 75%,#f0f0f0 75%);background-size:16px 16px;background-position:0 0,8px 8px}
+.sw .chip i{position:absolute;inset:0}
+.sw .chip::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:var(--surface-subtle)}
+.sw .info{padding:12px 14px 14px;display:grid;gap:2px}
+.sw b{font:600 14px/19.6px var(--font-sans);letter-spacing:0;font-variant-ligatures:none;font-feature-settings:"calt" 0}
+.sw .info{align-content:start}
+.sw b.tok{font:600 13px/19.6px var(--mono)}
+.sw code{font:12px/1.5 var(--mono);color:var(--text-secondary)}
+.sw span{font:400 13px/18px var(--font-sans);letter-spacing:0;color:var(--text-muted)}
+.grads{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.grads .sw .chip{height:180px}
+
+/* fonts */
+.fonts{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.font{border:1px solid var(--surface-subtle);border-radius:12px;padding:24px;display:grid;gap:16px;align-content:start}
+.font .aa{font-size:120px;line-height:1;letter-spacing:-.03em}
+.font h3{margin:0;font:600 18px/25.2px var(--font-sans);letter-spacing:0}
+.font p{margin:0;font:400 14px/19.6px var(--font-sans);letter-spacing:0;color:var(--text-secondary)}
+.font .weights{display:flex;flex-wrap:wrap;gap:8px}
+.font .weights span{padding:4px 8px;border-radius:4px;background:var(--surface-subtle);font-size:14px;letter-spacing:0}
+.font .glyphs{font-size:20px;line-height:1.5;letter-spacing:0;overflow-wrap:anywhere}
+
+/* text styles */
+.ts{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;padding:24px 0;border-bottom:1px solid var(--surface-subtle);align-items:start}
+@media (max-width:760px){.ts{grid-template-columns:1fr;gap:12px}}
+.ts .sample{overflow-wrap:anywhere}
+.ts .spec{display:grid;gap:6px;font:400 13px/18px var(--font-sans);letter-spacing:0;color:var(--text-secondary)}
+.ts .spec b{font:600 14px/19.6px var(--font-sans);color:var(--ink)}
+.ts .spec code{font:12px/1.5 var(--mono);color:var(--ink);background:#f4f4f4;padding:2px 6px;border-radius:4px;justify-self:start}
+.ts .spec dl{margin:4px 0 0;display:grid;grid-template-columns:auto 1fr;gap:2px 12px}
+.ts .spec dt{color:var(--text-muted)}
+.ts .spec dd{margin:0;color:var(--ink)}
+
+.tag{display:inline-flex;align-items:center;padding:4px 8px;border-radius:4px;font:600 14px/19.6px var(--font-sans);letter-spacing:.14px;background:var(--surface-subtle)}
+mark{background:var(--highlight);color:inherit;padding:0 .08em;border-radius:2px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;padding:12px 18px;border-radius:999px;background:#121212;color:#fff;font:500 14px/18px var(--font-sans);letter-spacing:0;transition:opacity .2s,transform .2s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.toast,.sw{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="/" aria-label="Sithum Lahiru, home"><img src="/favicon-32.png" alt=""><span>Sithum Lahiru</span></a>
+  <nav aria-label="Sections">
+    <a href="#colours">Colours</a>
+    <a href="#fonts">Fonts</a>
+    <a href="#text">Text styles</a>
+  </nav>
+</header>
+
+<main>
+  <div class="hero">
+    <h1>Styles</h1>
+    <p>Every colour, font and text style used on sithum.design, taken from the site’s CSS. Click a colour to copy its value.</p>
+  </div>
+
+  <section id="colours">
+    <div class="sh"><h2>Colours</h2><span id="colourCount"></span></div>
+    <h3 class="sub">Core tokens<small>The CSS variables the whole site is built on.</small></h3>
+    <div class="swatches" data-group="core"></div>
+    <h3 class="sub">Neutrals<small>Greys used for panels, cards, borders and the phone mockups.</small></h3>
+    <div class="swatches" data-group="neutral"></div>
+    <h3 class="sub">Accents<small>One-off colours with a single job each.</small></h3>
+    <div class="swatches" data-group="accent"></div>
+    <h3 class="sub">Overlays<small>See-through colours laid over images, video and dark surfaces.</small></h3>
+    <div class="swatches" data-group="overlay"></div>
+    <h3 class="sub">Gradients</h3>
+    <div class="grads swatches" data-group="gradient"></div>
+  </section>
+
+  <section id="fonts">
+    <div class="sh"><h2>Fonts</h2><span>3 families</span></div>
+    <div class="fonts">
+      <article class="font">
+        <div class="aa" style="font-family:var(--font-display);font-weight:800">Aa</div>
+        <h3>PP Palma Heavy</h3>
+        <p>Display face for big headlines: the hero, case study names, feature titles, stats and the footer wordmark. Self-hosted from <code>/fonts/PPPalma-Heavy.otf</code>. Falls back to Arial Black.</p>
+        <div class="weights"><span>800 Heavy</span></div>
+        <div class="glyphs" style="font-family:var(--font-display);font-weight:800">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 &amp;?!</div>
+      </article>
+      <article class="font">
+        <div class="aa" style="font-family:var(--font-sans);font-weight:600">Aa</div>
+        <h3>Host Grotesk</h3>
+        <p>Everything else: body copy, headings, navigation, tags and buttons. Loaded from Google Fonts. Falls back to the system font.</p>
+        <div class="weights"><span style="font-weight:400">400 Regular</span><span style="font-weight:500">500 Medium</span><span style="font-weight:600">600 Semibold</span><span style="font-weight:800">800 Extrabold</span></div>
+        <div class="glyphs" style="font-family:var(--font-sans)">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 &amp;?!</div>
+      </article>
+      <article class="font">
+        <div class="aa" style="font-family:Poppins,var(--font-sans);font-weight:700">Aa</div>
+        <h3>Poppins</h3>
+        <p>Only inside the MacroActive phone mockups, to match that app. It isn’t loaded by the site, so visitors without Poppins installed see Host Grotesk instead.</p>
+        <div class="weights"><span>400</span><span>500</span><span>600</span><span>700</span></div>
+        <div class="glyphs" style="font-family:Poppins,var(--font-sans)">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</div>
+      </article>
+    </div>
+  </section>
+
+  <section id="text">
+    <div class="sh"><h2>Text styles</h2><span id="textCount"></span></div>
+    <div data-text="display"></div>
+    <div data-text="heading"></div>
+    <div data-text="body"></div>
+    <div data-text="ui"></div>
+    <div data-text="mock"></div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// ---------- colours (from index.html's CSS) ----------
+const COLOURS = [
+  ['core', '--surface', '#ffffff', 'Page background'],
+  ['core', '--surface-subtle', '#ebebeb', 'Neutral tags, hover fills, case study panels, dividers'],
+  ['core', '--surface-inverse', '#121212', 'Footer background'],
+  ['core', '--ink', '#121212', 'Main text, dark buttons, toast and tooltip backgrounds'],
+  ['core', '--text-secondary', '#555555', 'Secondary text, case study paragraphs, company names'],
+  ['core', '--text-muted', '#767676', 'Captions, labels, contents list, “draft” notes'],
+  ['core', '--on-inverse', '#ffffff', 'Text on dark surfaces and over images'],
+  ['core', '--accent', '#1951d4', 'The one blue: hero word, focus rings, links, selection frame, highlights'],
+  ['core', '--highlight', 'color-mix(in srgb,#2f6bff 26%,#fff)', 'Marker highlight behind words in the About text', '#c9d9ff'],
+
+  ['neutral', 'Grey 50', '#f4f4f4', 'NDA panel, next-project cards, state lists, mockup rows'],
+  ['neutral', 'Grey 60', '#f2f2f2', 'Feature screenshots, story banners, point and stat cards'],
+  ['neutral', 'Grey 70', '#f1f1f1', 'Tooltip button hover'],
+  ['neutral', 'Grey 100', '#eeeeee', 'Image and video placeholders, mockup rings'],
+  ['neutral', 'Grey 150', '#e6e6e6', 'Mockup chart bars'],
+  ['neutral', 'Grey 250', '#cfcfcf', 'State list borders'],
+  ['neutral', 'Grey 300', '#c8c8c8', 'Touch-screen control borders'],
+  ['neutral', 'Grey 500', '#888888', 'Mockup day labels'],
+  ['neutral', 'Grey 550', '#777777', 'Mockup small labels'],
+  ['neutral', 'Grey 600', '#6c6c6c', 'Mockup top bar'],
+  ['neutral', 'Grey 800', '#3a3a3a', 'Mockup top bar'],
+  ['neutral', 'Grey 850', '#333333', 'Dark button hover'],
+  ['neutral', 'Grey 900', '#222222', 'Mockup close icon'],
+  ['neutral', 'Grey 950', '#111111', 'Mockup text'],
+
+  ['accent', 'Glow blue', '#3164e0', 'Centre of the footer glow'],
+  ['accent', 'Tip orange', '#f2522e', 'Case study tooltip background'],
+  ['accent', 'Success green', '#4ade80', 'Tick in the “copied” toast'],
+  ['accent', 'MacroActive yellow', '#fdb913', 'Buttons, rings and bars in the MacroActive mockups'],
+
+  ['overlay', '--overlay-tag', 'rgba(0,0,0,.16)', 'Tags over project covers (with blur)', null, '#121212'],
+  ['overlay', 'Case backdrop', 'rgba(10,10,10,.5)', 'Dimmed page behind an open case study', null, '#ffffff'],
+  ['overlay', 'Tab rail', 'rgba(235,235,235,.85)', 'Case study tab switcher background', null, '#ffffff'],
+  ['overlay', 'White 92', 'rgba(255,255,255,.92)', 'Tooltip body text', null, '#f2522e'],
+  ['overlay', 'White 60', 'rgba(255,255,255,.6)', 'Footer small print', null, '#121212'],
+  ['overlay', 'White 16', 'rgba(255,255,255,.16)', 'Keyboard key backgrounds in the tip', null, '#121212'],
+  ['overlay', 'White 88', 'rgba(255,255,255,.88)', 'Frosted sticky bar in case studies', null, '#121212'],
+  ['overlay', 'White 12', 'rgba(255,255,255,.12)', 'Inner edge of keyboard keys in the tip', null, '#121212'],
+  ['overlay', 'White 10', 'rgba(255,255,255,.1)', 'Footer link hover', null, '#121212'],
+  ['overlay', 'Accent 35', 'color-mix(in srgb,var(--accent) 35%,transparent)', 'Case study tab indicator', null, '#ffffff'],
+  ['overlay', 'Shadow 25', 'rgba(0,0,0,.25)', 'Shadow above the case study sheet', null, '#ffffff'],
+  ['overlay', 'Shadow 22', 'rgba(0,0,0,.22)', 'Toast shadow', null, '#ffffff'],
+  ['overlay', 'Shadow 18', 'rgba(0,0,0,.18)', 'Keyboard tip shadow', null, '#ffffff'],
+  ['overlay', 'Shadow 12', 'rgba(0,0,0,.12)', 'Phone mockups and feature screenshots', null, '#ffffff'],
+  ['overlay', 'Yellow 40', 'rgba(253,185,19,.4)', 'Glow on the MacroActive mockup tick', null, '#ffffff'],
+
+  ['gradient', 'Footer glow', 'radial-gradient(76% 100% at 50% 100%,#3164e0 0%,rgba(49,100,224,.88) 18%,rgba(49,100,224,.57) 36%,rgba(49,100,224,.27) 54%,rgba(49,100,224,.09) 72%,rgba(49,100,224,.02) 87%,transparent 100%)', 'Blue light rising behind the footer (shown on the footer’s #121212)', null, '#121212'],
+  ['gradient', 'Wordmark', 'linear-gradient(180deg,rgba(150,180,255,.25),rgba(120,160,255,.55))', 'Fill of the big “Sithum Lahiru” wordmark in the footer', null, '#121212'],
+];
+
+function swatch([group, name, value, use, shown, under]) {
+  const b = document.createElement('div');
+  b.className = 'sw';
+  b.setAttribute('role', 'button');
+  b.tabIndex = 0;
+  b.title = 'Copy ' + value;
+  b.innerHTML = `<div class="chip"><i style="background:${under || 'transparent'}"></i><i style="background:${value}"></i></div>
+    <div class="info"><b></b><code></code><span></span></div>`;
+  b.querySelector('b').textContent = name;
+  if (name.startsWith('--')) b.querySelector('b').className = 'tok';
+  b.querySelector('code').textContent = shown ? `${value.length > 60 ? value.slice(0, 57) + '…' : value} ≈ ${shown}` : (value.length > 60 ? value.slice(0, 57) + '…' : value);
+  b.querySelector('span').textContent = use;
+  b.onclick = () => copy(name.startsWith('--') ? `var(${name})` : value, name);
+  b.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); b.click(); } };
+  return b;
+}
+for (const el of document.querySelectorAll('[data-group]')) el.append(...COLOURS.filter((c) => c[0] === el.dataset.group).map(swatch));
+document.getElementById('colourCount').textContent = COLOURS.length + ' values';
+
+// ---------- text styles (from index.html's CSS) ----------
+// [group, name, css font, letter-spacing, extra css, selector, where used, sample]
+const D = 'var(--font-display)', H = 'var(--font-sans)', P = 'Poppins,var(--font-sans)';
+const TEXT = [
+  ['display', 'Hero', `800 clamp(52px,9.6vw,148px)/1.04 ${D}`, '-.035em', '', '.hero h1', 'The “curating digital …” headline on the home page', 'curating digital'],
+  ['display', 'Case study name', `800 clamp(40px,6.2vw,92px)/.95 ${D}`, '-.035em', '', '.cs-name', 'Project name at the top of each case study', 'Period Tracker'],
+  ['display', 'Feature title', `400 clamp(36px,4.6vw,64px)/1 ${D}`, '-1.5px', '', '.st-ft', 'Collapsible feature chapters in case studies', 'Step Tracker'],
+  ['display', 'Stat', `400 clamp(36px,4vw,52px)/1 ${D}`, '-1px', '', '.st-stats b', 'Big numbers in the outcomes section', '24/7'],
+  ['display', 'Case study bar', `800 24px/1 ${D}`, '-.02em', '', '.cs-bar-title', 'Sticky bar title while scrolling a case study (19px on phones)', 'MacroActive'],
+  ['display', 'Wordmark', `800 clamp(56px,15.5vw,220px)/.9 ${D}`, '-.035em', 'color:#1951d4', '.mark', 'Footer signature, sized to the page width (15.5vw), filled with the wordmark gradient', 'Sithum Lahiru'],
+
+  ['heading', 'Section heading', `600 clamp(28px,3vw,40px)/1.15 ${H}`, '-.9px', '', '.cs-main .st h2', 'Headings for story sections in case studies', 'The problem'],
+  ['heading', 'Statement', `500 clamp(26px,3vw,40px)/1.15 ${H}`, '-1.2px', '', '.st-statement', 'Large pull statements in case studies', 'Period tracking had to feel native in an app built for workouts and meals.'],
+  ['heading', 'About', `500 clamp(24px,2.6vw,36px)/1.3 ${H}`, '-.8px', '', '.about p, .cs-line', 'About paragraphs on home, and the one-line summary under a case study name', 'Over the past <mark>8 years</mark>, I’ve been exploring the space between people, technology, design &amp; AI.'],
+  ['heading', 'Lead', `500 clamp(22px,2.2vw,28px)/1.35 ${H}`, '-.6px', '', '.cs-body .lead', 'Opening paragraph of a case study body', 'MacroActive grew from fitness and nutrition into wellness.'],
+  ['heading', 'Panel heading', `600 clamp(22px,2.2vw,28px)/1.3 ${H}`, '-.5px', '', '.nda h2', 'NDA notice heading', 'This project is under NDA'],
+  ['heading', 'Feature subhead', `600 clamp(20px,2vw,24px)/1.25 ${H}`, '-.4px', '', '.feat-b h3', 'Headings inside feature blocks', 'Handling different scenarios'],
+  ['heading', 'Next heading', `600 clamp(20px,2vw,24px)/1.3 ${H}`, '-.3px', '', '.next-h', '“Next project” heading at the end of a case study', 'Next project'],
+  ['heading', 'Feature lede', `500 clamp(18px,1.8vw,24px)/1.35 ${H}`, '-.5px', 'color:var(--text-secondary)', '.st-lede', 'Summary line under a feature title', 'Turning everyday movement into a daily goal members can see, track and build on.'],
+  ['heading', 'Title M', `600 18px/25.2px ${H}`, '0', '', '.meta-t, .cs-body h2, .role', 'Project titles under cards, case study body headings, job roles', 'Senior Product Designer'],
+  ['heading', 'Card name', `600 clamp(16px,1.6vw,20px)/1.2 ${H}`, '-.2px', '', '.ncard-name', 'Project names in next-project cards', 'EventBook'],
+  ['heading', 'Title S', `600 16px/22.4px ${H}`, '0', '', '.cs-body h3, .facts dd, .st-points h4, .states strong', 'Small headings, fact values, point and stat titles', 'Design Lead'],
+
+  ['body', 'Body L', `400 18px/1.6 ${H}`, '-.2px', 'color:var(--text-secondary)', '.st p, .cs-body p, .nda p', 'Case study paragraphs (16–18px in the NDA panel)', 'The experience begins with a guided onboarding process that helps users set up their cycle information.'],
+  ['body', 'Body', `500 16px/20.8px ${H}`, '-.32px', '', 'body, .brand', 'Default text and the name in the top bar', 'Product Designer based in New Zealand.'],
+  ['body', 'Body M', `400 16px/22.4px ${H}`, '0', 'color:var(--text-secondary)', '.panel .pts, .meta-m', 'Experience bullet points, project subtitles (muted)', 'Led the design of a couple-friendly meal planning feature.'],
+  ['body', 'Company', `400 16px/20.8px ${H}`, '0', 'color:var(--text-secondary)', '.co', 'Company names in the experience list', 'Type B Digital'],
+  ['body', 'Body S', `400 15px/1.5 ${H}`, '0', 'color:var(--text-secondary)', '.states span, .st-points p', 'Descriptions in state lists and point cards', 'An entry point into the tracking experience.'],
+  ['body', 'Small', `400 14px/19.6px ${H}`, '0', 'color:var(--text-muted)', '.intro p, .facts dt, .cs-toc a, .frow small', 'Hero intro, fact labels, contents list, footer small print', 'Role · Platform · Year'],
+
+  ['ui', 'Tag', `600 14px/19.6px ${H}`, '.14px', '', '.tag', 'Project and experience tags', '<span class="tag">Health &amp; Fitness</span> <span class="tag">SAAS</span>'],
+  ['ui', 'Nav link', `400 14px/16.8px ${H}`, '0', '', '.links a, .frow a', 'Top navigation and footer links', 'Work &nbsp;&nbsp; Resume &nbsp;&nbsp; Linkedin'],
+  ['ui', 'Button', `500 15px/20px ${H}`, '0', '', '.nda-cta', 'Dark pill buttons like “Get in touch”', 'Get in touch'],
+  ['ui', 'Tab / toast', `500 14px/18px ${H}`, '0', '', '.cs-tabs button, .toast', 'Case study tabs and the copied-email toast', 'Overview'],
+  ['ui', 'Tooltip', `400 14px/20px ${H}`, '0', '', '.cs-tip p', 'Text in the orange case-study tip', 'Use the arrow keys to move between projects.'],
+  ['ui', 'Cursor label / key tip', `500 13px/16px ${H}`, '0', '', '.cdot b, .kb-tip', 'The “View More” cursor pill and keyboard tip', 'View More'],
+  ['ui', 'Caption', `400 13px/18px ${H}`, '0', 'color:var(--text-muted)', '.draft, .cs-toc li.l3 a', 'Draft notes and nested contents links', 'Draft: details coming soon'],
+  ['ui', 'Key', `600 12px/1 ${H}`, '0', '', '.kb-tip kbd', 'Keyboard keys shown in tips', '← →'],
+
+  ['mock', 'Mock number', `700 clamp(24px,2.6vw,32px)/1 ${P}`, '-.5px', '', '.mock-big', 'Big numbers inside the MacroActive phone mockups', '28 days'],
+  ['mock', 'Mock heading', `700 clamp(13px,1.3vw,16px)/1.2 ${P}`, '0', '', '.mock-h', 'Screen headings in mockups', 'Your cycle'],
+  ['mock', 'Mock label', `600 11px/1.3 ${P}`, '0', '', '.mock-d', 'Labels in mockups', 'Last period'],
+  ['mock', 'Mock text', `400 9.5px/1.4 ${P}`, '0', 'color:#555', '.mock-p', 'Small body text in mockups', 'Log your period to get predictions.'],
+];
+const GROUP_NAMES = { display: 'Display · PP Palma Heavy', heading: 'Headings · Host Grotesk', body: 'Body · Host Grotesk', ui: 'Interface · Host Grotesk', mock: 'Mockups · Poppins' };
+
+function specOf(font, tracking) {
+  const m = font.match(/^(\d+)\s+(.+?)\/(\S+)\s+(.+)$/);
+  const family = /Palma|display/.test(m[4]) ? 'PP Palma Heavy' : /Poppins/.test(m[4]) ? 'Poppins' : 'Host Grotesk';
+  const size = m[2].startsWith('clamp') ? m[2].replace(/clamp\((\d+)px,[^,]+,(\d+)px\)/, '$1–$2px (fluid)') : m[2];
+  return { family, weight: m[1], size, line: m[3], tracking: tracking === '0' ? '0' : tracking.replace('-', '−') };
+}
+
+for (const wrap of document.querySelectorAll('[data-text]')) {
+  const g = wrap.dataset.text;
+  const h = document.createElement('h3');
+  h.className = 'sub';
+  h.textContent = GROUP_NAMES[g];
+  wrap.append(h);
+  for (const [, name, font, tracking, extra, sel, use, sample] of TEXT.filter((t) => t[0] === g)) {
+    const s = specOf(font, tracking);
+    const row = document.createElement('div');
+    row.className = 'ts';
+    row.innerHTML = `<div class="sample" style="font:${font};letter-spacing:${tracking === '0' ? '0' : tracking};${extra}">${sample}</div>
+      <div class="spec"><b></b><code></code><span></span>
+        <dl><dt>Font</dt><dd>${s.family} ${s.weight}</dd><dt>Size</dt><dd>${s.size}</dd><dt>Line height</dt><dd>${s.line}</dd><dt>Tracking</dt><dd>${s.tracking}</dd></dl></div>`;
+    const spec = row.querySelector('.spec');
+    spec.querySelector('b').textContent = name;
+    spec.querySelector('code').textContent = sel;
+    spec.querySelector('span').textContent = use;
+    wrap.append(row);
+  }
+}
+document.getElementById('textCount').textContent = TEXT.length + ' styles';
+
+// ---------- copy ----------
+let t;
+async function copy(text, name) {
+  try { await navigator.clipboard.writeText(text); show(`Copied ${name}: ${text.length > 40 ? text.slice(0, 37) + '…' : text}`); }
+  catch { show('Couldn’t copy. Select the value instead.'); }
+}
+function show(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('on');
+  clearTimeout(t);
+  t = setTimeout(() => el.classList.remove('on'), 1800);
+}
+</script>
+</body>
+</html>
