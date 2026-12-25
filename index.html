@@ -524,8 +524,10 @@ html:not(.dark) .theme .sun,html.dark .theme .moon{display:none}
 .st-tog{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--s5);padding:clamp(18px,2.3vw,29px) 0;cursor:pointer}
 .st-tog:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:var(--r-md)}
 .st-ft{display:block;font:var(--t-title-w) var(--t-title-s)/var(--t-title-l) var(--font-display);letter-spacing:var(--t-title-t);color:var(--t-title-c,var(--text-muted))}
-.st-tog .chev{grid-column:2;grid-row:1;align-self:center;margin:0;color:var(--ink)}
-.st-feature.open .st-tog .chev{transform:rotate(180deg)}
+/* plus when closed, minus when open, set in the title font at the title's own size */
+.st-sign{grid-column:2;grid-row:1;font:var(--t-title-w) var(--t-title-s)/var(--t-title-l) var(--font-display);color:var(--ink)}
+.st-sign::before{content:"+"}
+.st-feature.open .st-sign::before{content:"\2212"}
 .st-fb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.16,1,.3,1)}
 .st-feature.open .st-fb{grid-template-rows:1fr}
 .st-fb>div{overflow:hidden;min-height:0}
@@ -892,7 +894,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
       </div>`;
   const chapter = f => `
       <section class="st st-feature" id="cs-${f.id}" tabindex="-1">
-        <h2 class="st-fh"><button type="button" class="st-tog" aria-expanded="false" aria-controls="cs-${f.id}-b"><span class="st-ft">${f.name}</span><svg class="chev" width="20" height="20" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
+        <h2 class="st-fh"><button type="button" class="st-tog" aria-expanded="false" aria-controls="cs-${f.id}-b"><span class="st-ft">${f.name}</span><span class="st-sign" aria-hidden="true"></span></button></h2>
         <div class="st-fb" id="cs-${f.id}-b"><div>
         ${f.banner}${sections(f, 'Feature Breakdown')}
         </div></div>
