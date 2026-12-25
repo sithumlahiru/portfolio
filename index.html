@@ -1129,6 +1129,20 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
     sheet.querySelectorAll(`.cs-toc li[data-parent="${sec.id}"]`).forEach(li=>{ li.hidden = !sec.classList.contains('open'); });
     paintCase();
   }
+  // open or close a feature chapter; only one is open at a time, in the page and in the side menu
+  function setChapter(sec, open){
+    const mark = (s, on) => { s.classList.toggle('open', on); s.querySelector('.st-tog').setAttribute('aria-expanded', on); };
+    const others = open ? [...sheet.querySelectorAll('.st-feature.open')].filter(s=>s!==sec) : [];
+    if(!others.length){ mark(sec, open); tocParts(sec); return; }
+    // swapping: resize both in one step and hold the clicked title where it is, so closing a long chapter above doesn't throw the reader off
+    const y = sec.getBoundingClientRect().top, all = [sec, ...others], bodies = all.map(s=>s.querySelector('.st-fb'));
+    cs.style.overflowAnchor = 'none'; bodies.forEach(b=>b.style.transition = 'none');
+    others.forEach(s=>mark(s, false)); mark(sec, true);
+    cs.scrollTo({top: cs.scrollTop + sec.getBoundingClientRect().top - y, behavior:'instant'});
+    if(!still) bodies[0].animate([{opacity:0},{opacity:1}], {duration:350, easing:'ease-out'});
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{ cs.style.overflowAnchor = ''; bodies.forEach(b=>b.style.transition = ''); }));
+    all.forEach(tocParts);
+  }
   function paintCase(){
     caseQueued = false;
     const bar = sheet.querySelector('.cs-bar'), h1 = sheet.querySelector('#cs-title');
@@ -1203,7 +1217,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
     const nx = e.target.closest('[data-next]');                 // next project swaps content in place, no new history entry
     if(nx){ e.preventDefault(); location.replace(nx.getAttribute('href')); return; }
     const tg = e.target.closest('.st-tog');                     // feature chapter: expand / collapse
-    if(tg){ const sec = tg.closest('.st-feature'), open = !sec.classList.contains('open'); sec.classList.toggle('open', open); tg.setAttribute('aria-expanded', open); tocParts(sec);
+    if(tg){ const sec = tg.closest('.st-feature'), open = !sec.classList.contains('open'); setChapter(sec, open);
       // closing from further down: bring the chapter's title back under the bar so the reader isn't left elsewhere
       const barB = sheet.querySelector('.cs-bar').getBoundingClientRect().bottom, top = sec.getBoundingClientRect().top;
       if(!open && top < barB) cs.scrollTo({top: cs.scrollTop + top - barB - 20, behavior: still ? 'auto' : 'smooth'});
@@ -1213,7 +1227,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
       e.preventDefault();
       const h = document.getElementById(tl.getAttribute('href').slice(1)); if(!h) return;
       const ht = h.querySelector(':scope > .st-fh .st-tog');
-      if(ht && !h.classList.contains('open')){ h.classList.add('open'); ht.setAttribute('aria-expanded', true); tocParts(h); }
+      if(ht && !h.classList.contains('open')) setChapter(h, true);
       const barH = sheet.querySelector('.cs-bar').offsetHeight;
       const top = h.id==='cs-intro' ? 0 : h.getBoundingClientRect().top - cs.getBoundingClientRect().top + cs.scrollTop - barH - 20;
       cs.scrollTo({top, behavior: still ? 'auto' : 'smooth'});
