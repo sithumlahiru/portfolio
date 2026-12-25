@@ -157,29 +157,19 @@ html.ld.go .hero h1{animation:inRise 1.4s var(--ease-out) .28s both}
 html.ld.go .hero-cta{animation:inRise 1.4s var(--ease-out) .5s both}
 html.ld.go .grid .col:first-child>.card:first-child{animation:inRise 1.7s var(--ease-out) .65s both}
 html.ld.go .grid .col:last-child>.card:first-child{animation:inRise 1.7s var(--ease-out) .8s both}
-/* loading splash: the two \\ bars sweep in, then three slanted panels (white, ink, blue) wipe off along the same angle */
+/* loading splash: the logo's two \\ bars sweep in, more bars spread out from them to both screen edges, then it fades as the page comes in */
 .splash{display:none}
 html{scrollbar-gutter:stable}   /* keep the scrollbar's space reserved, so hiding it during the splash doesn't shift the layout when it comes back */
 html.sp{overflow:hidden}
-html.sp .splash{display:block;position:fixed;inset:0;z-index:2147483646;pointer-events:none;--sl:62.3vh}
-.splash>i{position:absolute;inset:0;clip-path:polygon(calc(var(--sl) * -1) 0,calc(100vw + var(--sl)) 0,calc(100vw + var(--sl)) 100%,0 100%)}
-.splash .s1{background:#1951d4}
-.splash .s2{background:#121212}
-.splash .s3{background:#fff;display:grid;place-items:center}
+html.sp .splash{display:grid;place-items:center;position:fixed;inset:0;z-index:2147483646;pointer-events:none;overflow:hidden;background:#fff;transition:opacity .3s ease}
+html.sp.sp-out .splash{opacity:0}
 .splash svg{width:clamp(51px,7.2vw,83px);height:auto;overflow:visible}
 .splash path{fill:#121212;clip-path:inset(0 0 100% 0)}
 .splash .b2{clip-path:inset(100% 0 0 0)}  /* first bar grows down, second grows up */
 html.sp .splash path{animation:spBar .32s cubic-bezier(.65,0,.35,1) .06s forwards}
-html.sp .splash .b2{animation-delay:.15s}
-.splash .shine{fill:none;stroke:#1951d4;stroke-width:7.9;clip-path:none;opacity:0}
-html.sp .splash .shine{animation:spShine .34s cubic-bezier(.65,0,.35,1) .36s forwards}
-html.sp .splash .sh2{animation-delay:.45s}  /* each blue line runs the same way its bar grew: down, then up */
-html.sp.sp-out .splash>i{animation:spWipe .8s cubic-bezier(.76,0,.24,1) forwards}
-html.sp.sp-out .splash .s2{animation-delay:.07s}
-html.sp.sp-out .splash .s1{animation-delay:.14s}
+html.sp .splash .b2:not(.more){animation-delay:.15s}
+html.sp .splash .more{animation:spBar .3s cubic-bezier(.65,0,.35,1) var(--d) forwards}   /* --d: later the further out the bar sits */
 @keyframes spBar{to{clip-path:inset(0 0 0 0)}}
-@keyframes spShine{0%{opacity:1;stroke-dasharray:0 60}100%{opacity:0;stroke-dasharray:60 0}}
-@keyframes spWipe{to{clip-path:polygon(100vw 0,calc(100vw + var(--sl)) 0,calc(100vw + var(--sl)) 100%,calc(100vw + var(--sl)) 100%)}}
 /* cards after the first two rise in as they scroll into view */
 .card.rv{opacity:0;transform:translate3d(0,72px,0);transition:opacity 1.1s var(--ease-soft),transform 1.6s var(--ease-out);will-change:transform,opacity}
 .card.rv.in{opacity:1;transform:none}
@@ -206,7 +196,20 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
 </style>
 </head>
 <body>
-<div class="splash" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"><svg viewBox="0 0 91 73"><path d="M0 0H17.1724L62.6724 73H45.5L0 0Z"/><path class="b2" d="M28.3276 0H45.5L91 73H73.8276L28.3276 0Z"/><path class="shine" pathLength="60" d="M8.586 0L54.086 73"/><path class="shine sh2" pathLength="60" d="M82.414 73L36.914 0"/></svg></i></div>
+<div class="splash" aria-hidden="true"><svg viewBox="0 0 91 73"><path d="M0 0H17.1724L62.6724 73H45.5L0 0Z"/><path class="b2" d="M28.3276 0H45.5L91 73H73.8276L28.3276 0Z"/></svg></div>
+<script>
+// loading splash: add matching bars either side of the logo's two, enough to reach both screen edges
+if(document.documentElement.classList.contains('sp')){
+  const svg=document.querySelector('.splash svg'), gap=28.3276, unit=svg.getBoundingClientRect().width/91;
+  const n=Math.ceil(innerWidth/2/unit/gap)+1;
+  let bars='';
+  for(let k=1;k<=n;k++){
+    const d=(.42+.5*Math.pow(k/n,.7)).toFixed(3);          // same total time on every screen, speeding up outwards
+    for(const x of [-gap*k, gap*(k+1)]) bars+=`<path class="more${x>0?' b2':''}" style="--d:${d}s" d="M${x} 0h17.1724l45.5 73h-17.1724z"/>`;
+  }
+  svg.insertAdjacentHTML('beforeend',bars);
+}
+</script>
 
 <style>
 .nav{display:flex;justify-content:space-between;align-items:center;padding-top:16px;padding-bottom:16px}
@@ -653,11 +656,11 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
       setTimeout(()=>root.classList.remove('ld','go'),3400); };
     const fontsReady = (document.fonts&&document.fonts.ready||Promise.resolve());
     if(splash){
-      // let the bars finish drawing (and the font load), then wipe the splash away and start the hero underneath
+      // let the bars finish drawing (and the font load), then fade the splash and start the hero underneath
       const out = ()=>{ if(out.done) return; out.done = true;
-        root.classList.add('sp-out'); setTimeout(start, 180);
-        setTimeout(()=>root.classList.remove('sp','sp-out'), 1000); };
-      Promise.all([fontsReady, new Promise(r=>setTimeout(r,620))]).then(out); setTimeout(out, 2600);
+        root.classList.add('sp-out'); setTimeout(start, 80);
+        setTimeout(()=>root.classList.remove('sp','sp-out'), 340); };
+      Promise.all([fontsReady, new Promise(r=>setTimeout(r,1260))]).then(out); setTimeout(out, 2600);
     } else {
       fontsReady.then(start); setTimeout(start,1000);
     }
