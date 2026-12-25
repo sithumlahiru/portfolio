@@ -73,7 +73,6 @@
 <style>
 :root{
   --t-hero-s:clamp(28px,3.9vw,76px);--t-hero-l:1.12;--t-hero-t:-0.02em;
-  --t-cardt-s:clamp(26px,2.8vw,54px);--t-cardt-l:1.15;--t-cardt-t:-0.02em;
   --t-csname-s:clamp(40px,6.2vw,92px);--t-csname-l:0.95;--t-csname-t:-0.04em;
   --t-feature-s:clamp(36px,4.6vw,64px);--t-feature-l:1;--t-feature-t:-1.4px;
   --t-stat-s:clamp(36px,4vw,52px);--t-stat-l:1;--t-stat-t:-2.4px;
@@ -124,14 +123,14 @@
 <style>
 /* VOICE: quiet, confident, first person — type does the shouting.
    IDEA: a gallery wall — white page, framed work, a name signed at the bottom.
-   PICTURE: full-width bordered work cards, words on the left and the project cover on the right.
+   PICTURE: the two-column work grid, each card a project cover.
    COLOUR and TYPE: Sithum Lahiru DS — #fff, ink #121212, one blue #1951D4; Faculty Glyphic (titles) + Helvetica (everything else).
-   LAYOUT: nav, hero (badge, two-tone headline, button on the right), full-width project cards, narrow bio column, experience list, dark footer with wordmark. */
+   LAYOUT: nav, hero (badge, two-tone headline, button on the right), masonry grid, narrow bio column, experience list, dark footer with wordmark. */
 :root{color-scheme:light;
   /* --dk: 0 = light, 1 = dark; stays 0 now that the work grid no longer fades the page to dark */
   --dk:0;--dk-pct:calc(var(--dk) * 100%);
   --surface:color-mix(in srgb,#121212 var(--dk-pct),#fff);--surface-subtle:color-mix(in srgb,#2a2a2a var(--dk-pct),#ebebeb);--surface-inverse:#121212;
-  --ink:color-mix(in srgb,#fff var(--dk-pct),#121212);--text-secondary:color-mix(in srgb,#b3b3b3 var(--dk-pct),#555);--text-muted:color-mix(in srgb,#9a9a9a var(--dk-pct),#767676);--on-inverse:#fff;--accent:#1951d4;--highlight:color-mix(in srgb,#2f6bff 26%,#fff);
+  --ink:color-mix(in srgb,#fff var(--dk-pct),#121212);--text-secondary:color-mix(in srgb,#b3b3b3 var(--dk-pct),#555);--text-muted:color-mix(in srgb,#9a9a9a var(--dk-pct),#767676);--on-inverse:#fff;--accent:#1951d4;--overlay-tag:rgba(0,0,0,.16);--highlight:color-mix(in srgb,#2f6bff 26%,#fff);
   --s1:4px;--s2:8px;--s2-5:10px;--s3:12px;--s5:20px;--s7:28px;--s10:40px;--r-sm:4px;--r-md:8px;--r-lg:12px;--gutter:20px;
   --font-display:"Faculty Glyphic",Optima,sans-serif;--font-sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -141,6 +140,7 @@ a{color:inherit}
 .wrap{margin:0 auto;padding:0 var(--gutter)}
 .tag{display:inline-flex;align-items:center;gap:4px;padding:var(--s1) var(--s2);border-radius:var(--r-sm);font:600 var(--t-tag-s)/var(--t-tag-l) var(--font-sans);letter-spacing:var(--t-tag-t);white-space:nowrap}
 .tag.n{background:var(--surface-subtle);color:var(--ink)}
+.tag.o{background:var(--overlay-tag);color:var(--on-inverse);backdrop-filter:blur(6px)}
 mark{background:linear-gradient(var(--highlight),var(--highlight)) no-repeat 0 0/calc(var(--p,1)*100%) 100%;color:inherit;padding:0 .08em;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .5s var(--ease-out,ease)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -150,12 +150,13 @@ mark{background:linear-gradient(var(--highlight),var(--highlight)) no-repeat 0 0
 :root{--ease-out:cubic-bezier(.16,1,.3,1);--ease-soft:cubic-bezier(.22,1,.36,1)}
 @keyframes inDown{0%{transform:translate3d(0,-100%,0);opacity:0}45%{opacity:1}100%{transform:none;opacity:1}}
 @keyframes inRise{0%{transform:translate3d(0,56px,0);opacity:0}35%{opacity:1}100%{transform:none;opacity:1}}
-html.ld .nav,html.ld .hero-badge,html.ld .hero h1,html.ld .hero-cta,html.ld .grid>.card:first-child{opacity:0;will-change:transform,opacity}
+html.ld .nav,html.ld .hero-badge,html.ld .hero h1,html.ld .hero-cta,html.ld .grid .col>.card:first-child{opacity:0;will-change:transform,opacity}
 html.ld.go .nav{animation:inDown 1.2s var(--ease-out) both}
 html.ld.go .hero-badge{animation:inRise 1.4s var(--ease-out) .2s both}
 html.ld.go .hero h1{animation:inRise 1.4s var(--ease-out) .28s both}
 html.ld.go .hero-cta{animation:inRise 1.4s var(--ease-out) .5s both}
-html.ld.go .grid>.card:first-child{animation:inRise 1.7s var(--ease-out) .65s both}
+html.ld.go .grid .col:first-child>.card:first-child{animation:inRise 1.7s var(--ease-out) .65s both}
+html.ld.go .grid .col:last-child>.card:first-child{animation:inRise 1.7s var(--ease-out) .8s both}
 /* loading splash: the two \\ bars sweep in, then three slanted panels (white, ink, blue) wipe off along the same angle */
 .splash{display:none}
 html{scrollbar-gutter:stable}   /* keep the scrollbar's space reserved, so hiding it during the splash doesn't shift the layout when it comes back */
@@ -249,80 +250,60 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
 </section>
 
 <style>
-.grid{display:grid;gap:var(--s5)}
-.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,48.5%);gap:clamp(20px,2.8vw,56px);padding:clamp(16px,2vw,40px);border:1px solid #dedede;border-radius:var(--r-lg);text-decoration:none;color:var(--ink)}
-.c-info{display:flex;flex-direction:column;justify-content:space-between;gap:var(--s10)}
-.c-top{display:flex;align-items:center;gap:var(--s3)}
-.c-logo{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:10px;overflow:hidden;background:#121212;color:#fff;font:400 24px/1 var(--font-display);letter-spacing:0}
-.c-logo img{display:block;width:100%;height:100%;object-fit:cover}
-.meta-m{font:400 var(--t-bodym-s)/var(--t-bodym-l) var(--font-sans);color:var(--text-muted);letter-spacing:var(--t-bodym-t)}
-.c-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 clamp(10px,1vw,18px)}
-.c-tags span{padding:5px 12px;border-radius:999px;background:#f7f7f7;font:400 var(--t-label-s)/var(--t-label-l) var(--font-sans);letter-spacing:var(--t-label-t)}
-.c-row{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s5)}
-.c-title{margin:0;font:400 var(--t-cardt-s)/var(--t-cardt-l) var(--font-display);letter-spacing:var(--t-cardt-t);text-wrap:balance}
-.c-title span{display:block}
-.c-title span+span{color:var(--text-muted)}
-.c-go{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:#f4f4f4;transition:background .2s,color .2s}
-.c-go svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.card:hover .c-go{background:var(--ink);color:#fff}
-.media{position:relative;border-radius:var(--r-md);overflow:hidden;aspect-ratio:892/610;isolation:isolate}
+#work{overflow-x:clip}   /* the 3D tilt pokes past the screen edges; without this phones get a wider page */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5);align-items:start}
+.col{display:flex;flex-direction:column;gap:var(--s5)}
+.card{display:block;text-decoration:none;color:var(--ink)}
+.media{position:relative;border-radius:var(--r-md);overflow:hidden;aspect-ratio:698/524;isolation:isolate}
+.media.tall{aspect-ratio:698/566}
 .media>.cover{position:absolute;inset:0;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .card:hover .media>.cover{transform:scale(1.025)}
-@media(max-width:760px){.card{grid-template-columns:minmax(0,1fr);gap:var(--s5)}.media{order:-1}.c-info{gap:var(--s5)}}
+.media .tags{position:absolute;top:var(--s2-5);right:var(--s2-5);display:flex;gap:var(--s1);z-index:2}
+.meta-t{margin-top:var(--s2);font:600 var(--t-titlem-s)/var(--t-titlem-l) var(--font-sans);letter-spacing:var(--t-titlem-t)}
+.meta-m{font:400 var(--t-bodym-s)/var(--t-bodym-l) var(--font-sans);color:var(--text-muted);letter-spacing:var(--t-bodym-t)}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr);gap:var(--s10)}.col{gap:var(--s10)}}
+/* grid starts leaning back in 3D (top edge recedes, lower part comes forward) and lies flat as you scroll */
+@media (prefers-reduced-motion:no-preference){
+  .grid.tilt{transform:perspective(1100px) rotateX(calc(var(--tilt,0) * 1deg));transform-origin:50% 160px;will-change:transform}
+  .card.fold{transform:perspective(1100px) rotateX(calc(var(--fold,0) * 1deg))!important;transform-origin:50% 160px;will-change:transform}
+}
+
 .media>video.cover,.media>img.cover{width:100%;height:100%;object-fit:cover;display:block;background:#eee}
 </style>
 <section class="wrap" id="work" aria-label="Selected work">
   <div class="grid">
-    <a class="card" href="#macroactive">
-      <div class="c-info">
-        <div class="c-top"><span class="c-logo" aria-hidden="true"><img src="media/logos/macroactive.png" width="40" height="40" alt=""></span><span class="meta-m">/2024/MacroActive</span></div>
-        <div>
-          <div class="c-tags"><span>Health &amp; Fitness</span><span>SAAS</span></div>
-          <div class="c-row"><h2 class="c-title"><span>End-to-end solution</span> <span>for any fitness business</span></h2><span class="c-go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
-        </div>
-      </div>
-      <div class="media"><video class="cover" autoplay muted loop playsinline preload="metadata" poster="media/macroactive.jpg" aria-hidden="true"><source src="media/macroactive.mp4" type="video/mp4"></video></div>
-    </a>
-    <a class="card" href="#fitzky">
-      <div class="c-info">
-        <div class="c-top"><span class="c-logo" aria-hidden="true">F</span><span class="meta-m">/2026/Fitzky</span></div>
-        <div>
-          <div class="c-tags"><span>Health &amp; Fitness</span><span>eCommerce</span></div>
-          <div class="c-row"><h2 class="c-title"><span>Single membership for fitness,</span> <span>shopping &amp; event booking</span></h2><span class="c-go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
-        </div>
-      </div>
-      <div class="media"><video class="cover" autoplay muted loop playsinline preload="metadata" poster="media/fitzky.webp" aria-hidden="true"><source src="media/fitzky.mp4" type="video/mp4"></video></div>
-    </a>
-    <a class="card" href="#eventbook">
-      <div class="c-info">
-        <div class="c-top"><span class="c-logo" aria-hidden="true">E</span><span class="meta-m">/2025/EventBook</span></div>
-        <div>
-          <div class="c-tags"><span>AI</span><span>0-to-1</span></div>
-          <div class="c-row"><h2 class="c-title"><span>Schedule, plan and execute</span> <span>events with AI</span></h2><span class="c-go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
-        </div>
-      </div>
-      <div class="media"><video class="cover" autoplay muted loop playsinline preload="metadata" poster="media/eventbook.webp" aria-hidden="true"><source src="media/eventbook.mp4" type="video/mp4"></video></div>
-    </a>
-    <a class="card" href="#dome">
-      <div class="c-info">
-        <div class="c-top"><span class="c-logo" aria-hidden="true">D</span><span class="meta-m">/2025/Dome</span></div>
-        <div>
-          <div class="c-tags"><span>Real Estate</span><span>0-to-1</span></div>
-          <div class="c-row"><h2 class="c-title"><span>Real estate investing,</span> <span>reimagined</span></h2><span class="c-go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
-        </div>
-      </div>
-      <div class="media"><video class="cover" autoplay muted loop playsinline preload="metadata" poster="media/dome.webp" aria-hidden="true"><source src="media/dome.mp4" type="video/mp4"></video></div>
-    </a>
-    <a class="card" href="#duo">
-      <div class="c-info">
-        <div class="c-top"><span class="c-logo" aria-hidden="true">D</span><span class="meta-m">/2026/Duo</span></div>
-        <div>
-          <div class="c-tags"><span>Health &amp; Fitness</span><span>Concept</span></div>
-          <div class="c-row"><h2 class="c-title"><span>A digital fitness partner</span> <span>for workout, sleep and recover</span></h2><span class="c-go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></div>
-        </div>
-      </div>
-      <div class="media"><video class="cover" autoplay muted loop playsinline preload="metadata" poster="media/duo.webp" aria-hidden="true"><source src="media/duo.mp4" type="video/mp4"></video></div>
-    </a>
+    <div class="col">
+      <a class="card" href="#macroactive">
+        <div class="media"><video class="cover" autoplay muted loop playsinline preload="metadata" poster="media/macroactive.jpg" aria-hidden="true"><source src="media/macroactive.mp4" type="video/mp4"></video><div class="tags"><span class="tag o">Health &amp; Fitness</span><span class="tag o">SAAS</span></div></div>
+        <div class="meta-t">End-to-end solution for any fitness business</div>
+        <div class="meta-m">/2024/MacroActive</div>
+      </a>
+      <a class="card" href="#eventbook">
+        <div class="media"><video class="cover" autoplay muted loop playsinline preload="metadata" poster="media/eventbook.webp" aria-hidden="true"><source src="media/eventbook.mp4" type="video/mp4"></video>
+        <div class="tags"><span class="tag o">AI</span><span class="tag o">0-to-1</span></div></div>
+        <div class="meta-t">Schedule, plan and execute events with AI</div>
+        <div class="meta-m">/2025/EventBook</div>
+      </a>
+      <a class="card" href="#duo">
+        <div class="media"><video class="cover" autoplay muted loop playsinline preload="metadata" poster="media/duo.webp" aria-hidden="true"><source src="media/duo.mp4" type="video/mp4"></video>
+        <div class="tags"><span class="tag o">Health &amp; Fitness</span><span class="tag o">Concept</span></div></div>
+        <div class="meta-t">A digital fitness partner for workout, sleep and recover</div>
+        <div class="meta-m">/2026/Duo</div>
+      </a>
+    </div>
+    <div class="col">
+      <a class="card" href="#fitzky">
+        <div class="media tall"><video class="cover" autoplay muted loop playsinline preload="metadata" poster="media/fitzky.webp" aria-hidden="true"><source src="media/fitzky.mp4" type="video/mp4"></video>
+        <div class="tags"><span class="tag o">Health &amp; Fitness</span><span class="tag o">eCommerce</span></div></div>
+        <div class="meta-t">Single membership for fitness, shopping &amp; event booking</div>
+        <div class="meta-m">/2026/Fitzky</div>
+      </a>
+      <a class="card" href="#dome">
+        <div class="media"><video class="cover" autoplay muted loop playsinline preload="metadata" poster="media/dome.webp" aria-hidden="true"><source src="media/dome.mp4" type="video/mp4"></video><div class="tags"><span class="tag o">Real Estate</span><span class="tag o">0-to-1</span></div></div>
+        <div class="meta-t">Real estate investing, reimagined</div>
+        <div class="meta-m">/2025/Dome</div>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -683,8 +664,48 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
       fontsReady.then(start); setTimeout(start,1000);
     }
   }
-  // reveal the remaining work cards on scroll (card 1 comes in with the load sequence)
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window){
+  // 3D tilt on the work grid: 24° as its top enters the bottom of the screen, flat once it has risen 60% of a screen
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const grid=document.querySelector('#work .grid'), work=document.getElementById('work');
+    let queued=false, last=-1;
+    const paint=()=>{
+      queued=false;
+      const p=Math.min(1,Math.max(0,(scrollY+innerHeight-work.offsetTop)/(innerHeight*.6)));   // offsetTop ignores the tilt itself
+      const t=(1-p*p*(3-2*p))*24;                         // smoothstep, eased to flat
+      if(Math.abs(t-last)<.01) return; last=t;
+      grid.classList.toggle('tilt',t>.01);                // drop the transform entirely once flat, so text stays crisp
+      grid.style.setProperty('--tilt',t.toFixed(2));
+    };
+    const req=()=>{ if(!queued){ queued=true; requestAnimationFrame(paint); } };
+    addEventListener('scroll',req,{passive:true}); addEventListener('resize',req); addEventListener('hashchange',()=>{ last=-1; req(); });
+    paint();
+  }
+  // mobile: each later card folds in the same way as it rises from the bottom of the screen (replaces the fade-up reveal)
+  const phone=matchMedia('(max-width:760px)').matches;
+  if(phone && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const cards=[...document.querySelectorAll('#work .card')].slice(1);
+    let queued=false, tops=[];
+    const docTop=el=>{ let y=0; for(let n=el;n;n=n.offsetParent) y+=n.offsetTop; return y; };   // ignores transforms, so no feedback
+    const measure=()=>{ tops=cards.map(docTop); };
+    const paint=()=>{
+      queued=false; const vh=innerHeight;
+      cards.forEach((c,i)=>{
+        const y=tops[i]-scrollY;                                         // card top in the viewport
+        const p=Math.min(1,Math.max(0,(vh-y)/(vh*.6)));                  // 0 entering at the bottom, 1 after rising 60% of a screen
+        const t=(1-p*p*(3-2*p))*24;
+        c.classList.toggle('fold',t>.01);
+        c.style.setProperty('--fold',t.toFixed(2));
+      });
+    };
+    const req=()=>{ if(!queued){ queued=true; requestAnimationFrame(paint); } };
+    addEventListener('scroll',req,{passive:true});
+    addEventListener('resize',()=>{ measure(); req(); });
+    addEventListener('load',()=>{ measure(); req(); });
+    if('ResizeObserver' in window) new ResizeObserver(()=>{ measure(); req(); }).observe(document.querySelector('#work .grid'));
+    measure(); paint();
+  }
+  // reveal the remaining work cards on scroll (cards 1 and 2 come in with the load sequence)
+  if(!phone && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window){
     const later=[...document.querySelectorAll('#work .card')].filter(c=>c.previousElementSibling);
     later.forEach(c=>c.classList.add('rv'));
     const cardIO=new IntersectionObserver(entries=>{
