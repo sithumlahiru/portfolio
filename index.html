@@ -72,14 +72,12 @@
 <!-- type:start · managed by /site/styles, edits inside this block get replaced -->
 <style>
 :root{
-  --t-hero-s:clamp(30px,3.1vw,56px);--t-hero-l:1.12;--t-hero-t:-0.06em;
+  --t-hero-s:clamp(32px,3.9vw,76px);--t-hero-l:1.12;--t-hero-t:-0.06em;
   --t-csname-s:clamp(40px,6.2vw,92px);--t-csname-l:0.95;--t-csname-t:-0.08em;
   --t-feature-s:clamp(36px,4.6vw,64px);--t-feature-l:1;--t-feature-t:-3.2px;
   --t-stat-s:clamp(36px,4vw,52px);--t-stat-l:1;--t-stat-t:-1px;
   --t-csbar-s:24px;--t-csbar-l:1;--t-csbar-t:-0.06em;
   --t-mark-l:0.9;--t-mark-t:-0.035em;
-  --t-say-s:clamp(18px,1.6vw,26px);--t-say-l:1.25;--t-say-t:-0.02em;
-  --t-hcard-s:16px;--t-hcard-l:21.6px;--t-hcard-t:-0.4px;
   --t-section-s:clamp(28px,3vw,40px);--t-section-l:1.15;--t-section-t:-1.2px;
   --t-statement-s:clamp(26px,3vw,40px);--t-statement-l:1.15;--t-statement-t:-1.6px;
   --t-about-s:clamp(24px,2.6vw,36px);--t-about-l:1.3;--t-about-t:-1.2px;
@@ -96,8 +94,7 @@
   --t-pointh-s:16px;--t-pointh-l:20.8px;--t-pointh-t:-0.4px;
   --t-stath-s:16px;--t-stath-l:20.8px;--t-stath-t:-0.4px;
   --t-eye-s:16px;--t-eye-l:19.2px;--t-eye-t:-0.4px;
-  --t-hcardp-s:14px;--t-hcardp-l:20.3px;--t-hcardp-t:-0.4px;
-  --t-label-s:16px;--t-label-l:20px;--t-label-t:-0.4px;
+  --t-label-s:14px;--t-label-l:19.6px;--t-label-t:-0.2px;
   --t-bodyl-s:18px;--t-bodyl-l:28.8px;--t-bodyl-t:-0.6px;
   --t-ndap-s:clamp(16px,1.4vw,18px);--t-ndap-l:1.6;--t-ndap-t:-0.4px;
   --t-body-s:16px;--t-body-l:20.8px;--t-body-t:-0.4px;
@@ -128,7 +125,7 @@
    IDEA: a gallery wall — white page, framed work, a name signed at the bottom.
    PICTURE: the two-column work grid, each card a project cover.
    COLOUR and TYPE: Sithum Lahiru DS — #fff, ink #121212, one blue #1951D4; Spectral (titles) + Inter (everything else).
-   LAYOUT: nav, hero (label column + headline, three cards, statement), masonry grid, narrow bio column, experience list, dark footer with wordmark. */
+   LAYOUT: nav, hero (badge, two-tone headline, button on the right), masonry grid, narrow bio column, experience list, dark footer with wordmark. */
 :root{color-scheme:light;
   /* --dk: 0 = light, 1 = dark; stays 0 now that the work grid no longer fades the page to dark */
   --dk:0;--dk-pct:calc(var(--dk) * 100%);
@@ -138,7 +135,7 @@
   --font-display:"Spectral",Georgia,serif;--font-sans:"Inter",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
-body{margin:0;background:var(--surface);color:var(--ink);font:500 var(--t-body-s)/var(--t-body-l) var(--font-sans);letter-spacing:var(--t-body-t);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:linear-gradient(#ededed,rgba(237,237,237,0)) no-repeat 0 0/100% 88px var(--surface);color:var(--ink);font:500 var(--t-body-s)/var(--t-body-l) var(--font-sans);letter-spacing:var(--t-body-t);overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .wrap{margin:0 auto;padding:0 var(--gutter)}
 .tag{display:inline-flex;align-items:center;gap:4px;padding:var(--s1) var(--s2);border-radius:var(--r-sm);font:600 var(--t-tag-s)/var(--t-tag-l) var(--font-sans);letter-spacing:var(--t-tag-t);white-space:nowrap}
@@ -149,21 +146,18 @@ mark{background:linear-gradient(var(--highlight),var(--highlight)) no-repeat 0 0
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 <style>
-/* load sequence: header ↓, then label, headline, hero cards and statement ↑ — long expo-out eases, opacity leads, motion settles */
+/* load sequence: header ↓, then badge, headline and button ↑ — long expo-out eases, opacity leads, motion settles */
 :root{--ease-out:cubic-bezier(.16,1,.3,1);--ease-soft:cubic-bezier(.22,1,.36,1)}
 @keyframes inDown{0%{transform:translate3d(0,-100%,0);opacity:0}45%{opacity:1}100%{transform:none;opacity:1}}
 @keyframes inRise{0%{transform:translate3d(0,56px,0);opacity:0}35%{opacity:1}100%{transform:none;opacity:1}}
-html.ld .nav,html.ld .hero-label,html.ld .hero h1 span,html.ld .hcs>li,html.ld .hero-say,html.ld .grid .col>.card:first-child{opacity:0;will-change:transform,opacity}
+html.ld .nav,html.ld .hero-badge,html.ld .hero h1 span,html.ld .hero-cta,html.ld .grid .col>.card:first-child{opacity:0;will-change:transform,opacity}
 html.ld.go .nav{animation:inDown 1.2s var(--ease-out) both}
-html.ld.go .hero-label{animation:inRise 1.4s var(--ease-out) .2s both}
+html.ld.go .hero-badge{animation:inRise 1.4s var(--ease-out) .2s both}
 html.ld.go .hero h1 span{animation:inRise 1.4s var(--ease-out) .28s both}
 html.ld.go .hero h1 span+span{animation-delay:.38s}
-html.ld.go .hcs>li{animation:inRise 1.6s var(--ease-out) .55s both}
-html.ld.go .hcs>li:nth-child(2){animation-delay:.67s}
-html.ld.go .hcs>li:nth-child(3){animation-delay:.79s}
-html.ld.go .hero-say{animation:inRise 1.6s var(--ease-out) .9s both}
-html.ld.go .grid .col:first-child>.card:first-child{animation:inRise 1.7s var(--ease-out) 1.15s both}
-html.ld.go .grid .col:last-child>.card:first-child{animation:inRise 1.7s var(--ease-out) 1.3s both}
+html.ld.go .hero-cta{animation:inRise 1.4s var(--ease-out) .5s both}
+html.ld.go .grid .col:first-child>.card:first-child{animation:inRise 1.7s var(--ease-out) .65s both}
+html.ld.go .grid .col:last-child>.card:first-child{animation:inRise 1.7s var(--ease-out) .8s both}
 /* loading splash: the two \\ bars sweep in, then three slanted panels (white, ink, blue) wipe off along the same angle */
 .splash{display:none}
 html{scrollbar-gutter:stable}   /* keep the scrollbar's space reserved, so hiding it during the splash doesn't shift the layout when it comes back */
@@ -231,97 +225,22 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
 </header>
 
 <style>
-/* hero: label column on the left, headline + three illustrated cards + statement on the right.
-   The card illustrations are sized in cqw, so they scale with the card. */
-.hero{--olive:#4d4e20;--rule:#e4e4e0;display:grid;grid-template-columns:minmax(0,27fr) minmax(0,73fr);padding-top:clamp(32px,5vw,72px);padding-bottom:clamp(72px,9vw,136px)}
-.hero-main{border-top:1px solid var(--rule)}
-.hero-label{margin:0;padding-top:clamp(28px,4.2vw,60px);font:400 var(--t-label-s)/var(--t-label-l) var(--font-sans);letter-spacing:var(--t-label-t);color:var(--olive)}
-.hero h1{margin:0;padding-top:clamp(24px,3.8vw,54px);font:400 var(--t-hero-s)/var(--t-hero-l) var(--font-display);letter-spacing:var(--t-hero-t);text-wrap:balance}
+/* hero: badge above a two-tone headline, button two thirds across on the headline's last line */
+.hero{display:grid;grid-template-columns:minmax(0,67fr) minmax(0,33fr);align-items:end;padding-top:clamp(48px,6vw,112px);padding-bottom:clamp(64px,9vw,168px)}
+.hero-badge{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:6px;margin:0 0 clamp(16px,1.6vw,28px);padding:5px 12px 5px 8px;border-radius:999px;background:#f7f7f7;font:400 var(--t-label-s)/var(--t-label-l) var(--font-sans);letter-spacing:var(--t-label-t)}
+.hero-badge svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.hero h1{margin:0;font:400 var(--t-hero-s)/var(--t-hero-l) var(--font-display);letter-spacing:var(--t-hero-t);text-wrap:balance}
 .hero h1 span{display:block}
-.hcs{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:clamp(36px,4.6vw,72px) 0 0;padding:0 0 clamp(36px,4.6vw,72px);border-bottom:1px solid var(--rule)}
-.hc-art{position:relative;container-type:inline-size;aspect-ratio:237/321;border-radius:14px;overflow:hidden;color:#121212;font-family:var(--font-sans);letter-spacing:0;isolation:isolate}
-.hcs h2{margin:20px 0 6px;font:500 var(--t-hcard-s)/var(--t-hcard-l) var(--font-sans);letter-spacing:var(--t-hcard-t)}
-.hcs p{margin:0;max-width:36ch;font:400 var(--t-hcardp-s)/var(--t-hcardp-l) var(--font-sans);letter-spacing:var(--t-hcardp-t);color:#66665c}
-.hero-say{margin:clamp(36px,4.6vw,72px) 0 0;max-width:27em;font:500 var(--t-say-s)/var(--t-say-l) var(--font-sans);letter-spacing:var(--t-say-t);text-wrap:pretty}
-.hero-say a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
-/* soft out-of-focus backdrops */
-.bg-a{background:radial-gradient(60% 34% at 50% 80%,#fff 0,rgba(255,255,255,0) 100%),radial-gradient(38% 26% at 0 24%,#6f6f6f 0,rgba(111,111,111,0) 100%),radial-gradient(34% 30% at 100% 50%,#7d7d7d 0,rgba(125,125,125,0) 100%),linear-gradient(180deg,#b4b4b4,#cfcfcf 45%,#d9d9d9 75%,#c4c4c4)}
-.bg-b{background:radial-gradient(60% 26% at 88% 66%,rgba(70,76,44,.75) 0,rgba(70,76,44,0) 100%),radial-gradient(70% 30% at 20% 100%,#68701a 0,rgba(104,112,26,0) 100%),radial-gradient(60% 30% at 95% 95%,#a9ad72 0,rgba(169,173,114,0) 100%),linear-gradient(180deg,#d0d5cf,#bcc3b6 40%,#9ea57f 68%,#7d8433)}
-.bg-c{background:radial-gradient(60% 22% at 50% 70%,#fff 0,rgba(255,255,255,0) 100%),radial-gradient(60% 24% at 100% 88%,#4b5038 0,rgba(75,80,56,0) 100%),linear-gradient(180deg,#e6e4e0,#d9d9d6 50%,#c9ccbd 72%,#767c52 90%,#5f663c)}
-/* white panel that melts into the backdrop */
-.ui{position:absolute;left:12%;right:12%;top:19%;height:62%;padding:5cqw;border-radius:2.4cqw 2.4cqw 0 0;background:linear-gradient(180deg,#fff 62%,rgba(255,255,255,0));font-size:3.9cqw;line-height:1.3}
-.ui-t{display:flex;justify-content:space-between;align-items:center;font-weight:500}
-.ui-f{display:block;margin-top:4.6cqw;padding:2.3cqw 2.8cqw;border:1px solid #e3e3e3;border-radius:1.2cqw}
-.ui-f.ph{margin-top:5cqw;color:#8a8a8a}
-.ui-r{display:flex;justify-content:space-between;margin-top:4.6cqw;font-size:3.3cqw;color:#8a8a8a}
-.ui-s{position:relative;display:block;height:1px;margin:2.4cqw 6cqw 0;background:#121212}
-.ui-s::before,.ui-s::after{content:"";position:absolute;top:50%;width:2cqw;height:2cqw;border-radius:50%;background:#121212;transform:translate(-50%,-50%)}
-.ui-s::before{left:0}.ui-s::after{left:100%}
-.ui-b{display:block;margin-top:6cqw;padding:2.6cqw;border-radius:1.2cqw;background:linear-gradient(180deg,#3a3a3a,#0c0c0c);color:#fff;text-align:center}
-/* stacked counts */
-.st3{position:absolute;left:8%;right:8%;top:25%;display:grid;gap:2.6cqw}
-.st3>span{display:grid;grid-template-columns:12cqw minmax(0,1fr) auto;align-items:center;gap:3.2cqw;padding:4.2cqw 5.4cqw;border-radius:2.2cqw;background:#fff}
-.st3>span.dim{background:rgba(255,255,255,.3)}
-.st3>span.dim>*{opacity:.5}
-.st3 i{display:grid;place-items:center;width:12cqw;height:12cqw;border-radius:50%;background:var(--c)}
-.st3 svg,.ui-h svg{width:52%;height:auto;fill:#fff}
-.st3 b{display:block;font-weight:500;font-size:4cqw;line-height:1.3}
-.st3 small{display:block;font-size:3.1cqw;line-height:1.35;color:#77776e}
-.st3 strong{font-weight:400;font-size:7cqw;line-height:1;font-variant-numeric:tabular-nums}
-/* shipped work */
-.ui-ok{width:4.2cqw;height:4.2cqw;fill:#6fa84f}
-.ui-ph{position:relative;display:block;margin-top:3.6cqw;aspect-ratio:156/126;border-radius:2cqw;overflow:hidden;background:#d11263 url(media/period-tracker.jpg) 80% 24%/330% auto no-repeat}
-.ui-h{position:absolute;left:2cqw;right:2cqw;bottom:2cqw;display:grid;grid-template-columns:9cqw minmax(0,1fr);align-items:center;gap:2.6cqw;padding:2.2cqw 2.6cqw;border-radius:1.4cqw;background:#fff}
-.ui-h i{display:grid;place-items:center;width:9cqw;height:9cqw;border-radius:50%;background:#7bb661}
-.ui-h b{display:block;font-weight:500;font-size:3.7cqw;line-height:1.3}
-.ui-h small{display:block;font-size:3cqw;line-height:1.35;color:#77776e}
-@media(max-width:1000px){.hero{grid-template-columns:minmax(0,1fr)}.hero-label{padding:0 0 20px}}
-@media(max-width:700px){.hcs{grid-template-columns:minmax(0,1fr);gap:40px}.hc-art{aspect-ratio:1/1.12}}
+.hero h1 span+span{color:var(--text-muted)}
+.hero-cta{justify-self:start;padding:12px 20px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font:500 var(--t-btn-s)/var(--t-btn-l) var(--font-sans);letter-spacing:var(--t-btn-t);white-space:nowrap;transition:background .15s}
+.hero-cta:hover{background:#333}
+@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr)}.hero-cta{margin-top:28px}}
 </style>
 <main id="top">
 <section class="wrap hero">
-  <p class="hero-label">Product Designer<br>based in New Zealand</p>
-  <div class="hero-main">
-    <h1><span>Curating digital products, from first idea to launch.</span> <span>Here’s how I work.</span></h1>
-    <ul class="hcs">
-      <li>
-        <div class="hc-art bg-a" aria-hidden="true">
-          <div class="ui">
-            <span class="ui-t">Start a project</span>
-            <span class="ui-f">Health &amp; fitness app</span>
-            <span class="ui-r"><span>Idea</span><span>Launch</span></span>
-            <span class="ui-s"></span>
-            <span class="ui-f ph">Who is it for?</span>
-            <span class="ui-b">Add brief</span>
-          </div>
-        </div>
-        <h2>Start with the problem</h2>
-        <p>Share the goal and who it’s for. I map the flows and the gaps before designing a screen.</p>
-      </li>
-      <li>
-        <div class="hc-art bg-b" aria-hidden="true">
-          <div class="st3">
-            <span class="dim" style="--c:#7fb4cf"><i><svg viewBox="0 0 91 73"><path d="M0 0H17.2L62.7 73H45.5ZM28.3 0H45.5L91 73H73.8Z"/></svg></i><span><b>Case studies</b><small>On this page</small></span><strong>5</strong></span>
-            <span style="--c:#f2522e"><i><svg viewBox="0 0 91 73"><path d="M0 0H17.2L62.7 73H45.5ZM28.3 0H45.5L91 73H73.8Z"/></svg></i><span><b>Years designing</b><small>Intern to Design Lead</small></span><strong>8</strong></span>
-            <span class="dim" style="--c:#8f86b8"><i><svg viewBox="0 0 91 73"><path d="M0 0H17.2L62.7 73H45.5ZM28.3 0H45.5L91 73H73.8Z"/></svg></i><span><b>Product teams</b><small>Across 4 countries</small></span><strong>5</strong></span>
-          </div>
-        </div>
-        <h2>Bring the experience</h2>
-        <p>Health, fitness, SaaS and eCommerce products, designed with five teams in four countries.</p>
-      </li>
-      <li>
-        <div class="hc-art bg-c" aria-hidden="true">
-          <div class="ui">
-            <span class="ui-t">Shipped <svg class="ui-ok" viewBox="0 0 16 16"><path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0Zm3.7 6.2-4.2 4.6a.8.8 0 0 1-1.1 0L4.3 8.7l1.1-1.1L7 9.1l3.6-4Z"/></svg></span>
-            <span class="ui-ph"><span class="ui-h"><i><svg viewBox="0 0 91 73"><path d="M0 0H17.2L62.7 73H45.5ZM28.3 0H45.5L91 73H73.8Z"/></svg></i><span><b>Period Tracker</b><small>MacroActive · Health &amp; Fitness</small></span></span></span>
-          </div>
-        </div>
-        <h2>See it through to launch</h2>
-        <p>Flows, edge cases and handoff, worked out with developers until it’s live.</p>
-      </li>
-    </ul>
-    <p class="hero-say">I’m Sithum, Design Lead at <a href="https://typeb.digital" target="_blank" rel="noopener">Type B Digital</a>, turning complex ideas into products people find easy to use.</p>
-  </div>
+  <p class="hero-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.2s4.8-4 4.8-7.5a4.8 4.8 0 0 0-9.6 0C3.2 10.2 8 14.2 8 14.2Z"/><circle cx="8" cy="6.7" r="1.7"/></svg>Product Designer based in New Zealand</p>
+  <h1><span>Curating digital products,</span> <span>from first idea to launch.</span></h1>
+  <a class="hero-cta" href="mailto:sithumlahiru.ux@gmail.com?subject=Project%20enquiry">Discuss your project</a>
 </section>
 
 <style>
