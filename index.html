@@ -452,10 +452,9 @@ html:not(.dark) .theme .sun,html.dark .theme .moon{display:none}
 .facts{margin:clamp(28px,3.6vw,48px) 0 0;padding:0}
 .facts>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:var(--s2-5) var(--s5);padding:var(--s10) 0;border-top:1px solid var(--surface-subtle)}
 .facts>div:first-child{padding-top:0;border-top:0}
-.facts dt{padding-top:2px;font:var(--t-small-w) var(--t-small-s)/var(--t-small-l) var(--font-sans);color:var(--t-small-c,var(--text-muted));letter-spacing:var(--t-small-t)}
-.facts dd{grid-column:2;margin:0;font:var(--t-title-w) var(--t-card-s)/var(--t-card-l) var(--font-display);letter-spacing:var(--t-title-t);color:var(--ink)}
-.facts .lead-in{max-width:32em;font-size:var(--t-subhead-s);line-height:var(--t-subhead-l);text-wrap:pretty}
-.facts>div:first-child dt{padding-top:6px}
+.facts dt{padding-top:6px;font:var(--t-small-w) var(--t-small-s)/var(--t-small-l) var(--font-sans);color:var(--t-small-c,var(--text-muted));letter-spacing:var(--t-small-t)}
+.facts dd{grid-column:2;margin:0;font:var(--t-title-w) var(--t-subhead-s)/var(--t-subhead-l) var(--font-display);letter-spacing:var(--t-title-t);color:var(--ink)}
+.facts .lead-in{max-width:32em;text-wrap:pretty}
 .facts .todo{color:var(--text-muted)}
 .cs-media{border-radius:var(--r-md);overflow:hidden;aspect-ratio:16/9;background:var(--surface-subtle)}
 .cs-media video,.cs-media img{width:100%;height:100%;object-fit:cover;display:block}
@@ -614,7 +613,7 @@ html.dark .cs-main .st-eye{color:#5f87ec}   /* the dark accent is only 4.15:1 on
 .ncard:hover{background:var(--surface-subtle)}
 .ncard:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media(max-width:520px){.next-grid{grid-template-columns:minmax(0,1fr);gap:var(--s3)}}
-@media(max-width:760px){.facts>div{grid-template-columns:minmax(0,1fr);padding:var(--s7) 0}.facts>div:first-child dt,.facts dt{padding-top:0}.facts dd{grid-column:1}}
+@media(max-width:760px){.facts>div{grid-template-columns:minmax(0,1fr);padding:var(--s7) 0}.facts dt{padding-top:0}.facts dd{grid-column:1}}
 </style>
 <div id="case" hidden role="dialog" aria-modal="true" aria-labelledby="cs-title"><div class="cs-sheet" tabindex="-1"></div></div>
 
