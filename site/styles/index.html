@@ -512,7 +512,7 @@ const COMPONENTS = [
   }],
   ['page', 'More project cards', '.next-grid', 'Links to the previous and next project at the end of the page.'],
   ['intro', 'Project name and headline', '.cs-head', 'The first thing in every case study.'],
-  ['intro', 'Project details', '.facts', 'Overview, role, platform and category, with a label on the left. Labels sit on top on phones.'],
+  ['intro', 'Project details', '.facts', 'Overview, role, timeline and category, with a label on the left. Labels sit on top on phones.'],
   ['intro', 'Tags', '.xp .tags', 'Grey tags, used in the experience list.', (el) => { const d = document.createElement('div'); d.className = 'cs-tags'; d.append(...el.childNodes); return d; }],
   ['intro', 'Video player', '.cs-media', 'On the site these show when you hover the video, or tap it on a phone. They’re only a picture here.', (el) => { el.classList.add('vc-on', 'vc-playing'); el.inert = true; el.querySelectorAll('canvas').forEach((c) => c.remove()); }],
   ['writeup', 'Expandable feature', '.st-feature', 'Click the title to open or close it.', (el) => { el.querySelectorAll('.st-sub').forEach((x) => x.remove()); }],
