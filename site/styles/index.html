@@ -138,6 +138,15 @@ h3.sub small{display:block;font:400 14px/19.6px var(--font-sans);color:var(--tex
 .tag{display:inline-flex;align-items:center;padding:4px 8px;border-radius:4px;font:600 14px/19.6px var(--font-sans);letter-spacing:.14px;background:var(--surface-subtle)}
 mark{background:var(--highlight);color:inherit;padding:0 .08em;border-radius:2px}
 
+/* components: live copies of the case study pieces, each in its own shadow root so the site's CSS and this page's CSS don't mix */
+.cmp{margin:0 0 32px}
+.cmp-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 12px;font:400 14px/19.6px var(--font-sans);letter-spacing:0;color:var(--text-secondary)}
+.cmp-h h4{margin:0;font:600 14px/19.6px var(--font-sans);color:var(--ink)}
+.cmp-h code{font:12px/1.5 var(--mono);color:var(--ink);background:#f4f4f4;padding:2px 6px;border-radius:4px}
+.cmp-h p{flex-basis:100%;margin:0}
+.cmp-box{max-width:calc(902px + 2 * clamp(16px,2.4vw,28px));border:1px solid var(--surface-subtle);border-radius:12px;padding:clamp(16px,2.4vw,28px)}
+.cmp-note{margin:0;font:400 14px/19.6px var(--font-sans);letter-spacing:0;color:var(--text-muted)}
+
 .toast{position:fixed;z-index:40;left:50%;bottom:88px;transform:translate(-50%,20px);opacity:0;padding:12px 18px;border-radius:999px;background:#121212;color:#fff;font:500 14px/18px var(--font-sans);letter-spacing:0;transition:opacity .2s,transform .2s;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){.toast,.sw{transition:none}}
@@ -171,6 +180,12 @@ mark{background:var(--highlight);color:inherit;padding:0 .08em;border-radius:2px
           <li><a class="l2" href="#t-heading">Headings</a></li>
           <li><a class="l2" href="#t-body">Text</a></li>
         </ol></li>
+      <li><a class="l1" href="#components">Components <span id="nComponents"></span></a>
+        <ol>
+          <li><a class="l2" href="#c-page">Page</a></li>
+          <li><a class="l2" href="#c-intro">Intro</a></li>
+          <li><a class="l2" href="#c-writeup">Write-up</a></li>
+        </ol></li>
     </ol>
   </nav>
 </aside>
@@ -179,7 +194,7 @@ mark{background:var(--highlight);color:inherit;padding:0 .08em;border-radius:2px
 <main>
   <div class="hero">
     <h1>Styles</h1>
-    <p>Every colour, font and text style used on sithum.design, taken from the site’s CSS. Click a colour to copy its value. Change any text style, then press Copy Claude prompt and paste it to Claude to update the site.</p>
+    <p>Every colour, font, text style and case study component used on sithum.design, taken from the site itself. Click a colour to copy its value. Change any text style, then press Copy Claude prompt and paste it to Claude to update the site.</p>
   </div>
 
   <section id="colours">
@@ -221,6 +236,17 @@ mark{background:var(--highlight);color:inherit;padding:0 .08em;border-radius:2px
     <div data-text="display" id="t-display"></div>
     <div data-text="heading" id="t-heading"></div>
     <div data-text="body" id="t-body"></div>
+  </section>
+
+  <section id="components">
+    <div class="sh"><h2>Components</h2><span id="componentCount"></span></div>
+    <p class="cmp-note" id="cmpNote" role="status">Loading components…</p>
+    <h3 class="sub" id="c-page">Page<small>What sits around every case study.</small></h3>
+    <div data-components="page"></div>
+    <h3 class="sub" id="c-intro">Intro<small>The top of a case study.</small></h3>
+    <div data-components="intro"></div>
+    <h3 class="sub" id="c-writeup">Write-up<small>The pieces that tell the story.</small></h3>
+    <div data-components="writeup"></div>
   </section>
 </main>
 
@@ -494,6 +520,102 @@ addEventListener('beforeunload', (e) => { if (Object.keys(edits).length || bad.s
 
 load();
 
+// ---------- components (live copies from the MacroActive case study) ----------
+// The case study is opened in a hidden frame, the pieces below are copied out with the site's own CSS, and the frame is removed.
+// So they always match index.html. To add one: [group, name, selector, note, optional tweak to the copy].
+const COMPONENTS = [
+  ['page', 'Header bar', '.cs-bar', 'Stays at the top while you scroll. Holds the project name, the view switch and close.', (el) => { el.style.setProperty('--bp', 1); el.querySelector('.cs-tip')?.remove(); }],
+  ['page', 'Contents menu', '.cs-toc', 'Side menu on wide screens. An open feature also lists its sections.', (el) => {
+    const links = [...el.querySelectorAll('a')], parent = el.querySelector('li[data-parent]')?.dataset.parent;
+    el.querySelectorAll('li[data-parent]').forEach((li) => { li.hidden = li.dataset.parent !== parent; });
+    links.forEach((a, i) => a.setAttribute('aria-current', String(i === 1)));
+  }],
+  ['page', 'More project cards', '.next-grid', 'Links to the previous and next project at the end of the page.'],
+  ['intro', 'Project name and headline', '.cs-head', 'The first thing in every case study.'],
+  ['intro', 'Project details', '.facts', 'Role, year, platform and category. Two columns on phones.'],
+  ['intro', 'Tags', '.facts dd:has(.tag)', 'Grey category tags.', (el) => { const d = document.createElement('div'); d.className = 'cs-tags'; d.append(...el.childNodes); return d; }],
+  ['intro', 'Video player', '.cs-media', 'Click or tap the video on the site to show these controls. They’re only a picture here.', (el) => { el.classList.add('vc-on', 'vc-playing'); el.inert = true; el.querySelectorAll('canvas').forEach((c) => c.remove()); }],
+  ['writeup', 'Expandable feature', '.st-feature', 'Click the title to open or close it.', (el) => { el.querySelectorAll('.st-sub').forEach((x) => x.remove()); }],
+  ['writeup', 'Section label and statement', '.st-story', 'A small label with a line, then one big sentence.', (el) => { el.querySelector('.st-points')?.remove(); }],
+  ['writeup', 'Challenge cards', '.st-points', 'Two columns, or one on phones.'],
+  ['writeup', 'Feature row', '.feat', 'Image on the left, text level with its bottom edge. Stacks on phones.'],
+  ['writeup', 'Phone screens', '.st-mock-banner', 'Drawn screens for when there’s no real screenshot.'],
+  ['writeup', 'Outcome stats', '.st-stats', 'Three numbers in a row, or stacked on phones.'],
+];
+const PREVIEW_CSS = `:host{display:block;color:#121212;font:400 16px/1.5 var(--font-sans);-webkit-font-smoothing:antialiased}
+*,*::before,*::after{animation:none!important}
+.cs-sheet{min-height:0;margin:0;padding:0;border-radius:0;box-shadow:none;transform:none;background:none}
+.cs-sheet::before{display:none}
+.cs-bar{position:relative;margin:0;padding:0}.cs-bar::before{display:none}
+.cs-toc{display:block;position:static;padding:0;max-width:240px}
+.cs-head,.cs-body{padding:0}
+.cs-body .st,.facts,.cs-tags,.st-sub,.st-points,.st-stats,.feat{margin:0!important}
+.feat{padding:0}.st-fb>div>:last-child{margin-bottom:0}.st-tog{padding-top:0}.st-feature:not(.open) .st-tog{padding-bottom:0}`;
+
+function mountComponent([group, name, selector, note, tweak], doc, css) {
+  const src = doc.querySelector('.cs-sheet ' + selector);
+  if (!src) return false;
+  let el = document.importNode(src, true);
+  el.querySelectorAll('.mw').forEach((w) => w.replaceWith(...w.childNodes));   // word wrappers from the load animation
+  el = tweak?.(el) || el;
+  for (const x of [el, ...el.querySelectorAll('[src],[poster],[href]')]) for (const a of ['src', 'poster', 'href'])
+    if (x.hasAttribute(a)) x.setAttribute(a, new URL(x.getAttribute(a), location.origin + '/').href);
+  const box = document.createElement('article');
+  box.className = 'cmp';
+  box.innerHTML = '<div class="cmp-h"><h4></h4><code></code><p></p></div><div class="cmp-box"><div></div></div>';
+  box.querySelector('h4').textContent = name;
+  box.querySelector('code').textContent = selector.startsWith('.facts dd') ? '.tag.n' : selector;
+  box.querySelector('p').textContent = note;
+  const root = box.querySelector('.cmp-box>div').attachShadow({ mode: 'open' });
+  root.innerHTML = `<style></style><style></style><div class="cs-sheet"><div class="cs-main"></div></div>`;
+  const [site, own] = root.querySelectorAll('style');
+  site.textContent = css; own.textContent = PREVIEW_CSS;
+  let into = root.querySelector('.cs-main');
+  if (group === 'writeup') { into.innerHTML = `<div class="cs-body"><div class="st"></div></div>`; into = into.querySelector('.st'); }
+  into.append(el);
+  document.querySelector(`[data-components="${group}"]`).append(box);
+
+  root.addEventListener('click', (e) => {
+    if (e.target.closest('a')) e.preventDefault();   // previews don't leave this page
+    const tog = e.target.closest('.st-tog'), tab = e.target.closest('[data-view]');
+    if (tog) tog.setAttribute('aria-expanded', String(tog.closest('.st-feature').classList.toggle('open')));
+    if (tab) { tab.parentElement.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b === tab))); placeTab(); }
+  });
+  const tabs = root.querySelector('.cs-tabs');
+  const placeTab = () => {
+    const on = tabs?.querySelector('[aria-pressed="true"]');
+    if (on) { tabs.style.setProperty('--tx', on.offsetLeft + 'px'); tabs.style.setProperty('--tw', on.offsetWidth + 'px'); }
+  };
+  if (tabs) new ResizeObserver(placeTab).observe(tabs);
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  root.querySelectorAll('video').forEach((v) => { v.muted = true; if (still) { v.removeAttribute('autoplay'); v.pause(); } else v.play().catch(() => {}); });
+  return true;
+}
+async function loadComponents() {
+  const frame = document.createElement('iframe');
+  frame.src = '/#macroactive'; frame.tabIndex = -1; frame.setAttribute('aria-hidden', 'true');
+  frame.style.cssText = 'position:fixed;left:-9999px;top:0;width:1280px;height:800px;border:0;visibility:hidden';
+  document.body.append(frame);
+  let made = [];
+  try {
+    const end = Date.now() + 15000;
+    while (!frame.contentDocument?.querySelector('.cs-sheet .st-stats') || !frame.contentDocument.querySelector('.cs-toc a')) {
+      if (Date.now() > end) throw new Error('timed out');
+      await new Promise((r) => setTimeout(r, 100));
+    }
+    const doc = frame.contentDocument;
+    const css = [...doc.querySelectorAll('style')].map((x) => x.textContent).join('\n').replaceAll(':root', ':host');
+    made = COMPONENTS.map((c) => mountComponent(c, doc, css));
+  } catch (e) { console.error(e); }
+  frame.remove();
+  const n = made.filter(Boolean).length, missing = COMPONENTS.filter((c, i) => !made[i]).map((c) => c[1]);
+  $('componentCount').textContent = n ? n + ' components' : '';
+  $('nComponents').textContent = n || '';
+  $('cmpNote').textContent = !n ? 'Couldn’t load the components. Reload to try again.' : missing.length ? 'Not found on the site: ' + missing.join(', ') : '';
+  $('cmpNote').hidden = n && !missing.length;
+  spy();
+}
+
 // ---------- copy ----------
 let t;
 async function copy(text, name) {
@@ -537,6 +659,7 @@ let spyRaf = 0;
 addEventListener('scroll', () => { cancelAnimationFrame(spyRaf); spyRaf = requestAnimationFrame(spy); }, { passive: true });
 addEventListener('resize', spy);
 spy();
+loadComponents();
 </script>
 </body>
 </html>
