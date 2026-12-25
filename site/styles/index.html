@@ -8,14 +8,14 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap">
 <style>
 /* Mirrors the tokens in /index.html. When the site's styles change, update this page too.
    Text sizes, line heights and letter spacing are the exception: they live in type.json and are edited on this page. */
 :root{color-scheme:light;
   --surface:#fff;--surface-subtle:#ebebeb;--surface-inverse:#121212;--ink:#121212;--text-secondary:#555;--text-muted:#767676;--on-inverse:#fff;
   --accent:#1951d4;--highlight:color-mix(in srgb,#2f6bff 26%,#fff);
-  --gutter:20px;--font-display:"Newsreader",Georgia,serif;--font-sans:"Inter",system-ui,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,monospace}
+  --gutter:20px;--font-display:"Newsreader",Georgia,serif;--font-sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,monospace}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--surface);color:var(--ink);font:500 16px/20.8px var(--font-sans);letter-spacing:-.32px;-webkit-font-smoothing:antialiased}
 a{color:inherit}
@@ -215,9 +215,9 @@ mark{background:var(--highlight);color:inherit;padding:0 .08em;border-radius:2px
       </article>
       <article class="font">
         <div class="aa" style="font-family:var(--font-sans);font-weight:500">Aa</div>
-        <h3>Inter</h3>
-        <p>Everything else: body copy, section headings, navigation, tags and buttons. Loaded from Google Fonts. Falls back to the system font.</p>
-        <div class="weights"><span style="font-weight:400">400 Regular</span><span style="font-weight:500">500 Medium</span><span style="font-weight:600">600 Semibold</span><span style="font-weight:700">700 Bold</span></div>
+        <h3>Helvetica</h3>
+        <p>Everything else: body copy, section headings, navigation, tags and buttons. Built into Macs, iPhones and iPads (as Helvetica Neue), so nothing is downloaded. Windows shows Arial and Android its own font.</p>
+        <div class="weights"><span style="font-weight:400">400 Regular</span><span style="font-weight:500">500 Medium</span><span style="font-weight:700">600 and 700 Bold</span></div>
         <div class="glyphs" style="font-family:var(--font-sans)">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 &amp;?!</div>
       </article>
     </div>
@@ -338,7 +338,7 @@ document.getElementById('nColours').textContent = COLOURS.length;
 // ---------- text styles (from index.html's CSS) ----------
 // [group, name, css font, letter-spacing, extra css, selector, where used, sample]
 const FAMILY = { display: 'var(--font-display)', heading: 'var(--font-sans)', body: 'var(--font-sans)', ui: 'var(--font-sans)' };
-const GROUP_NAMES = { display: 'Display · Newsreader', heading: 'Headings · Inter', body: 'Body · Inter', ui: 'Interface · Inter' };
+const GROUP_NAMES = { display: 'Display · Newsreader', heading: 'Headings · Helvetica', body: 'Body · Helvetica', ui: 'Interface · Helvetica' };
 const REPO = 'sithumlahiru/portfolio';
 const TOKEN_KEY = 'seo-console-token';   // shared with /site/seo
 const LIVE = { staging: 'the staging site', main: 'sithum.design' };
