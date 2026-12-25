@@ -13,8 +13,9 @@
 /* Mirrors the tokens in /index.html. When the site's styles change, update this page too.
    Text sizes, line heights and letter spacing are the exception: they live in type.json and are edited on this page. */
 :root{color-scheme:light;
-  --surface:#fff;--surface-subtle:#ebebeb;--surface-inverse:#121212;--ink:#121212;--text-secondary:#555;--text-muted:#767676;--on-inverse:#fff;
-  --accent:#1951d4;--overlay-tag:rgba(0,0,0,.16);--highlight:color-mix(in srgb,#2f6bff 26%,#fff);
+  --surface:#fff;--surface-soft:#f4f4f4;--surface-subtle:#ebebeb;--text-muted:#767676;--text-secondary:#555;--ink:#121212;
+  --accent:#1951d4;--notice:#f2522e;--success:#4ade80;--macroactive:#fdb913;
+  --shade-soft:rgba(18,18,18,.16);--shade:rgba(18,18,18,.6);--tint:rgba(255,255,255,.16);--glass:rgba(255,255,255,.88);
   --gutter:20px;--font-display:"Faculty Glyphic",Optima,sans-serif;--font-sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,monospace}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--surface);color:var(--ink);font:500 16px/20.8px var(--font-sans);letter-spacing:-.32px;-webkit-font-smoothing:antialiased}
@@ -136,7 +137,7 @@ h3.sub small{display:block;font:400 14px/19.6px var(--font-sans);color:var(--tex
 .btn.primary:hover:not(:disabled){background:#333}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .tag{display:inline-flex;align-items:center;padding:4px 8px;border-radius:4px;font:600 14px/19.6px var(--font-sans);letter-spacing:.14px;background:var(--surface-subtle)}
-mark{background:var(--highlight);color:inherit;padding:0 .08em;border-radius:2px}
+mark{background:color-mix(in srgb,var(--accent) 24%,var(--surface));color:inherit;padding:0 .08em;border-radius:2px}
 
 /* components: live copies of the case study pieces, each in its own shadow root so the site's CSS and this page's CSS don't mix */
 .cmp{margin:0 0 32px}
@@ -167,8 +168,7 @@ mark{background:var(--highlight);color:inherit;padding:0 .08em;border-radius:2px
     <ol>
       <li><a class="l1" href="#colours">Colours <span id="nColours"></span></a>
         <ol>
-          <li><a class="l2" href="#core">Core tokens</a></li>
-          <li><a class="l2" href="#neutrals">Neutrals</a></li>
+          <li><a class="l2" href="#core">Surfaces and text</a></li>
           <li><a class="l2" href="#accents">Accents</a></li>
           <li><a class="l2" href="#overlays">Overlays</a></li>
           <li><a class="l2" href="#gradients">Gradients</a></li>
@@ -199,15 +199,13 @@ mark{background:var(--highlight);color:inherit;padding:0 .08em;border-radius:2px
 
   <section id="colours">
     <div class="sh"><h2>Colours</h2><span id="colourCount"></span></div>
-    <h3 class="sub" id="core">Core tokens<small>The CSS variables the whole site is built on.</small></h3>
+    <h3 class="sub" id="core">Surfaces and text<small>White to black in six steps.</small></h3>
     <div class="swatches" data-group="core"></div>
-    <h3 class="sub" id="neutrals">Neutrals<small>Greys used for panels, cards, borders and the phone mockups.</small></h3>
-    <div class="swatches" data-group="neutral"></div>
-    <h3 class="sub" id="accents">Accents<small>One-off colours with a single job each.</small></h3>
+    <h3 class="sub" id="accents">Accents<small>One blue for the site, plus three colours with a single job each.</small></h3>
     <div class="swatches" data-group="accent"></div>
-    <h3 class="sub" id="overlays">Overlays<small>See-through colours laid over images, video and dark surfaces.</small></h3>
+    <h3 class="sub" id="overlays">Overlays<small>See-through black and white for shadows, dimming and frosted bars.</small></h3>
     <div class="swatches" data-group="overlay"></div>
-    <h3 class="sub" id="gradients">Gradients</h3>
+    <h3 class="sub" id="gradients">Gradients<small>Mixed from the colours above, so they add no new ones.</small></h3>
     <div class="grads swatches" data-group="gradient"></div>
   </section>
 
@@ -263,57 +261,27 @@ import { withEdits, sizeCss, lineCss, trackCss } from './type.js';
 
 // ---------- colours (from index.html's CSS) ----------
 const COLOURS = [
-  ['core', '--surface', '#ffffff', 'Page background'],
-  ['core', '--surface-subtle', '#ebebeb', 'Neutral tags, hover fills, case study panels, dividers'],
-  ['core', '--surface-inverse', '#121212', 'Footer background'],
-  ['core', '--ink', '#121212', 'Main text, dark buttons, toast and tooltip backgrounds'],
-  ['core', '--text-secondary', '#555555', 'Secondary text, case study paragraphs, company names'],
-  ['core', '--text-muted', '#767676', 'Captions, labels, contents list, “draft” notes'],
-  ['core', '--on-inverse', '#ffffff', 'Text on dark surfaces and over images'],
-  ['core', '--accent', '#1951d4', 'The one blue: focus rings, links, selection frame, highlights'],
-  ['core', '--highlight', 'color-mix(in srgb,#2f6bff 26%,#fff)', 'Marker highlight behind words in the About text', '#c9d9ff'],
+  ['core', '--surface', '#ffffff', 'Page background, and text on dark surfaces'],
+  ['core', '--surface-soft', '#f4f4f4', 'Cards, panels, screenshot backgrounds and the hero badge'],
+  ['core', '--surface-subtle', '#ebebeb', 'Tags, divider lines, hover fills, image placeholders'],
+  ['core', '--text-muted', '#767676', 'Labels, captions, contents menu'],
+  ['core', '--text-secondary', '#555555', 'Paragraphs, and dark buttons on hover'],
+  ['core', '--ink', '#121212', 'Main text, dark buttons, footer, toast and tooltips'],
 
-  ['neutral', 'Grey 30', '#f7f7f7', 'Hero badge'],
-  ['neutral', 'Grey 120', '#ededed', 'Soft fade at the top of the home page'],
-  ['neutral', 'Grey 50', '#f4f4f4', 'NDA panel, next-project cards, state lists, mockup rows'],
-  ['neutral', 'Grey 60', '#f2f2f2', 'Feature screenshots, story banners, point and stat cards'],
-  ['neutral', 'Grey 70', '#f1f1f1', 'Tooltip button hover'],
-  ['neutral', 'Grey 100', '#eeeeee', 'Image and video placeholders, mockup rings'],
-  ['neutral', 'Grey 150', '#e6e6e6', 'Mockup chart bars'],
-  ['neutral', 'Grey 250', '#cfcfcf', 'State list borders'],
-  ['neutral', 'Grey 300', '#c8c8c8', 'Touch-screen control borders'],
-  ['neutral', 'Grey 500', '#888888', 'Mockup day labels'],
-  ['neutral', 'Grey 550', '#777777', 'Mockup small labels'],
-  ['neutral', 'Grey 600', '#6c6c6c', 'Mockup top bar'],
-  ['neutral', 'Grey 800', '#3a3a3a', 'Mockup top bar'],
-  ['neutral', 'Grey 850', '#333333', 'Dark button hover'],
-  ['neutral', 'Grey 900', '#222222', 'Mockup close icon'],
-  ['neutral', 'Grey 950', '#111111', 'Mockup text'],
+  ['accent', '--accent', '#1951d4', 'Focus rings, view switch, highlights and the footer glow'],
+  ['accent', '--notice', '#f2522e', 'First-visit tip in case studies'],
+  ['accent', '--success', '#4ade80', 'Tick in the toast'],
+  ['accent', '--macroactive', '#fdb913', 'MacroActive’s own yellow, only in its phone screens'],
 
-  ['accent', 'Glow blue', '#3164e0', 'Centre of the footer glow'],
-  ['accent', 'Tip orange', '#f2522e', 'Case study tooltip background'],
-  ['accent', 'Success green', '#4ade80', 'Tick in the “copied” toast'],
-  ['accent', 'MacroActive yellow', '#fdb913', 'Buttons, rings and bars in the MacroActive mockups'],
+  ['overlay', '--shade-soft', 'rgba(18,18,18,.16)', 'Every shadow, and tags over project covers', null, '#ffffff'],
+  ['overlay', '--shade', 'rgba(18,18,18,.6)', 'Dimmed page behind a case study, video controls', null, '#ffffff'],
+  ['overlay', '--tint', 'rgba(255,255,255,.16)', 'Hover and key shapes on dark surfaces', null, '#121212'],
+  ['overlay', '--glass', 'rgba(255,255,255,.88)', 'Frosted header bar in case studies', null, '#121212'],
 
-  ['overlay', '--overlay-tag', 'rgba(0,0,0,.16)', 'Tags over project covers (with blur)', null, '#121212'],
-  ['overlay', 'Case backdrop', 'rgba(10,10,10,.5)', 'Dimmed page behind an open case study', null, '#ffffff'],
-  ['overlay', 'Tab rail', 'rgba(235,235,235,.85)', 'Case study tab switcher background', null, '#ffffff'],
-  ['overlay', 'White 92', 'rgba(255,255,255,.92)', 'Tooltip body text', null, '#f2522e'],
-  ['overlay', 'White 60', 'rgba(255,255,255,.6)', 'Footer small print', null, '#121212'],
-  ['overlay', 'White 16', 'rgba(255,255,255,.16)', 'Keyboard key backgrounds in the tip', null, '#121212'],
-  ['overlay', 'White 88', 'rgba(255,255,255,.88)', 'Frosted sticky bar in case studies', null, '#121212'],
-  ['overlay', 'White 12', 'rgba(255,255,255,.12)', 'Inner edge of keyboard keys in the tip', null, '#121212'],
-  ['overlay', 'White 10', 'rgba(255,255,255,.1)', 'Footer link hover', null, '#121212'],
-  ['overlay', 'Accent 35', 'color-mix(in srgb,var(--accent) 35%,transparent)', 'Case study tab indicator', null, '#ffffff'],
-  ['overlay', 'Shadow 25', 'rgba(0,0,0,.25)', 'Shadow above the case study sheet', null, '#ffffff'],
-  ['overlay', 'Shadow 22', 'rgba(0,0,0,.22)', 'Toast shadow', null, '#ffffff'],
-  ['overlay', 'Shadow 18', 'rgba(0,0,0,.18)', 'Keyboard tip shadow', null, '#ffffff'],
-  ['overlay', 'Shadow 12', 'rgba(0,0,0,.12)', 'Phone mockups and feature screenshots', null, '#ffffff'],
-  ['overlay', 'Yellow 40', 'rgba(253,185,19,.4)', 'Glow on the MacroActive mockup tick', null, '#ffffff'],
-
-  ['gradient', 'Footer glow', 'radial-gradient(76% 100% at 50% 100%,#3164e0 0%,rgba(49,100,224,.88) 18%,rgba(49,100,224,.57) 36%,rgba(49,100,224,.27) 54%,rgba(49,100,224,.09) 72%,rgba(49,100,224,.02) 87%,transparent 100%)', 'Blue light rising behind the footer (shown on the footer’s #121212)', null, '#121212'],
-  ['gradient', 'Wordmark', 'linear-gradient(180deg,rgba(150,180,255,.25),rgba(120,160,255,.55))', 'Fill of the big “Sithum Lahiru” wordmark in the footer', null, '#121212'],
+  ['gradient', 'Footer glow', 'radial-gradient(76% 100% at 50% 100%,color-mix(in srgb,var(--accent) 88%,var(--surface)) 0%,color-mix(in srgb,color-mix(in srgb,var(--accent) 88%,var(--surface)) 88%,transparent) 18%,color-mix(in srgb,color-mix(in srgb,var(--accent) 88%,var(--surface)) 57%,transparent) 36%,color-mix(in srgb,color-mix(in srgb,var(--accent) 88%,var(--surface)) 27%,transparent) 54%,color-mix(in srgb,color-mix(in srgb,var(--accent) 88%,var(--surface)) 9%,transparent) 72%,color-mix(in srgb,color-mix(in srgb,var(--accent) 88%,var(--surface)) 2%,transparent) 87%,transparent 100%)', 'Blue light rising behind the footer', null, '#121212'],
+  ['gradient', 'Wordmark', 'linear-gradient(180deg,color-mix(in srgb,color-mix(in srgb,var(--accent) 50%,var(--surface)) 25%,transparent),color-mix(in srgb,color-mix(in srgb,var(--accent) 50%,var(--surface)) 55%,transparent))', 'Fill of the big “Sithum Lahiru” wordmark in the footer', null, '#121212'],
 ];
+const TOKENS = COLOURS.filter((c) => c[0] !== 'gradient').length;
 
 function swatch([group, name, value, use, shown, under]) {
   const b = document.createElement('div');
@@ -332,8 +300,8 @@ function swatch([group, name, value, use, shown, under]) {
   return b;
 }
 for (const el of document.querySelectorAll('[data-group]')) el.append(...COLOURS.filter((c) => c[0] === el.dataset.group).map(swatch));
-document.getElementById('colourCount').textContent = COLOURS.length + ' values';
-document.getElementById('nColours').textContent = COLOURS.length;
+document.getElementById('colourCount').textContent = TOKENS + ' colours';
+document.getElementById('nColours').textContent = TOKENS;
 
 // ---------- text styles (from index.html's CSS) ----------
 // [group, name, css font, letter-spacing, extra css, selector, where used, sample]
