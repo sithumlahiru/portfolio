@@ -1,5 +1,5 @@
 User-agent: *
-Allow: /
+Disallow: /
 Disallow: /site/
 
 Sitemap: https://sithum.design/sitemap.xml
