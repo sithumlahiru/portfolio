@@ -118,10 +118,10 @@ mark{background:linear-gradient(var(--highlight),var(--highlight)) no-repeat 0 0
 .mw{display:inline-block;animation:maskUp 1.1s var(--ease-out) var(--d,0s) both}   /* one word; words on the same line share a delay (see maskLines) */
 .tx-wait{opacity:0}
 @keyframes inRise{0%{transform:translate3d(0,56px,0);opacity:0}35%{opacity:1}100%{transform:none;opacity:1}}
-html.ld :is(.brand svg,.links .sl,.hero-badge,.hero h1,.hero-cta),html.ld .grid .card:first-child .media{opacity:0}
-html.ld.go :is(.brand svg,.links .sl,.hero-badge,.hero h1,.hero-cta){opacity:1}
+html.ld :is(.brand svg,.links .sl,.hero-badges,.hero h1,.hero-cta),html.ld .grid .card:first-child .media{opacity:0}
+html.ld.go :is(.brand svg,.links .sl,.hero-badges,.hero h1,.hero-cta){opacity:1}
 html.ld.go :is(.brand svg,.links .sl){animation:maskUp 1.1s var(--ease-out) both}
-html.ld.go .hero-badge{animation:maskUp 1.1s var(--ease-out) .08s both}
+html.ld.go .hero-badges{animation:maskUp 1.1s var(--ease-out) .08s both}
 html.ld.go .hero-cta{animation:maskUp 1.1s var(--ease-out) .5s both}
 html.ld.go .grid .col:first-child>.card:first-child .media{animation:inRise 1.7s var(--ease-out) .65s both}
 html.ld.go .grid .col:last-child>.card:first-child .media{animation:inRise 1.7s var(--ease-out) .8s both}
@@ -197,7 +197,20 @@ if(document.documentElement.classList.contains('sp')){
 <style>
 /* hero: badge above a two-tone headline, button at the right edge on the headline's last line */
 .hero{display:grid;grid-template-columns:minmax(0,67fr) minmax(0,33fr);align-items:end;padding-top:clamp(62px,7.3vw,137px);padding-bottom:clamp(83px,11vw,205px)}
-.hero-badge{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:6px;margin:0 0 clamp(16px,1.6vw,28px);padding:5px 12px 5px 8px;border-radius:999px;background:#f7f7f7;font:var(--t-small-w) var(--t-small-s)/var(--t-small-l) var(--font-sans);letter-spacing:var(--t-small-t)}
+/* three pills share one slot: each drops in from above and pushes the last one down and out, in a loop (hover pauses) */
+.hero-badges{--turn:9.6s;grid-column:1/-1;justify-self:start;display:grid;overflow:hidden;list-style:none;margin:0 0 clamp(16px,1.6vw,28px);padding:0}
+.hero-badges .hero-badge{grid-area:1/1;transform:translateY(calc(-100% - 6px))}
+.hero-badges .hero-badge:first-child{transform:none}
+:is(html:not(.ld),html.ld.go) .hero-badges .hero-badge{animation:badgeDrop var(--turn) calc(var(--turn)*var(--k)/3 - var(--turn)) infinite}
+.hero-badges:hover .hero-badge{animation-play-state:paused!important}
+@keyframes badgeDrop{
+  0%,26%{transform:none;animation-timing-function:cubic-bezier(.65,0,.15,1)}
+  33.333%{transform:translateY(calc(100% + 6px));animation-timing-function:step-end}
+  33.334%,92.667%{transform:translateY(calc(-100% - 6px));animation-timing-function:cubic-bezier(.65,0,.15,1)}
+  100%{transform:none}
+}
+@media(prefers-reduced-motion:reduce){.hero-badges{display:flex;flex-wrap:wrap;gap:6px}.hero-badges .hero-badge{transform:none}}
+.hero-badge{justify-self:start;display:inline-flex;align-items:center;gap:6px;margin:0;white-space:nowrap;padding:5px 12px 5px 8px;border-radius:999px;background:#f7f7f7;font:var(--t-small-w) var(--t-small-s)/var(--t-small-l) var(--font-sans);letter-spacing:var(--t-small-t)}
 .hero-badge svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .hero h1{margin:0;font:var(--t-display-w) var(--t-display-s)/var(--t-display-l) var(--font-display);letter-spacing:var(--t-display-t);text-wrap:balance;color:var(--t-display-c,var(--text-muted))}
 .hero h1 span{color:var(--text-muted)}
@@ -216,7 +229,11 @@ if(document.documentElement.classList.contains('sp')){
 </style>
 <main id="top">
 <section class="wrap hero">
-  <p class="hero-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.2s4.8-4 4.8-7.5a4.8 4.8 0 0 0-9.6 0C3.2 10.2 8 14.2 8 14.2Z"/><circle cx="8" cy="6.7" r="1.7"/></svg>Based in New Zealand</p>
+  <ul class="hero-badges">
+    <li class="hero-badge" style="--k:0"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.2s4.8-4 4.8-7.5a4.8 4.8 0 0 0-9.6 0C3.2 10.2 8 14.2 8 14.2Z"/><circle cx="8" cy="6.7" r="1.7"/></svg>Based in New Zealand</li>
+    <li class="hero-badge" style="--k:1"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.2" y="5" width="11.6" height="8.4" rx="1.8"/><path d="M5.8 5V3.8a1.3 1.3 0 0 1 1.3-1.3h1.8a1.3 1.3 0 0 1 1.3 1.3V5M2.2 8.8h11.6"/></svg>8 years of experience</li>
+    <li class="hero-badge" style="--k:2"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M5.6 8.2l1.7 1.7 3.2-3.5"/></svg>Open to work</li>
+  </ul>
   <h1>I'm Sithum. <span>Product designer crafting thoughtful and creative solutions from 0 to 1.</span></h1>
   <a class="hero-cta" href="https://www.linkedin.com/in/sithumlahiru/" target="_blank" rel="noopener"><span class="sl"><span>Contact</span></span></a>
 </section>
