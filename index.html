@@ -871,7 +871,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
   // intro: optional label for the first sidebar link (defaults to 'Intro')
   // overview: two or three sentences shown first under the video
   // did: what you did on the project, a few words each, listed under the role in My Role
-  // timeline: when you worked on it, e.g. '2021 – 2024' (default: year)
+  // timeline: when you worked on it, e.g. '2021 – 2024' or '4 weeks' (default: year)
   // hero / heroPoster: optional video and poster at the top of the case study (default: the home card's slug.mp4 and poster)
   // head: optional header for one case study inside a project: title, line (hl = word shown in blue) and tags, in place of the facts row
   // visuals: images/videos in media/ shown in both views (Visuals view shows only these), e.g. visuals:['macroactive-01.webp','macroactive-02.mp4']
@@ -1102,7 +1102,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
     {slug:'macroactive', name:'MacroActive', year:'2024', line:'End-to-end solution for any fitness business', tags:['Health & Fitness','SAAS'], poster:'macroactive.jpg', story:MACROACTIVE_FEATURES,
       overview:'MacroActive gives fitness businesses one place to run their coaching. Coaches manage training, nutrition and community for their members, who follow it all on their phone, the web or their watch. I designed features across the product, from subscriptions and period tracking to a workout app for the watch.',
       role:'Senior Product Designer', did:['User research','Feature design','Subscription flow redesign','Web app redesign','Design system'], timeline:'2021 – 2024', platform:'Mobile, Web, Watch', visuals:['macroactive-current-signup.mp4']},
-    {slug:'eventbook', name:'EventBook', year:'2025', line:'Schedule, plan and execute events with AI', tags:['AI','0-to-1'], poster:'eventbook.webp', story:PLACEHOLDER, role:'Design Lead', did:['Product design from the ground up','AI-powered workflows','Event manager and vendor tools'], platform:'Web, Mobile', visuals:['eventbook-cs.mp4']},
+    {slug:'eventbook', name:'EventBook', year:'2025', line:'Schedule, plan and execute events with AI', tags:['AI','0-to-1'], poster:'eventbook.webp', story:PLACEHOLDER, role:'Design Lead', did:['Product design from the ground up','AI-powered workflows','Event manager and vendor tools'], timeline:'4 weeks', platform:'Web, Mobile', visuals:['eventbook-cs.mp4']},
     {slug:'fitzky', name:'Fitzky', year:'2026', line:'Single membership for fitness, shopping & event booking', tags:['Health & Fitness','eCommerce'], poster:'fitzky.webp', story:PLACEHOLDER, role:'Senior Product Designer', platform:'Web, Mobile', visuals:['fitzky-cs.mp4']},
     {slug:'dome', name:'Dome', year:'2025', line:'Real estate investing, reimagined', tags:['Real Estate','0-to-1'], poster:'dome.webp', story:PLACEHOLDER, role:'Senior Product Designer', platform:'Web, iOS', visuals:['dome-cs.mp4']},
     {slug:'duo', name:'Duo', year:'2026', line:'A digital fitness partner for workout, sleep and recover', tags:['Health & Fitness','Concept'], poster:'duo.webp', story:PLACEHOLDER, role:'Senior Product Designer', platform:'iOS'}
@@ -1142,7 +1142,6 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
         <div><dt>Overview</dt><dd class="lead-in${p.overview?'':' todo'}">${esc(p.overview||'Add two or three sentences on what this product is, who it was for and what you did.')}</dd></div>
         ${fact('My Role',[p.role, ...p.did])}
         ${fact('Timeline',[p.timeline||p.year])}
-        ${fact('Category',p.tags)}
       </dl>`}
       <div class="cs-body">${p.story ? p.story.body : `
         <section class="nda" id="cs-overview" tabindex="-1" aria-labelledby="nda-h">
