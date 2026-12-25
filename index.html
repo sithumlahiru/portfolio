@@ -557,7 +557,7 @@ html.dark .cs-main .st-eye{color:#5f87ec}   /* the dark accent is only 4.15:1 on
 .st-points>div{padding:clamp(18px,2vw,24px);border-radius:var(--r-lg);background:var(--surface-soft)}
 .st-points h4{margin:0 0 6px;font:var(--t-card-w) var(--t-card-s)/var(--t-card-l) var(--font-sans);letter-spacing:var(--t-card-t);color:var(--t-card-c,var(--text-muted))}
 .st-points p{margin:0;font-size:var(--t-small-s);line-height:var(--t-small-l);letter-spacing:var(--t-small-t);color:var(--t-small-c,var(--text-secondary))}
-/* sticky notes on a dotted canvas, used for Goal. Two columns, or three when there are 3, 5 or 6 notes (.three). One column on phones.
+/* sticky notes on a dotted canvas, used for Goal. Two columns, or three when there are 3, 5 or 6 notes (.three). Always two on phones, with smaller notes.
    The note colours are only used here, so they aren't part of the palette. */
 .notes{--drop:28px;isolation:isolate;display:grid;grid-template-columns:repeat(2,minmax(0,200px));justify-content:center;gap:var(--s5);margin-top:clamp(20px,2.5vw,32px);padding:clamp(28px,4vw,48px) var(--s5) calc(clamp(28px,4vw,48px) + var(--drop));border-radius:var(--r-lg);
   background:radial-gradient(circle,color-mix(in srgb,var(--text-muted) 45%,transparent) 1px,transparent 1.5px) center/24px 24px var(--surface-soft)}
@@ -575,7 +575,12 @@ html.dark .cs-main .st-eye{color:#5f87ec}   /* the dark accent is only 4.15:1 on
 /* small hint at the bottom of the canvas, behind the notes */
 .notes{position:relative;padding-bottom:calc(clamp(28px,4vw,48px) + var(--drop) + 36px)}
 .notes-hint{position:absolute;left:50%;bottom:var(--s5);transform:translateX(-50%);white-space:nowrap;pointer-events:none}
-@media(max-width:700px){.notes,.notes.three{--drop:0px;grid-template-columns:minmax(0,1fr);gap:var(--s3);padding:var(--s7) var(--s5) 68px}.note{width:68%;min-height:148px}.note:nth-child(even){justify-self:end}}
+@media(max-width:700px){
+.notes,.notes.three{--drop:20px;grid-template-columns:repeat(2,minmax(0,136px));gap:var(--s3);padding:28px 16px 84px}
+.note{min-height:136px;padding:12px}
+.notes.three .note:nth-child(n){transform:none}
+.notes.three .note:nth-child(even){transform:translateY(var(--drop))}
+}
 .st-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3);margin-top:clamp(20px,2.5vw,32px)}
 .st-stats>div{padding:clamp(18px,2vw,24px);border-radius:var(--r-lg);background:var(--surface-soft)}
 .st-stats b{display:block;margin-bottom:var(--s5);font:var(--t-title-w) var(--t-title-s)/var(--t-title-l) var(--font-display);letter-spacing:var(--t-title-t);color:var(--t-title-c,var(--text-muted));white-space:nowrap}

@@ -518,7 +518,7 @@ const COMPONENTS = [
   ['writeup', 'Expandable feature', '.st-feature', 'Click the title to open or close it.', (el) => { el.querySelectorAll('.st-sub:not(:first-child)').forEach((x) => x.remove()); }],
   ['writeup', 'Goal', '.st-sub.st-story', 'The full section: label, statement and sticky notes. Research has cards instead of notes. Its parts are shown on their own below.'],
   ['writeup', 'Section label and statement', '.st-story', 'A small label with a line, then one big sentence.', (el) => { el.querySelector('.notes')?.remove(); }],
-  ['writeup', 'Sticky notes', '.notes', 'Used for Goal. Notes can be dragged around the canvas. One column on phones.'],
+  ['writeup', 'Sticky notes', '.notes', 'Used for Goal. Notes can be dragged around the canvas. Smaller on phones.'],
   ['writeup', 'Research cards', '.st-points', 'Two columns, or one on phones.'],
   ['writeup', 'Feature row', '.feat', 'Image on the left, text level with its bottom edge. Stacks on phones.'],
   ['writeup', 'Phone screens', '.feat-shot:has(.mock-phone)', 'Drawn screens for when there’s no real screenshot.'],
