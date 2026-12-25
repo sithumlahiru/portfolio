@@ -10,7 +10,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Spectral:wght@400;500&display=swap">
 <style>
-/* Mirrors the tokens in /index.html. When the site's styles change, update this page too. */
+/* Mirrors the tokens in /index.html. When the site's styles change, update this page too.
+   Text sizes, line heights and letter spacing are the exception: they live in type.json and are edited on this page. */
 :root{color-scheme:light;
   --surface:#fff;--surface-subtle:#ebebeb;--surface-inverse:#121212;--ink:#121212;--text-secondary:#555;--text-muted:#767676;--on-inverse:#fff;
   --accent:#1951d4;--overlay-tag:rgba(0,0,0,.16);--highlight:color-mix(in srgb,#2f6bff 26%,#fff);
@@ -102,14 +103,48 @@ h3.sub small{display:block;font:400 14px/19.6px var(--font-sans);color:var(--tex
 .ts .spec{display:grid;gap:6px;font:400 13px/18px var(--font-sans);letter-spacing:0;color:var(--text-secondary)}
 .ts .spec b{font:600 14px/19.6px var(--font-sans);color:var(--ink)}
 .ts .spec code{font:12px/1.5 var(--mono);color:var(--ink);background:#f4f4f4;padding:2px 6px;border-radius:4px;justify-self:start}
-.ts .spec dl{margin:4px 0 0;display:grid;grid-template-columns:auto 1fr;gap:2px 12px}
-.ts .spec dt{color:var(--text-muted)}
-.ts .spec dd{margin:0;color:var(--ink)}
+.ts .use{color:var(--text-secondary)}
+.ts .name{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.ts .undo{all:unset;cursor:pointer;font:500 13px/18px var(--font-sans);color:var(--accent)}
+.ts .undo:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+.ts .undo[hidden]{display:none}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin:8px 0 0}
+.ctl label{display:grid;gap:4px;align-content:start;font:400 12px/16px var(--font-sans);color:var(--text-muted)}
+.ctl .box{display:flex;align-items:center;height:36px;border:1px solid #d6d6d6;border-radius:6px;background:#fff}
+.ctl .box:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(25,81,212,.12)}
+.ctl input{all:unset;flex:1;width:100%;box-sizing:border-box;height:100%;padding:0 0 0 10px;font:500 14px/1 var(--font-sans);font-variant-numeric:tabular-nums;color:var(--ink)}
+.ctl .box i{padding:0 10px 0 4px;font:400 12px/1 var(--font-sans);color:var(--text-muted)}
+.ctl .changed .box{border-color:var(--accent);background:#f3f6fe}
+.ctl .bad .box{border-color:#c0262d;background:#fdf3f3;box-shadow:none}
+.ctl .err{grid-column:1/-1;margin:0;font:400 12px/16px var(--font-sans);color:#c0262d}
+.ctl .err:empty{display:none}
+.ctl .fixed{grid-column:1/-1;margin:0;font:400 13px/18px var(--font-sans);color:var(--text-muted)}
+@media (max-width:899px){.ctl input{font-size:16px}}   /* below 16px, iPhones zoom the page on focus */
+
+/* apply bar */
+.apply{position:fixed;inset:auto 0 0 0;z-index:15;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:12px var(--gutter);background:#fff;border-top:1px solid var(--surface-subtle);font:500 14px/20px var(--font-sans);letter-spacing:0}
+@media (min-width:900px){.apply{left:240px}}
+.apply p{flex:1 1 200px;margin:0;color:var(--text-secondary)}
+.apply p.dirty{color:var(--ink);font-weight:600}
+.apply p.err{color:#c0262d}
+.btn,.apply select{height:36px;padding:0 14px;border-radius:8px;border:1px solid #d6d6d6;background:#fff;color:var(--ink);font:500 14px/1 var(--font-sans);letter-spacing:0;cursor:pointer;white-space:nowrap}
+.btn:hover:not(:disabled){background:#f4f4f4}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.primary:hover:not(:disabled){background:#333}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+dialog{border:0;border-radius:12px;padding:24px;width:min(460px,calc(100vw - 40px));font:400 14px/20px var(--font-sans);letter-spacing:0;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(18,18,18,.5)}
+dialog h2{margin:0 0 8px;font:600 18px/25px var(--font-sans)}
+dialog ol{margin:0 0 16px;padding-left:20px;color:var(--text-secondary)}
+dialog input[type=password]{display:block;width:100%;height:40px;margin:4px 0 12px;padding:0 10px;border:1px solid #d6d6d6;border-radius:6px;font:400 16px/1 var(--font-sans)}
+dialog .err{margin:12px 0 0;color:#c0262d}
+dialog .err:empty{display:none}
+dialog .acts{display:flex;gap:8px;margin-top:20px}
 
 .tag{display:inline-flex;align-items:center;padding:4px 8px;border-radius:4px;font:600 14px/19.6px var(--font-sans);letter-spacing:.14px;background:var(--surface-subtle)}
 mark{background:var(--highlight);color:inherit;padding:0 .08em;border-radius:2px}
 
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;padding:12px 18px;border-radius:999px;background:#121212;color:#fff;font:500 14px/18px var(--font-sans);letter-spacing:0;transition:opacity .2s,transform .2s;pointer-events:none}
+.toast{position:fixed;z-index:40;left:50%;bottom:88px;transform:translate(-50%,20px);opacity:0;padding:12px 18px;border-radius:999px;background:#121212;color:#fff;font:500 14px/18px var(--font-sans);letter-spacing:0;transition:opacity .2s,transform .2s;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){.toast,.sw{transition:none}}
 </style>
@@ -152,7 +187,7 @@ mark{background:var(--highlight);color:inherit;padding:0 .08em;border-radius:2px
 <main>
   <div class="hero">
     <h1>Styles</h1>
-    <p>Every colour, font and text style used on sithum.design, taken from the site’s CSS. Click a colour to copy its value.</p>
+    <p>Every colour, font and text style used on sithum.design, taken from the site’s CSS. Click a colour to copy its value. Change a text style’s size, line height or letter spacing, then press Apply to update the whole site.</p>
   </div>
 
   <section id="colours">
@@ -206,9 +241,35 @@ mark{background:var(--highlight);color:inherit;padding:0 .08em;border-radius:2px
   </section>
 </main>
 
+<div class="apply" id="apply">
+  <p id="status" role="status" aria-live="polite">Loading text styles…</p>
+  <button class="btn" type="button" id="connectBtn">Connect GitHub</button>
+  <select id="branch" aria-label="Where to apply"><option value="staging">staging</option><option value="main">main (live site)</option></select>
+  <button class="btn" type="button" id="discardBtn" disabled>Discard</button>
+  <button class="btn primary" type="button" id="applyBtn" disabled>Apply to staging</button>
+</div>
+
+<dialog id="connect">
+  <form id="connectForm">
+    <h2>Connect GitHub</h2>
+    <ol>
+      <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → New fine-grained token</a>.</li>
+      <li>Repository access: only <b>portfolio</b>.</li>
+      <li>Permissions: <b>Contents</b> → Read and write.</li>
+      <li>Generate it and paste it below. The SEO console uses the same token.</li>
+    </ol>
+    <label>Token<input type="password" id="token" placeholder="github_pat_…" spellcheck="false" autocomplete="off"></label>
+    <label><input type="checkbox" id="remember" checked> Remember on this browser</label>
+    <p class="err" id="connectErr" role="alert"></p>
+    <div class="acts"><button class="btn" type="button" id="forgetBtn">Forget token</button><span style="flex:1"></span><button class="btn" type="button" id="cancelBtn">Cancel</button><button class="btn primary">Connect</button></div>
+  </form>
+</dialog>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script>
+<script type="module">
+import { applyType, withEdits, sizeCss, lineCss, trackCss } from './type.js';
+
 // ---------- colours (from index.html's CSS) ----------
 const COLOURS = [
   ['core', '--surface', '#ffffff', 'Page background'],
@@ -288,83 +349,235 @@ document.getElementById('nColours').textContent = COLOURS.length;
 
 // ---------- text styles (from index.html's CSS) ----------
 // [group, name, css font, letter-spacing, extra css, selector, where used, sample]
-const D = 'var(--font-display)', H = 'var(--font-sans)', P = 'Poppins,var(--font-sans)';
-const TEXT = [
-  ['display', 'Hero', `400 clamp(30px,3.1vw,56px)/1.12 ${D}`, '-.03em', '', '.hero h1', 'The headline on the home page', 'Curating digital products, from first idea to launch.'],
-  ['display', 'Case study name', `400 clamp(40px,6.2vw,92px)/.95 ${D}`, '-.035em', '', '.cs-name', 'Project name at the top of each case study', 'Period Tracker'],
-  ['display', 'Feature title', `400 clamp(36px,4.6vw,64px)/1 ${D}`, '-1.5px', '', '.st-ft', 'Collapsible feature chapters in case studies', 'Step Tracker'],
-  ['display', 'Stat', `400 clamp(36px,4vw,52px)/1 ${D}`, '-1px', '', '.st-stats b', 'Big numbers in the outcomes section', '24/7'],
-  ['display', 'Case study bar', `400 24px/1 ${D}`, '-.02em', '', '.cs-bar-title', 'Sticky bar title while scrolling a case study (19px on phones)', 'MacroActive'],
-  ['display', 'Wordmark', `400 clamp(56px,15.5vw,220px)/.9 ${D}`, '-.035em', 'color:#1951d4', '.mark', 'Footer signature, sized to the page width (15.5vw), filled with the wordmark gradient', 'Sithum Lahiru'],
-
-  ['heading', 'Hero statement', `500 clamp(18px,1.6vw,26px)/1.25 ${H}`, '-.025em', '', '.hero-say', 'Closing line of the hero', 'I’m Sithum, Design Lead at Type B Digital.'],
-  ['heading', 'Hero card title', `500 16px/1.35 ${H}`, '-.2px', '', '.hcs h2', 'Titles under the three hero cards', 'Start with the problem'],
-  ['heading', 'Section heading', `600 clamp(28px,3vw,40px)/1.15 ${H}`, '-.9px', '', '.cs-main .st h2', 'Headings for story sections in case studies', 'The problem'],
-  ['heading', 'Statement', `500 clamp(26px,3vw,40px)/1.15 ${H}`, '-1.2px', '', '.st-statement', 'Large pull statements in case studies', 'Period tracking had to feel native in an app built for workouts and meals.'],
-  ['heading', 'About', `500 clamp(24px,2.6vw,36px)/1.3 ${H}`, '-.8px', '', '.about p, .cs-line', 'About paragraphs on home, and the one-line summary under a case study name', 'Over the past <mark>8 years</mark>, I’ve been exploring the space between people, technology, design &amp; AI.'],
-  ['heading', 'Lead', `500 clamp(22px,2.2vw,28px)/1.35 ${H}`, '-.6px', '', '.cs-body .lead', 'Opening paragraph of a case study body', 'MacroActive grew from fitness and nutrition into wellness.'],
-  ['heading', 'Panel heading', `600 clamp(22px,2.2vw,28px)/1.3 ${H}`, '-.5px', '', '.nda h2', 'NDA notice heading', 'This project is under NDA'],
-  ['heading', 'Feature subhead', `600 clamp(20px,2vw,24px)/1.25 ${H}`, '-.4px', '', '.feat-b h3', 'Headings inside feature blocks', 'Handling different scenarios'],
-  ['heading', 'Next heading', `600 clamp(20px,2vw,24px)/1.3 ${H}`, '-.3px', '', '.next-h', '“Next project” heading at the end of a case study', 'Next project'],
-  ['heading', 'Feature lede', `500 clamp(18px,1.8vw,24px)/1.35 ${H}`, '-.5px', 'color:var(--text-secondary)', '.st-lede', 'Summary line under a feature title', 'Turning everyday movement into a daily goal members can see, track and build on.'],
-  ['heading', 'Title M', `600 18px/25.2px ${H}`, '0', '', '.meta-t, .cs-body h2, .role', 'Project titles under cards, case study body headings, job roles', 'Senior Product Designer'],
-  ['heading', 'Card name', `600 clamp(16px,1.6vw,20px)/1.2 ${H}`, '-.2px', '', '.ncard-name', 'Project names in next-project cards', 'EventBook'],
-  ['heading', 'Title S', `600 16px/22.4px ${H}`, '0', '', '.cs-body h3, .facts dd, .st-points h4, .states strong', 'Small headings, fact values, point and stat titles', 'Design Lead'],
-
-  ['body', 'Hero card text', `400 14px/1.45 ${H}`, '-.05px', 'color:#66665c', '.hcs p', 'Text under the three hero cards', 'Share the goal and who it’s for.'],
-  ['body', 'Hero label', `400 16px/1.25 ${H}`, '-.1px', 'color:#4d4e20', '.hero-label', 'Side label next to the hero headline', 'Product Designer based in New Zealand'],
-  ['body', 'Body L', `400 18px/1.6 ${H}`, '-.2px', 'color:var(--text-secondary)', '.st p, .cs-body p, .nda p', 'Case study paragraphs (16–18px in the NDA panel)', 'The experience begins with a guided onboarding process that helps users set up their cycle information.'],
-  ['body', 'Body', `500 16px/20.8px ${H}`, '-.32px', '', 'body, .brand', 'Default text and the name in the top bar', 'Product Designer based in New Zealand.'],
-  ['body', 'Body M', `400 16px/22.4px ${H}`, '0', 'color:var(--text-secondary)', '.panel .pts, .meta-m', 'Experience bullet points, project subtitles (muted)', 'Led the design of a couple-friendly meal planning feature.'],
-  ['body', 'Company', `400 16px/20.8px ${H}`, '0', 'color:var(--text-secondary)', '.co', 'Company names in the experience list', 'Type B Digital'],
-  ['body', 'Body S', `400 15px/1.5 ${H}`, '0', 'color:var(--text-secondary)', '.states span, .st-points p', 'Descriptions in state lists and point cards', 'An entry point into the tracking experience.'],
-  ['body', 'Small', `400 14px/19.6px ${H}`, '0', 'color:var(--text-muted)', '.facts dt, .cs-toc a, .frow small', 'Fact labels, contents list, footer small print', 'Role · Platform · Year'],
-
-  ['ui', 'Tag', `600 14px/19.6px ${H}`, '.14px', '', '.tag', 'Project and experience tags', '<span class="tag">Health &amp; Fitness</span> <span class="tag">SAAS</span>'],
-  ['ui', 'Nav link', `400 14px/16.8px ${H}`, '0', '', '.links a, .frow a', 'Top navigation and footer links', 'Work &nbsp;&nbsp; Resume &nbsp;&nbsp; Linkedin'],
-  ['ui', 'Button', `500 15px/20px ${H}`, '0', '', '.nda-cta', 'Dark pill buttons like “Get in touch”', 'Get in touch'],
-  ['ui', 'Tab / toast', `500 14px/18px ${H}`, '0', '', '.cs-tabs button, .toast', 'Case study tabs and the copied-email toast', 'Overview'],
-  ['ui', 'Tooltip', `400 14px/20px ${H}`, '0', '', '.cs-tip p', 'Text in the orange case-study tip', 'Use the arrow keys to move between projects.'],
-  ['ui', 'Cursor label / key tip', `500 13px/16px ${H}`, '0', '', '.cdot b, .kb-tip', 'The “View More” cursor pill and keyboard tip', 'View More'],
-  ['ui', 'Caption', `400 13px/18px ${H}`, '0', 'color:var(--text-muted)', '.draft, .cs-toc li.l3 a', 'Draft notes and nested contents links', 'Draft: details coming soon'],
-  ['ui', 'Key', `600 12px/1 ${H}`, '0', '', '.kb-tip kbd', 'Keyboard keys shown in tips', '← →'],
-
-  ['mock', 'Mock number', `700 clamp(24px,2.6vw,32px)/1 ${P}`, '-.5px', '', '.mock-big', 'Big numbers inside the MacroActive phone mockups', '28 days'],
-  ['mock', 'Mock heading', `700 clamp(13px,1.3vw,16px)/1.2 ${P}`, '0', '', '.mock-h', 'Screen headings in mockups', 'Your cycle'],
-  ['mock', 'Mock label', `600 11px/1.3 ${P}`, '0', '', '.mock-d', 'Labels in mockups', 'Last period'],
-  ['mock', 'Mock text', `400 9.5px/1.4 ${P}`, '0', 'color:#555', '.mock-p', 'Small body text in mockups', 'Log your period to get predictions.'],
-];
+const FAMILY = { display: 'var(--font-display)', heading: 'var(--font-sans)', body: 'var(--font-sans)', ui: 'var(--font-sans)', mock: 'Poppins,var(--font-sans)' };
 const GROUP_NAMES = { display: 'Display · Spectral', heading: 'Headings · Inter', body: 'Body · Inter', ui: 'Interface · Inter', mock: 'Mockups · Poppins' };
+const REPO = 'sithumlahiru/portfolio';
+const TOKEN_KEY = 'seo-console-token';   // shared with /site/seo
+const LIVE = { staging: 'the staging site', main: 'sithum.design' };
+const $ = (id) => document.getElementById(id);
 
-function specOf(font, tracking) {
-  const m = font.match(/^(\d+)\s+(.+?)\/(\S+)\s+(.+)$/);
-  const family = /Spectral|display/.test(m[4]) ? 'Spectral' : /Poppins/.test(m[4]) ? 'Poppins' : 'Inter';
-  const size = m[2].startsWith('clamp') ? m[2].replace(/clamp\((\d+)px,[^,]+,(\d+)px\)/, '$1–$2px (fluid)') : m[2];
-  return { family, weight: m[1], size, line: m[3], tracking: tracking === '0' ? '0' : tracking.replace('-', '−') };
+let list = [];          // type.json as last loaded or applied
+let edits = {};         // { id: { min, max, size, phone, line, track } }, only values that differ from list
+const bad = new Map();  // input -> message
+let busy = false, ready = false, note = '', noteErr = false;
+
+// the controls each style gets: [key, label, unit, lowest, highest, step]
+function fieldsOf(t) {
+  const size = t.size === null ? []
+    : typeof t.size === 'object' ? [['min', 'Smallest size (phone)', 'px', 6, 300, 1], ['max', 'Largest size (desktop)', 'px', 6, 300, 1]]
+    : t.phone !== undefined ? [['size', 'Size', 'px', 6, 300, 1], ['phone', 'Size on phones', 'px', 6, 300, 1]]
+    : [['size', 'Size', 'px', 6, 300, 1]];
+  return [...size, ['line', 'Line height', '×', 0.5, 3, 0.05], ['track', 'Letter spacing', t.unit, -20, 20, t.unit === '%' ? 0.5 : 0.1]];
 }
+const valueOf = (t, k) => (k === 'min' || k === 'max' ? t.size[k] : t[k]);
 
-for (const wrap of document.querySelectorAll('[data-text]')) {
-  const g = wrap.dataset.text;
-  const h = document.createElement('h3');
-  h.className = 'sub';
-  h.textContent = GROUP_NAMES[g];
-  wrap.append(h);
-  for (const [, name, font, tracking, extra, sel, use, sample] of TEXT.filter((t) => t[0] === g)) {
-    const s = specOf(font, tracking);
-    const row = document.createElement('div');
-    row.className = 'ts';
-    row.innerHTML = `<div class="sample" style="font:${font};letter-spacing:${tracking === '0' ? '0' : tracking};${extra}">${sample}</div>
-      <div class="spec"><b></b><code></code><span></span>
-        <dl><dt>Font</dt><dd>${s.family} ${s.weight}</dd><dt>Size</dt><dd>${s.size}</dd><dt>Line height</dt><dd>${s.line}</dd><dt>Tracking</dt><dd>${s.tracking}</dd></dl></div>`;
-    const spec = row.querySelector('.spec');
-    spec.querySelector('b').textContent = name;
-    spec.querySelector('code').textContent = sel;
-    spec.querySelector('span').textContent = use;
-    wrap.append(row);
+const rows = new Map();
+function buildRows() {
+  rows.clear(); bad.clear();
+  for (const wrap of document.querySelectorAll('[data-text]')) {
+    const g = wrap.dataset.text;
+    const h = document.createElement('h3');
+    h.className = 'sub';
+    h.textContent = GROUP_NAMES[g];
+    wrap.replaceChildren(h);
+    for (const t of list.filter((x) => x.group === g)) {
+      const row = document.createElement('div');
+      row.className = 'ts';
+      row.innerHTML = `<div class="sample">${t.sample}</div>
+        <div class="spec"><div class="name"><b></b><button class="undo" type="button" hidden>Undo</button></div><code></code><span class="use"></span>
+          <div class="ctl" role="group"></div></div>`;
+      row.querySelector('b').textContent = t.name;
+      row.querySelector('code').textContent = t.css;
+      row.querySelector('.use').textContent = t.use;
+      const undo = row.querySelector('.undo');
+      undo.setAttribute('aria-label', `Undo changes to ${t.name}`);
+      undo.onclick = () => { delete edits[t.id]; fillRow(t); note = ''; update(); row.querySelector('input').focus(); };
+      const ctl = row.querySelector('.ctl');
+      ctl.setAttribute('aria-label', t.name);
+      if (t.size === null) ctl.insertAdjacentHTML('beforeend', '<p class="fixed">Size always fits the page width.</p>');
+      const inputs = {};
+      for (const [key, label, unit, lo, hi, step] of fieldsOf(t)) {
+        const l = document.createElement('label');
+        l.innerHTML = '<span></span><div class="box"><input type="number" inputmode="decimal"><i></i></div>';
+        l.querySelector('span').textContent = label;
+        l.querySelector('i').textContent = unit;
+        const input = l.querySelector('input');
+        if (lo < 0) input.inputMode = 'text';   // iPhone's decimal pad has no minus key
+        Object.assign(input, { min: lo, max: hi, step });
+        input.oninput = () => { note = ''; readRow(t); update(); };
+        // arrow keys: step from the current value, so 1.231 goes to 1.281 and not to the nearest multiple
+        input.onkeydown = (e) => {
+          if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+          e.preventDefault();
+          const v = (parseFloat(input.value) || 0) + (e.key === 'ArrowUp' ? step : -step) * (e.shiftKey ? 10 : 1);
+          input.value = +Math.min(hi, Math.max(lo, v)).toFixed(3);
+          input.oninput();
+        };
+        inputs[key] = { input, label: l, name: label, lo, hi };
+        ctl.append(l);
+      }
+      const err = document.createElement('p');
+      err.className = 'err'; err.setAttribute('role', 'alert');
+      ctl.append(err);
+      rows.set(t.id, { row, inputs, err, undo });
+      wrap.append(row);
+      fillRow(t);
+    }
   }
+  $('textCount').textContent = list.length + ' styles';
+  $('nText').textContent = list.length;
 }
-document.getElementById('textCount').textContent = TEXT.length + ' styles';
-document.getElementById('nText').textContent = TEXT.length;
+
+function fillRow(t) {
+  const { inputs } = rows.get(t.id);
+  for (const [k, f] of Object.entries(inputs)) f.input.value = edits[t.id]?.[k] ?? valueOf(t, k);
+  readRow(t);
+}
+
+// read a row's inputs into edits, flag bad values, repaint its sample
+function readRow(t) {
+  const { row, inputs, err, undo } = rows.get(t.id);
+  const e = {}, msgs = [];
+  for (const [k, f] of Object.entries(inputs)) {
+    const v = f.input.value.trim() === '' ? NaN : Number(f.input.value);
+    const ok = Number.isFinite(v) && v >= f.lo && v <= f.hi;
+    if (ok) { bad.delete(f.input); if (v !== valueOf(t, k)) e[k] = v; }
+    else { const m = `${f.name} must be between ${f.lo} and ${f.hi}.`; bad.set(f.input, m); msgs.push(m); }
+    f.label.classList.toggle('bad', !ok);
+    f.input.setAttribute('aria-invalid', String(!ok));
+    f.label.classList.toggle('changed', ok && k in e);
+  }
+  if (inputs.min && !msgs.length && Number(inputs.min.input.value) > Number(inputs.max.input.value)) {
+    const m = 'The smallest size can’t be bigger than the largest.';
+    bad.set(inputs.min.input, m); msgs.push(m);
+    inputs.min.label.classList.add('bad');
+    inputs.min.input.setAttribute('aria-invalid', 'true');
+  }
+  err.textContent = msgs[0] || '';
+  if (Object.keys(e).length) edits[t.id] = e; else delete edits[t.id];
+  undo.hidden = !edits[t.id] && !msgs.length;
+  if (msgs.length) return;
+  const n = withEdits([t], edits)[0];
+  const el = row.querySelector('.sample');
+  el.style.cssText = `font:${n.weight} ${sizeCss(n) ?? 'clamp(56px,15.5vw,220px)'}/${lineCss(n)} ${FAMILY[n.group]};letter-spacing:${trackCss(n)};color:${n.color}`;
+  const tag = el.querySelectorAll('.tag');
+  for (const x of tag) x.style.cssText = 'font:inherit;letter-spacing:inherit';
+}
+
+function update() {
+  const n = Object.keys(edits).length, dirty = n > 0 || bad.size > 0, b = $('branch').value;
+  const st = $('status');
+  st.textContent = busy ? `Applying to ${b}…`
+    : note || (bad.size ? [...bad.values()][0] : n ? `${n} text style${n > 1 ? 's' : ''} changed${getToken() ? '' : '. Connect GitHub to apply.'}` : 'No changes');
+  st.className = !busy && (noteErr && note || !note && bad.size) ? 'err' : dirty ? 'dirty' : '';
+  $('discardBtn').disabled = !dirty || busy;
+  $('applyBtn').disabled = !n || bad.size > 0 || busy || !ready || !getToken();
+  $('applyBtn').textContent = `Apply to ${b}`;
+  $('connectBtn').textContent = getToken() ? 'GitHub connected' : 'Connect GitHub';
+  $('branch').disabled = $('connectBtn').disabled = busy;
+  for (const { inputs, undo } of rows.values()) { undo.disabled = busy; for (const f of Object.values(inputs)) f.input.disabled = busy; }
+}
+function say(text, isErr = false) { note = text; noteErr = isErr; update(); }
+
+// ---------- GitHub ----------
+const getToken = () => sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY) || '';
+function setToken(v, remember) {
+  localStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem(TOKEN_KEY);
+  if (v) (remember ? localStorage : sessionStorage).setItem(TOKEN_KEY, v);
+}
+async function gh(path, body, method = body ? 'POST' : 'GET', accept = 'application/vnd.github+json') {
+  const res = await fetch(`https://api.github.com/repos/${REPO}${path}`, {
+    method, cache: 'no-store', body: body && JSON.stringify(body),
+    headers: { Authorization: 'Bearer ' + getToken(), Accept: accept, 'X-GitHub-Api-Version': '2022-11-28' },
+  });
+  if (!res.ok) {
+    const j = await res.json().catch(() => ({}));
+    throw Object.assign(new Error(`${res.status} ${j.message || res.statusText}`), { status: res.status });
+  }
+  return accept.includes('raw') ? res.text() : res.json();
+}
+const getRaw = (path, ref) => gh(`/contents/${path}?ref=${encodeURIComponent(ref)}`, null, 'GET', 'application/vnd.github.raw+json');
+
+async function load() {
+  const b = $('branch').value;
+  ready = false;
+  let msg = '';
+  try {
+    if (getToken()) list = JSON.parse(await getRaw('site/styles/type.json', b));
+    else {
+      const r = await fetch('./type.json', { cache: 'no-store' });
+      if (!r.ok) throw new Error(r.status);
+      list = await r.json();
+    }
+    ready = true;
+  } catch (e) {
+    msg = e.status === 404 ? `${b} doesn’t have editable text styles yet. Merge staging into it first.`
+      : `Couldn’t read the text styles from ${b} (${e.message}).`;
+    if (!list.length) list = await fetch('./type.json').then((r) => r.json()).catch(() => []);
+  }
+  edits = {};
+  buildRows();
+  say(msg, !!msg);
+}
+
+$('applyBtn').onclick = async () => {
+  const b = $('branch').value;
+  if (b === 'main' && !confirm('This publishes straight to the live site, sithum.design. Continue?')) return;
+  busy = true; note = ''; update();
+  try {
+    // start from what's on the branch now, so changes made elsewhere are kept
+    const head = (await gh(`/git/ref/heads/${b}`)).object.sha;
+    const [base, html, json] = await Promise.all([gh(`/git/commits/${head}`), getRaw('index.html', head), getRaw('site/styles/type.json', head)]);
+    const next = withEdits(JSON.parse(json), edits);
+    const tree = await gh('/git/trees', { base_tree: base.tree.sha, tree: [
+      { path: 'index.html', mode: '100644', type: 'blob', content: applyType(html, next) },
+      { path: 'site/styles/type.json', mode: '100644', type: 'blob', content: '[\n' + next.map((t) => '  ' + JSON.stringify(t)).join(',\n') + '\n]\n' },
+    ] });
+    if (tree.sha !== base.tree.sha) {
+      const names = next.filter((t) => edits[t.id]).map((t) => t.name);
+      const commit = await gh('/git/commits', { message: `Update text styles: ${names.length > 4 ? names.length + ' styles' : names.join(', ')}`, tree: tree.sha, parents: [head] });
+      await gh(`/git/refs/heads/${b}`, { sha: commit.sha, force: false }, 'PATCH');
+    }
+    list = next; edits = {};
+    buildRows();
+    busy = false;
+    say(`Applied. ${LIVE[b][0].toUpperCase() + LIVE[b].slice(1)} updates in a minute or two.`);
+  } catch (e) {
+    busy = false;
+    say(`Couldn’t apply: ${e.message}.${e.status === 422 || e.status === 409 ? ' The branch just changed, so press Apply again.' : e.status === 401 || e.status === 403 ? ' Check that the token can write to the repo.' : ''}`, true);
+  }
+};
+$('discardBtn').onclick = () => { edits = {}; buildRows(); say(''); };
+let lastBranch = $('branch').value;
+$('branch').onchange = async () => {
+  if ((Object.keys(edits).length || bad.size) && !confirm('Discard the changes you haven’t applied?')) { $('branch').value = lastBranch; return; }
+  lastBranch = $('branch').value;
+  if (getToken()) await load(); else update();
+};
+addEventListener('beforeunload', (e) => { if (Object.keys(edits).length || bad.size) e.preventDefault(); });
+
+$('connectBtn').onclick = () => { $('token').value = getToken(); $('connectErr').textContent = ''; $('connect').showModal(); };
+$('cancelBtn').onclick = () => $('connect').close();
+$('forgetBtn').onclick = () => { setToken(''); $('connect').close(); say(''); };
+$('connectForm').onsubmit = async (e) => {
+  e.preventDefault();
+  const v = $('token').value.trim();
+  if (!v) return;
+  const before = getToken();
+  setToken(v, $('remember').checked);
+  try {
+    const repo = await gh('');
+    if (repo.permissions && repo.permissions.push === false) throw new Error('it can read the repo but not write to it');
+    $('connect').close();
+    // keep anything already typed; Apply lays it over whatever is on the branch
+    if (Object.keys(edits).length || bad.size) say(''); else await load();
+  } catch (err) {
+    setToken(before, true);
+    $('connectErr').textContent = `That token didn’t work: ${err.message}.`;
+    update();
+  }
+};
+load();
 
 // ---------- copy ----------
 let t;
