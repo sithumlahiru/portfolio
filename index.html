@@ -68,21 +68,20 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Spectral:wght@400;500&display=swap">
 <style>
 /* VOICE: quiet, confident, first person — type does the shouting.
    IDEA: a gallery wall — white page, framed work, a name signed at the bottom.
    PICTURE: the two-column work grid, each card a project cover.
-   COLOUR and TYPE: Sithum Lahiru DS — #fff, ink #121212, one blue #1951D4; PP Palma Heavy + Host Grotesk.
-   LAYOUT: nav, split hero, masonry grid, narrow bio column, experience list, dark footer with wordmark. */
-@font-face{font-family:"PP Palma Heavy";src:url("fonts/PPPalma-Heavy.otf") format("opentype");font-weight:800;font-display:swap}
+   COLOUR and TYPE: Sithum Lahiru DS — #fff, ink #121212, one blue #1951D4; Spectral (titles) + Inter (everything else).
+   LAYOUT: nav, hero (label column + headline, three cards, statement), masonry grid, narrow bio column, experience list, dark footer with wordmark. */
 :root{color-scheme:light;
   /* --dk: 0 = light, 1 = dark; stays 0 now that the work grid no longer fades the page to dark */
   --dk:0;--dk-pct:calc(var(--dk) * 100%);
   --surface:color-mix(in srgb,#121212 var(--dk-pct),#fff);--surface-subtle:color-mix(in srgb,#2a2a2a var(--dk-pct),#ebebeb);--surface-inverse:#121212;
   --ink:color-mix(in srgb,#fff var(--dk-pct),#121212);--text-secondary:color-mix(in srgb,#b3b3b3 var(--dk-pct),#555);--text-muted:color-mix(in srgb,#9a9a9a var(--dk-pct),#767676);--on-inverse:#fff;--accent:#1951d4;--overlay-tag:rgba(0,0,0,.16);--highlight:color-mix(in srgb,#2f6bff 26%,#fff);
   --s1:4px;--s2:8px;--s2-5:10px;--s3:12px;--s5:20px;--s7:28px;--s10:40px;--r-sm:4px;--r-md:8px;--r-lg:12px;--gutter:20px;
-  --font-display:"PP Palma Heavy","Arial Black",sans-serif;--font-sans:"Host Grotesk",system-ui,sans-serif}
+  --font-display:"Spectral",Georgia,serif;--font-sans:"Inter",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{margin:0;background:var(--surface);color:var(--ink);font:500 16px/20.8px var(--font-sans);letter-spacing:-.32px;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -96,31 +95,19 @@ mark{background:linear-gradient(var(--highlight),var(--highlight)) no-repeat 0 0
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 <style>
-/* load sequence: header ↓, line 1 ←, line 2 →, intro lines ↑, first two cards ↑ — long expo-out eases, opacity leads, motion settles */
+/* load sequence: header ↓, then label, headline, hero cards and statement ↑ — long expo-out eases, opacity leads, motion settles */
 :root{--ease-out:cubic-bezier(.16,1,.3,1);--ease-soft:cubic-bezier(.22,1,.36,1)}
-.intro .ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}.intro .ln>span{display:block}
 @keyframes inDown{0%{transform:translate3d(0,-100%,0);opacity:0}45%{opacity:1}100%{transform:none;opacity:1}}
-@keyframes inLeft{0%{transform:translate3d(8vw,0,0);opacity:0;filter:blur(10px)}40%{opacity:1}70%{filter:blur(0)}100%{transform:none;opacity:1;filter:none}}
-@keyframes inRight{0%{transform:translate3d(-8vw,0,0);opacity:0;filter:blur(10px)}40%{opacity:1}70%{filter:blur(0)}100%{transform:none;opacity:1;filter:none}}
-@keyframes inUp{0%{transform:translate3d(0,110%,0);opacity:0}30%{opacity:1}100%{transform:none;opacity:1}}
 @keyframes inRise{0%{transform:translate3d(0,56px,0);opacity:0}35%{opacity:1}100%{transform:none;opacity:1}}
-html.ld .nav,html.ld .hero .l1,html.ld .hero .l2,html.ld .intro .ln>span,html.ld .grid .col>.card:first-child{opacity:0;will-change:transform,opacity}
-html.ld .hero .l1,html.ld .hero .l2{will-change:transform,opacity,filter}
+html.ld .nav,html.ld .hero-label,html.ld .hero h1 span,html.ld .hcs>li,html.ld .hero-say,html.ld .grid .col>.card:first-child{opacity:0;will-change:transform,opacity}
 html.ld.go .nav{animation:inDown 1.2s var(--ease-out) both}
-html.ld.go .hero .l1{animation:inLeft 1.6s var(--ease-out) .25s both}
-html.ld.go .hero .l2{animation:inRight 1.6s var(--ease-out) .5s both}
-/* phones: the three headline words slide in from the left one after another */
-@media(max-width:600px){
-  html.ld .hero .l1,html.ld .hero .l2{opacity:1}
-  html.ld.go .hero .l1,html.ld.go .hero .l2{animation:none}
-  .hero .l1 .w{display:inline-block}
-  html.ld .hero .l1 .w,html.ld .hero .l2{opacity:0;will-change:transform,opacity,filter}
-  html.ld.go .hero .l1 .w:first-child{animation:inRight 1.3s var(--ease-out) .25s both}
-  html.ld.go .hero .l1 .w:last-child{animation:inRight 1.3s var(--ease-out) .42s both}
-  html.ld.go .hero .l2{animation:inRight 1.3s var(--ease-out) .59s both}
-}
-html.ld.go .intro .ln>span{animation:inUp 1.3s var(--ease-soft) .95s both}
-html.ld.go .intro .ln:nth-child(2)>span{animation-delay:1.07s}
+html.ld.go .hero-label{animation:inRise 1.4s var(--ease-out) .2s both}
+html.ld.go .hero h1 span{animation:inRise 1.4s var(--ease-out) .28s both}
+html.ld.go .hero h1 span+span{animation-delay:.38s}
+html.ld.go .hcs>li{animation:inRise 1.6s var(--ease-out) .55s both}
+html.ld.go .hcs>li:nth-child(2){animation-delay:.67s}
+html.ld.go .hcs>li:nth-child(3){animation-delay:.79s}
+html.ld.go .hero-say{animation:inRise 1.6s var(--ease-out) .9s both}
 html.ld.go .grid .col:first-child>.card:first-child{animation:inRise 1.7s var(--ease-out) 1.15s both}
 html.ld.go .grid .col:last-child>.card:first-child{animation:inRise 1.7s var(--ease-out) 1.3s both}
 /* loading splash: the two \\ bars sweep in, then three slanted panels (white, ink, blue) wipe off along the same angle */
@@ -190,50 +177,101 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
 </header>
 
 <style>
-/* hero + intro together fill 80% of the screen; the headline takes whatever the intro line leaves */
-.pin{display:flex;flex-direction:column;min-height:80vh}
-.pin>.wrap{width:100%}
-.hero{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;padding-top:clamp(32px,4vw,48px);padding-bottom:clamp(32px,4vw,48px)}
-.hero h1{margin:0;font-family:var(--font-display);font-weight:800;font-size:clamp(52px,9.6vw,148px);line-height:1.04;letter-spacing:-.035em}
-.hero .l1{display:block;text-align:right}
-.hero .l2{display:block;color:var(--accent);min-height:1.04em}
-.hero .word{display:inline-block;transition:opacity .7s var(--ease-out,ease),transform .9s var(--ease-out,ease),filter .7s var(--ease-out,ease)}
-.hero .word.out{opacity:0;transform:translate3d(0,-.18em,0);filter:blur(8px);transition-duration:.45s;transition-timing-function:cubic-bezier(.7,0,.84,0)}
-.hero .word.pre{opacity:0;transform:translate3d(0,.22em,0);filter:blur(8px);transition:none}
-/* a selection box always frames the rotating word; it eases to each new word's width */
-.hero .l2{position:relative}
-.fsel{position:absolute;pointer-events:none;border:1.5px solid var(--accent);opacity:0;transition:opacity .3s,width .55s var(--ease-out,ease),left .55s var(--ease-out,ease)}
-.fsel b{position:absolute;width:7px;height:7px;background:#fff;border:1.5px solid var(--accent)}
-.fsel b:nth-child(1){left:-4.5px;top:-4.5px}.fsel b:nth-child(2){right:-4.5px;top:-4.5px}.fsel b:nth-child(3){left:-4.5px;bottom:-4.5px}.fsel b:nth-child(4){right:-4.5px;bottom:-4.5px}
-.intro{display:flex;justify-content:flex-end;padding-bottom:var(--s3)}
-/* scroll-over: hero + intro line stay pinned, blurs and fades while the work grid slides over it */
-@media (prefers-reduced-motion:no-preference){
-  .pin{position:sticky;top:76px;z-index:0}
-  #work,.about{position:relative;z-index:1}
-}
-.intro p{margin:0;font:400 14px/19.6px var(--font-sans);letter-spacing:0;text-align:left}
-.intro a{color:var(--accent);text-decoration:none}
-.intro a:hover{text-decoration:underline}
-@media(max-width:600px){.pin{min-height:70vh;min-height:70svh}.hero .l1{text-align:left}.intro{justify-content:flex-start}
-  .hero h1{line-height:1.12}.hero .l2{margin-top:.14em}}   /* phones: the headline stacks, so give its lines (and the word box) room */
-/* tablet and desktop: headline ~14.5% smaller than the phone scale above (10%, then another 5%) */
-@media(min-width:601px){.hero h1{font-size:clamp(52px,8.21vw,126px)}}
+/* hero: label column on the left, headline + three illustrated cards + statement on the right.
+   The card illustrations are sized in cqw, so they scale with the card. */
+.hero{--olive:#4d4e20;--rule:#e4e4e0;display:grid;grid-template-columns:minmax(0,27fr) minmax(0,73fr);padding-top:clamp(32px,5vw,72px);padding-bottom:clamp(72px,9vw,136px)}
+.hero-main{border-top:1px solid var(--rule)}
+.hero-label{margin:0;padding-top:clamp(28px,4.2vw,60px);font:400 16px/1.25 var(--font-sans);letter-spacing:-.1px;color:var(--olive)}
+.hero h1{margin:0;padding-top:clamp(24px,3.8vw,54px);font:400 clamp(30px,3.1vw,56px)/1.12 var(--font-display);letter-spacing:-.03em;text-wrap:balance}
+.hero h1 span{display:block}
+.hcs{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:clamp(36px,4.6vw,72px) 0 0;padding:0 0 clamp(36px,4.6vw,72px);border-bottom:1px solid var(--rule)}
+.hc-art{position:relative;container-type:inline-size;aspect-ratio:237/321;border-radius:14px;overflow:hidden;color:#121212;font-family:var(--font-sans);letter-spacing:0;isolation:isolate}
+.hcs h2{margin:20px 0 6px;font:500 16px/1.35 var(--font-sans);letter-spacing:-.2px}
+.hcs p{margin:0;max-width:36ch;font:400 14px/1.45 var(--font-sans);letter-spacing:-.05px;color:#66665c}
+.hero-say{margin:clamp(36px,4.6vw,72px) 0 0;max-width:27em;font:500 clamp(18px,1.6vw,26px)/1.25 var(--font-sans);letter-spacing:-.025em;text-wrap:pretty}
+.hero-say a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+/* soft out-of-focus backdrops */
+.bg-a{background:radial-gradient(60% 34% at 50% 80%,#fff 0,rgba(255,255,255,0) 100%),radial-gradient(38% 26% at 0 24%,#6f6f6f 0,rgba(111,111,111,0) 100%),radial-gradient(34% 30% at 100% 50%,#7d7d7d 0,rgba(125,125,125,0) 100%),linear-gradient(180deg,#b4b4b4,#cfcfcf 45%,#d9d9d9 75%,#c4c4c4)}
+.bg-b{background:radial-gradient(60% 26% at 88% 66%,rgba(70,76,44,.75) 0,rgba(70,76,44,0) 100%),radial-gradient(70% 30% at 20% 100%,#68701a 0,rgba(104,112,26,0) 100%),radial-gradient(60% 30% at 95% 95%,#a9ad72 0,rgba(169,173,114,0) 100%),linear-gradient(180deg,#d0d5cf,#bcc3b6 40%,#9ea57f 68%,#7d8433)}
+.bg-c{background:radial-gradient(60% 22% at 50% 70%,#fff 0,rgba(255,255,255,0) 100%),radial-gradient(60% 24% at 100% 88%,#4b5038 0,rgba(75,80,56,0) 100%),linear-gradient(180deg,#e6e4e0,#d9d9d6 50%,#c9ccbd 72%,#767c52 90%,#5f663c)}
+/* white panel that melts into the backdrop */
+.ui{position:absolute;left:12%;right:12%;top:19%;height:62%;padding:5cqw;border-radius:2.4cqw 2.4cqw 0 0;background:linear-gradient(180deg,#fff 62%,rgba(255,255,255,0));font-size:3.9cqw;line-height:1.3}
+.ui-t{display:flex;justify-content:space-between;align-items:center;font-weight:500}
+.ui-f{display:block;margin-top:4.6cqw;padding:2.3cqw 2.8cqw;border:1px solid #e3e3e3;border-radius:1.2cqw}
+.ui-f.ph{margin-top:5cqw;color:#8a8a8a}
+.ui-r{display:flex;justify-content:space-between;margin-top:4.6cqw;font-size:3.3cqw;color:#8a8a8a}
+.ui-s{position:relative;display:block;height:1px;margin:2.4cqw 6cqw 0;background:#121212}
+.ui-s::before,.ui-s::after{content:"";position:absolute;top:50%;width:2cqw;height:2cqw;border-radius:50%;background:#121212;transform:translate(-50%,-50%)}
+.ui-s::before{left:0}.ui-s::after{left:100%}
+.ui-b{display:block;margin-top:6cqw;padding:2.6cqw;border-radius:1.2cqw;background:linear-gradient(180deg,#3a3a3a,#0c0c0c);color:#fff;text-align:center}
+/* stacked counts */
+.st3{position:absolute;left:8%;right:8%;top:25%;display:grid;gap:2.6cqw}
+.st3>span{display:grid;grid-template-columns:12cqw minmax(0,1fr) auto;align-items:center;gap:3.2cqw;padding:4.2cqw 5.4cqw;border-radius:2.2cqw;background:#fff}
+.st3>span.dim{background:rgba(255,255,255,.3)}
+.st3>span.dim>*{opacity:.5}
+.st3 i{display:grid;place-items:center;width:12cqw;height:12cqw;border-radius:50%;background:var(--c)}
+.st3 svg,.ui-h svg{width:52%;height:auto;fill:#fff}
+.st3 b{display:block;font-weight:500;font-size:4cqw;line-height:1.3}
+.st3 small{display:block;font-size:3.1cqw;line-height:1.35;color:#77776e}
+.st3 strong{font-weight:400;font-size:7cqw;line-height:1;font-variant-numeric:tabular-nums}
+/* shipped work */
+.ui-ok{width:4.2cqw;height:4.2cqw;fill:#6fa84f}
+.ui-ph{position:relative;display:block;margin-top:3.6cqw;aspect-ratio:156/126;border-radius:2cqw;overflow:hidden;background:#d11263 url(media/period-tracker.jpg) 80% 24%/330% auto no-repeat}
+.ui-h{position:absolute;left:2cqw;right:2cqw;bottom:2cqw;display:grid;grid-template-columns:9cqw minmax(0,1fr);align-items:center;gap:2.6cqw;padding:2.2cqw 2.6cqw;border-radius:1.4cqw;background:#fff}
+.ui-h i{display:grid;place-items:center;width:9cqw;height:9cqw;border-radius:50%;background:#7bb661}
+.ui-h b{display:block;font-weight:500;font-size:3.7cqw;line-height:1.3}
+.ui-h small{display:block;font-size:3cqw;line-height:1.35;color:#77776e}
+@media(max-width:1000px){.hero{grid-template-columns:minmax(0,1fr)}.hero-label{padding:0 0 20px}}
+@media(max-width:700px){.hcs{grid-template-columns:minmax(0,1fr);gap:40px}.hc-art{aspect-ratio:1/1.12}}
 </style>
 <main id="top">
-<div class="pin">
 <section class="wrap hero">
-  <h1 aria-label="curating digital possibilities">
-    <span class="l1" aria-hidden="true"><span class="w">curating</span> <span class="w">digital</span></span>
-    <span class="l2" aria-hidden="true"><span class="word" id="word">possibilities</span></span>
-  </h1>
+  <p class="hero-label">Product Designer<br>based in New Zealand</p>
+  <div class="hero-main">
+    <h1><span>Curating digital products, from first idea to launch.</span> <span>Here’s how I work.</span></h1>
+    <ul class="hcs">
+      <li>
+        <div class="hc-art bg-a" aria-hidden="true">
+          <div class="ui">
+            <span class="ui-t">Start a project</span>
+            <span class="ui-f">Health &amp; fitness app</span>
+            <span class="ui-r"><span>Idea</span><span>Launch</span></span>
+            <span class="ui-s"></span>
+            <span class="ui-f ph">Who is it for?</span>
+            <span class="ui-b">Add brief</span>
+          </div>
+        </div>
+        <h2>Start with the problem</h2>
+        <p>Share the goal and who it’s for. I map the flows and the gaps before designing a screen.</p>
+      </li>
+      <li>
+        <div class="hc-art bg-b" aria-hidden="true">
+          <div class="st3">
+            <span class="dim" style="--c:#7fb4cf"><i><svg viewBox="0 0 91 73"><path d="M0 0H17.2L62.7 73H45.5ZM28.3 0H45.5L91 73H73.8Z"/></svg></i><span><b>Case studies</b><small>On this page</small></span><strong>5</strong></span>
+            <span style="--c:#f2522e"><i><svg viewBox="0 0 91 73"><path d="M0 0H17.2L62.7 73H45.5ZM28.3 0H45.5L91 73H73.8Z"/></svg></i><span><b>Years designing</b><small>Intern to Design Lead</small></span><strong>8</strong></span>
+            <span class="dim" style="--c:#8f86b8"><i><svg viewBox="0 0 91 73"><path d="M0 0H17.2L62.7 73H45.5ZM28.3 0H45.5L91 73H73.8Z"/></svg></i><span><b>Product teams</b><small>Across 4 countries</small></span><strong>5</strong></span>
+          </div>
+        </div>
+        <h2>Bring the experience</h2>
+        <p>Health, fitness, SaaS and eCommerce products, designed with five teams in four countries.</p>
+      </li>
+      <li>
+        <div class="hc-art bg-c" aria-hidden="true">
+          <div class="ui">
+            <span class="ui-t">Shipped <svg class="ui-ok" viewBox="0 0 16 16"><path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0Zm3.7 6.2-4.2 4.6a.8.8 0 0 1-1.1 0L4.3 8.7l1.1-1.1L7 9.1l3.6-4Z"/></svg></span>
+            <span class="ui-ph"><span class="ui-h"><i><svg viewBox="0 0 91 73"><path d="M0 0H17.2L62.7 73H45.5ZM28.3 0H45.5L91 73H73.8Z"/></svg></i><span><b>Period Tracker</b><small>MacroActive · Health &amp; Fitness</small></span></span></span>
+          </div>
+        </div>
+        <h2>See it through to launch</h2>
+        <p>Flows, edge cases and handoff, worked out with developers until it’s live.</p>
+      </li>
+    </ul>
+    <p class="hero-say">I’m Sithum, Design Lead at <a href="https://typeb.digital" target="_blank" rel="noopener">Type B Digital</a>, turning complex ideas into products people find easy to use.</p>
+  </div>
 </section>
-
-<section class="wrap intro">
-  <p><span class="ln"><span>Product Designer based in New Zealand.</span></span><span class="ln"><span>8yrs of experience. Design Lead <a href="https://typeb.digital" target="_blank" rel="noopener">@typebdigital</a></span></span></p>
-</section>
-</div>
 
 <style>
+#work{overflow-x:clip}   /* the 3D tilt pokes past the screen edges; without this phones get a wider page */
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5);align-items:start}
 .col{display:flex;flex-direction:column;gap:var(--s5)}
 .card{display:block;text-decoration:none;color:var(--ink)}
@@ -341,7 +379,7 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
 /* header bar: project title (fades in as the big title scrolls under it, --bp 0→1) on the left, icon close on the right */
 .cs-bar{--bar-h:64px;position:sticky;top:0;z-index:3;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);align-items:center;gap:var(--s5);height:var(--bar-h);margin:0 calc(var(--gutter) * -1);padding:0 var(--gutter)}
 .cs-bar::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--surface-subtle);opacity:var(--bp,0)}
-.cs-bar-title{font-family:var(--font-display);font-weight:800;font-size:24px;line-height:1;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:var(--bp,0);transform:translate3d(0,calc((1 - var(--bp,0)) * 14px),0)}
+.cs-bar-title{font-family:var(--font-display);font-weight:400;font-size:24px;line-height:1;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:var(--bp,0);transform:translate3d(0,calc((1 - var(--bp,0)) * 14px),0)}
 @media(max-width:600px){.cs-bar-title{font-size:19px}}
 .cs-close{all:unset;flex:none;cursor:pointer;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:transparent;color:#121212;transition:background .15s}
 .cs-close:hover{background:#ebebeb}
@@ -410,7 +448,7 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
 @keyframes csToc{from{opacity:0;transform:translate3d(-16px,0,0)}to{opacity:1;transform:none}}
 @keyframes csMain{from{opacity:0;transform:translate3d(0,28px,0)}to{opacity:1;transform:none}}
 .cs-head{padding:clamp(28px,3.5vw,52px) 0 clamp(32px,4vw,48px)}
-.cs-name{margin:0;font-family:var(--font-display);font-weight:800;font-size:clamp(40px,6.2vw,92px);line-height:.95;letter-spacing:-.035em}
+.cs-name{margin:0;font-family:var(--font-display);font-weight:400;font-size:clamp(40px,6.2vw,92px);line-height:.95;letter-spacing:-.035em}
 .cs-line{margin:var(--s5) 0 0;max-width:22ch;font:500 clamp(24px,2.6vw,36px)/1.3 var(--font-sans);letter-spacing:-.8px;text-wrap:balance}
 .cs-line-wide{max-width:none;text-wrap:pretty}
 .cs-hl{color:var(--accent)}
@@ -548,7 +586,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
 .frow nav{display:flex;flex-wrap:wrap;margin:0 calc(var(--s3) * -1)}
 .frow a{text-decoration:none;font:400 14px/16.8px var(--font-sans);letter-spacing:0;padding:var(--s2) var(--s3);border-radius:var(--r-md);transition:background .15s}
 .frow a:hover{background:rgba(255,255,255,.1)}
-.mark{margin:clamp(120px,16vw,240px) 0 0;padding:0 var(--gutter);text-align:center;font-family:var(--font-display);font-weight:800;font-size:calc((100vw - 40px) * .155);line-height:.9;letter-spacing:-.035em;white-space:nowrap;color:transparent;background:linear-gradient(180deg,rgba(150,180,255,.25),rgba(120,160,255,.55));-webkit-background-clip:text;background-clip:text;transform:translateY(.12em)}
+.mark{margin:clamp(120px,16vw,240px) 0 0;padding:0 var(--gutter);text-align:center;font-family:var(--font-display);font-weight:400;font-size:calc((100vw - 40px) * .155);line-height:.9;letter-spacing:-.035em;white-space:nowrap;color:transparent;background:linear-gradient(180deg,rgba(150,180,255,.25),rgba(120,160,255,.55));-webkit-background-clip:text;background-clip:text;transform:translateY(.12em)}
 </style>
 <footer class="foot">
   <div class="frow">
@@ -648,37 +686,13 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
       fontsReady.then(start); setTimeout(start,1000);
     }
   }
-  // hero fades away (with a soft blur) as the work grid scrolls over it
+  // 3D tilt on the work grid: 24° as its top enters the bottom of the screen, flat once it has risen 60% of a screen
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    const hero=document.querySelector('.pin');
+    const grid=document.querySelector('#work .grid'), work=document.getElementById('work');
     let queued=false, last=-1;
     const paint=()=>{
       queued=false;
-      if(hero.offsetParent===null) return;               // home view hidden
-      // 0 at the top of the page, 1 after scrolling ~70% of a screen
-      const p=Math.min(1,Math.max(0,scrollY/(innerHeight*.7)));
-      if(Math.abs(p-last)<.001) return; last=p;
-      const e=p*p*(3-2*p);                               // smoothstep for a soft start and finish
-      hero.style.opacity=Math.pow(1-e,2.2).toFixed(3);   // opacity drops off sooner than the blur builds, so the text clears quickly as the cards arrive
-      hero.style.filter=e>0?`blur(${(e*18).toFixed(2)}px)`:'';
-      hero.style.visibility=e>=.999?'hidden':'';
-      hero.style.willChange=e>0&&e<1?'opacity,filter':'';
-    };
-    // pin at its natural position (just below the header) so nothing shifts when it sticks
-    const navEl=document.querySelector('header.nav');
-    const setTop=()=>{ hero.style.top=navEl.offsetHeight+'px'; };
-    setTop(); addEventListener('resize',setTop);
-    const req=()=>{ if(!queued){ queued=true; requestAnimationFrame(paint); } };
-    addEventListener('scroll',req,{passive:true}); addEventListener('resize',req); addEventListener('hashchange',()=>{ last=-1; req(); });
-    paint();
-  }
-  // 3D tilt on the work grid: 24° at the top of the page, flat after scrolling 60% of a screen
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    const grid=document.querySelector('#work .grid');
-    let queued=false, last=-1;
-    const paint=()=>{
-      queued=false;
-      const p=Math.min(1,Math.max(0,scrollY/(innerHeight*.6)));
+      const p=Math.min(1,Math.max(0,(scrollY+innerHeight-work.offsetTop)/(innerHeight*.6)));   // offsetTop ignores the tilt itself
       const t=(1-p*p*(3-2*p))*24;                         // smoothstep, eased to flat
       if(Math.abs(t-last)<.01) return; last=t;
       grid.classList.toggle('tilt',t>.01);                // drop the transform entirely once flat, so text stays crisp
@@ -801,11 +815,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
       marks.forEach(m=>io.observe(m));
     }
   }
-  // rotating hero word — the one accent moment
-  const words = ['possibilities','products','experiences','systems'];   // shown first in the page, then products → experiences → systems → back
-  const w = document.getElementById('word');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let i = 0;
   if(still) document.querySelectorAll('video.cover').forEach(v=>{v.removeAttribute('autoplay');v.pause();});
   else {
     // phones can refuse muted autoplay (iOS Low Power Mode, Android data saver): ask again in code,
@@ -816,37 +826,6 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
     const onTap = () => { kick(); if(vids.every(v=>!v.paused)){ removeEventListener('touchend', onTap); removeEventListener('click', onTap); } };
     addEventListener('touchend', onTap, {passive:true}); addEventListener('click', onTap);
   }
-  if(!still){
-    // a selection box sits around the word for good; the word swaps inside it and the box eases to the new width
-    const l2 = w.parentElement;
-    const sel = document.createElement('span'); sel.className = 'fsel'; sel.setAttribute('aria-hidden','true'); sel.innerHTML = '<b></b><b></b><b></b><b></b>';
-    l2.append(sel);
-    const wait = ms => new Promise(r=>setTimeout(r,ms));
-    // vertical extent comes from the real letter shapes (tallest ascender to deepest descender of all the words),
-    // so the box never clips them and keeps one height for every word
-    let vTop = 0, vH = 0;
-    const measure = () => {
-      const cs = getComputedStyle(w), fs = parseFloat(cs.fontSize), pad = Math.max(6, fs*.07);
-      const probe = document.createElement('span'); probe.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
-      w.append(probe); const base = probe.offsetTop; probe.remove();
-      const c = document.createElement('canvas').getContext('2d'); c.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-      let asc = 0, desc = 0;
-      words.forEach(t=>{ const m = c.measureText(t); asc = Math.max(asc, m.actualBoundingBoxAscent); desc = Math.max(desc, m.actualBoundingBoxDescent); });
-      vTop = base - asc - pad; vH = asc + desc + pad*2;
-    };
-    const frame = () => { const pad = 6; sel.style.left = (w.offsetLeft-pad)+'px'; sel.style.top = vTop+'px'; sel.style.width = (w.offsetWidth+pad*2)+'px'; sel.style.height = vH+'px'; };
-    const place = () => { measure(); sel.style.transition = 'none'; frame(); void sel.offsetWidth; sel.style.transition = ''; sel.style.opacity = 1; };
-    place(); (document.fonts && document.fonts.ready || Promise.resolve()).then(place); addEventListener('resize', place);
-    const swap = async () => {
-      w.classList.add('out');
-      await wait(450);
-      i = (i+1) % words.length; w.textContent = words[i]; w.classList.replace('out','pre'); void w.offsetWidth; w.classList.remove('pre');
-      frame();                                              // the box follows the new word's width
-    };
-    setTimeout(function loop(){ if(!document.hidden) swap(); setTimeout(loop, 3200); }, 3200);
-  }
-
-
   // ---- case studies ----------------------------------------------------
   // Edit the copy below. Fields left as null show as "Add …" on the page.
   // intro: optional label for the first sidebar link (defaults to 'Intro')

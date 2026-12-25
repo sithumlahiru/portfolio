@@ -8,14 +8,13 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Spectral:wght@400;500&display=swap">
 <style>
 /* Mirrors the tokens in /index.html. When the site's styles change, update this page too. */
-@font-face{font-family:"PP Palma Heavy";src:url("/fonts/PPPalma-Heavy.otf") format("opentype");font-weight:800;font-display:swap}
 :root{color-scheme:light;
   --surface:#fff;--surface-subtle:#ebebeb;--surface-inverse:#121212;--ink:#121212;--text-secondary:#555;--text-muted:#767676;--on-inverse:#fff;
   --accent:#1951d4;--overlay-tag:rgba(0,0,0,.16);--highlight:color-mix(in srgb,#2f6bff 26%,#fff);
-  --gutter:20px;--font-display:"PP Palma Heavy","Arial Black",sans-serif;--font-sans:"Host Grotesk",system-ui,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,monospace}
+  --gutter:20px;--font-display:"Spectral",Georgia,serif;--font-sans:"Inter",system-ui,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,monospace}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--surface);color:var(--ink);font:500 16px/20.8px var(--font-sans);letter-spacing:-.32px;-webkit-font-smoothing:antialiased}
 a{color:inherit}
@@ -57,7 +56,7 @@ a{color:inherit}
 
 main{padding:0 var(--gutter) 120px}
 .hero{padding:clamp(56px,9vw,120px) 0 clamp(40px,6vw,72px)}
-.hero h1{margin:0;font:800 clamp(52px,9.6vw,148px)/1.04 var(--font-display);letter-spacing:-.035em}
+.hero h1{margin:0;font:400 clamp(52px,9.6vw,148px)/1.04 var(--font-display);letter-spacing:-.035em}
 .hero p{margin:20px 0 0;max-width:52ch;font:400 18px/1.6 var(--font-sans);letter-spacing:-.2px;color:var(--text-secondary)}
 
 section{padding:56px 0 0}
@@ -128,7 +127,7 @@ mark{background:var(--highlight);color:inherit;padding:0 .08em;border-radius:2px
   <nav aria-label="Sections">
     <p class="label">Styles</p>
     <ol>
-      <li><a class="l1" href="#colours">Colours <span>44</span></a>
+      <li><a class="l1" href="#colours">Colours <span id="nColours"></span></a>
         <ol>
           <li><a class="l2" href="#core">Core tokens</a></li>
           <li><a class="l2" href="#neutrals">Neutrals</a></li>
@@ -137,7 +136,7 @@ mark{background:var(--highlight);color:inherit;padding:0 .08em;border-radius:2px
           <li><a class="l2" href="#gradients">Gradients</a></li>
         </ol></li>
       <li><a class="l1" href="#fonts">Fonts <span>3</span></a></li>
-      <li><a class="l1" href="#text">Text styles <span>35</span></a>
+      <li><a class="l1" href="#text">Text styles <span id="nText"></span></a>
         <ol>
           <li><a class="l2" href="#t-display">Display</a></li>
           <li><a class="l2" href="#t-heading">Headings</a></li>
@@ -174,23 +173,23 @@ mark{background:var(--highlight);color:inherit;padding:0 .08em;border-radius:2px
     <div class="sh"><h2>Fonts</h2><span>3 families</span></div>
     <div class="fonts">
       <article class="font">
-        <div class="aa" style="font-family:var(--font-display);font-weight:800">Aa</div>
-        <h3>PP Palma Heavy</h3>
-        <p>Display face for big headlines: the hero, case study names, feature titles, stats and the footer wordmark. Self-hosted from <code>/fonts/PPPalma-Heavy.otf</code>. Falls back to Arial Black.</p>
-        <div class="weights"><span>800 Heavy</span></div>
-        <div class="glyphs" style="font-family:var(--font-display);font-weight:800">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 &amp;?!</div>
+        <div class="aa" style="font-family:var(--font-display);font-weight:400">Aa</div>
+        <h3>Spectral</h3>
+        <p>Title face: the hero headline, case study names, feature titles, stats and the footer wordmark. Loaded from Google Fonts. Falls back to Georgia.</p>
+        <div class="weights"><span>400 Regular</span></div>
+        <div class="glyphs" style="font-family:var(--font-display);font-weight:400">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 &amp;?!</div>
       </article>
       <article class="font">
-        <div class="aa" style="font-family:var(--font-sans);font-weight:600">Aa</div>
-        <h3>Host Grotesk</h3>
-        <p>Everything else: body copy, headings, navigation, tags and buttons. Loaded from Google Fonts. Falls back to the system font.</p>
-        <div class="weights"><span style="font-weight:400">400 Regular</span><span style="font-weight:500">500 Medium</span><span style="font-weight:600">600 Semibold</span><span style="font-weight:800">800 Extrabold</span></div>
+        <div class="aa" style="font-family:var(--font-sans);font-weight:500">Aa</div>
+        <h3>Inter</h3>
+        <p>Everything else: body copy, section headings, navigation, tags and buttons. Loaded from Google Fonts. Falls back to the system font.</p>
+        <div class="weights"><span style="font-weight:400">400 Regular</span><span style="font-weight:500">500 Medium</span><span style="font-weight:600">600 Semibold</span><span style="font-weight:700">700 Bold</span></div>
         <div class="glyphs" style="font-family:var(--font-sans)">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 &amp;?!</div>
       </article>
       <article class="font">
         <div class="aa" style="font-family:Poppins,var(--font-sans);font-weight:700">Aa</div>
         <h3>Poppins</h3>
-        <p>Only inside the MacroActive phone mockups, to match that app. It isn’t loaded by the site, so visitors without Poppins installed see Host Grotesk instead.</p>
+        <p>Only inside the MacroActive phone mockups, to match that app. It isn’t loaded by the site, so visitors without Poppins installed see Inter instead.</p>
         <div class="weights"><span>400</span><span>500</span><span>600</span><span>700</span></div>
         <div class="glyphs" style="font-family:Poppins,var(--font-sans)">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</div>
       </article>
@@ -219,7 +218,7 @@ const COLOURS = [
   ['core', '--text-secondary', '#555555', 'Secondary text, case study paragraphs, company names'],
   ['core', '--text-muted', '#767676', 'Captions, labels, contents list, “draft” notes'],
   ['core', '--on-inverse', '#ffffff', 'Text on dark surfaces and over images'],
-  ['core', '--accent', '#1951d4', 'The one blue: hero word, focus rings, links, selection frame, highlights'],
+  ['core', '--accent', '#1951d4', 'The one blue: focus rings, links, selection frame, highlights'],
   ['core', '--highlight', 'color-mix(in srgb,#2f6bff 26%,#fff)', 'Marker highlight behind words in the About text', '#c9d9ff'],
 
   ['neutral', 'Grey 50', '#f4f4f4', 'NDA panel, next-project cards, state lists, mockup rows'],
@@ -237,8 +236,13 @@ const COLOURS = [
   ['neutral', 'Grey 900', '#222222', 'Mockup close icon'],
   ['neutral', 'Grey 950', '#111111', 'Mockup text'],
 
+  ['accent', 'Olive', '#4d4e20', 'Hero side label'],
+  ['accent', 'Moss', '#68701a', 'Hero card backdrop'],
+  ['accent', 'Shipped green', '#7bb661', 'Shipped card icon in the hero'],
+  ['neutral', 'Warm grey', '#66665c', 'Hero card text'],
+  ['neutral', 'Hero rule', '#e4e4e0', 'Thin lines above and below the hero cards'],
   ['accent', 'Glow blue', '#3164e0', 'Centre of the footer glow'],
-  ['accent', 'Tip orange', '#f2522e', 'Case study tooltip background'],
+  ['accent', 'Tip orange', '#f2522e', 'Case study tooltip, hero count icon'],
   ['accent', 'Success green', '#4ade80', 'Tick in the “copied” toast'],
   ['accent', 'MacroActive yellow', '#fdb913', 'Buttons, rings and bars in the MacroActive mockups'],
 
@@ -280,18 +284,21 @@ function swatch([group, name, value, use, shown, under]) {
 }
 for (const el of document.querySelectorAll('[data-group]')) el.append(...COLOURS.filter((c) => c[0] === el.dataset.group).map(swatch));
 document.getElementById('colourCount').textContent = COLOURS.length + ' values';
+document.getElementById('nColours').textContent = COLOURS.length;
 
 // ---------- text styles (from index.html's CSS) ----------
 // [group, name, css font, letter-spacing, extra css, selector, where used, sample]
 const D = 'var(--font-display)', H = 'var(--font-sans)', P = 'Poppins,var(--font-sans)';
 const TEXT = [
-  ['display', 'Hero', `800 clamp(52px,9.6vw,148px)/1.04 ${D}`, '-.035em', '', '.hero h1', 'The “curating digital …” headline on the home page', 'curating digital'],
-  ['display', 'Case study name', `800 clamp(40px,6.2vw,92px)/.95 ${D}`, '-.035em', '', '.cs-name', 'Project name at the top of each case study', 'Period Tracker'],
+  ['display', 'Hero', `400 clamp(30px,3.1vw,56px)/1.12 ${D}`, '-.03em', '', '.hero h1', 'The headline on the home page', 'Curating digital products, from first idea to launch.'],
+  ['display', 'Case study name', `400 clamp(40px,6.2vw,92px)/.95 ${D}`, '-.035em', '', '.cs-name', 'Project name at the top of each case study', 'Period Tracker'],
   ['display', 'Feature title', `400 clamp(36px,4.6vw,64px)/1 ${D}`, '-1.5px', '', '.st-ft', 'Collapsible feature chapters in case studies', 'Step Tracker'],
   ['display', 'Stat', `400 clamp(36px,4vw,52px)/1 ${D}`, '-1px', '', '.st-stats b', 'Big numbers in the outcomes section', '24/7'],
-  ['display', 'Case study bar', `800 24px/1 ${D}`, '-.02em', '', '.cs-bar-title', 'Sticky bar title while scrolling a case study (19px on phones)', 'MacroActive'],
-  ['display', 'Wordmark', `800 clamp(56px,15.5vw,220px)/.9 ${D}`, '-.035em', 'color:#1951d4', '.mark', 'Footer signature, sized to the page width (15.5vw), filled with the wordmark gradient', 'Sithum Lahiru'],
+  ['display', 'Case study bar', `400 24px/1 ${D}`, '-.02em', '', '.cs-bar-title', 'Sticky bar title while scrolling a case study (19px on phones)', 'MacroActive'],
+  ['display', 'Wordmark', `400 clamp(56px,15.5vw,220px)/.9 ${D}`, '-.035em', 'color:#1951d4', '.mark', 'Footer signature, sized to the page width (15.5vw), filled with the wordmark gradient', 'Sithum Lahiru'],
 
+  ['heading', 'Hero statement', `500 clamp(18px,1.6vw,26px)/1.25 ${H}`, '-.025em', '', '.hero-say', 'Closing line of the hero', 'I’m Sithum, Design Lead at Type B Digital.'],
+  ['heading', 'Hero card title', `500 16px/1.35 ${H}`, '-.2px', '', '.hcs h2', 'Titles under the three hero cards', 'Start with the problem'],
   ['heading', 'Section heading', `600 clamp(28px,3vw,40px)/1.15 ${H}`, '-.9px', '', '.cs-main .st h2', 'Headings for story sections in case studies', 'The problem'],
   ['heading', 'Statement', `500 clamp(26px,3vw,40px)/1.15 ${H}`, '-1.2px', '', '.st-statement', 'Large pull statements in case studies', 'Period tracking had to feel native in an app built for workouts and meals.'],
   ['heading', 'About', `500 clamp(24px,2.6vw,36px)/1.3 ${H}`, '-.8px', '', '.about p, .cs-line', 'About paragraphs on home, and the one-line summary under a case study name', 'Over the past <mark>8 years</mark>, I’ve been exploring the space between people, technology, design &amp; AI.'],
@@ -304,12 +311,14 @@ const TEXT = [
   ['heading', 'Card name', `600 clamp(16px,1.6vw,20px)/1.2 ${H}`, '-.2px', '', '.ncard-name', 'Project names in next-project cards', 'EventBook'],
   ['heading', 'Title S', `600 16px/22.4px ${H}`, '0', '', '.cs-body h3, .facts dd, .st-points h4, .states strong', 'Small headings, fact values, point and stat titles', 'Design Lead'],
 
+  ['body', 'Hero card text', `400 14px/1.45 ${H}`, '-.05px', 'color:#66665c', '.hcs p', 'Text under the three hero cards', 'Share the goal and who it’s for.'],
+  ['body', 'Hero label', `400 16px/1.25 ${H}`, '-.1px', 'color:#4d4e20', '.hero-label', 'Side label next to the hero headline', 'Product Designer based in New Zealand'],
   ['body', 'Body L', `400 18px/1.6 ${H}`, '-.2px', 'color:var(--text-secondary)', '.st p, .cs-body p, .nda p', 'Case study paragraphs (16–18px in the NDA panel)', 'The experience begins with a guided onboarding process that helps users set up their cycle information.'],
   ['body', 'Body', `500 16px/20.8px ${H}`, '-.32px', '', 'body, .brand', 'Default text and the name in the top bar', 'Product Designer based in New Zealand.'],
   ['body', 'Body M', `400 16px/22.4px ${H}`, '0', 'color:var(--text-secondary)', '.panel .pts, .meta-m', 'Experience bullet points, project subtitles (muted)', 'Led the design of a couple-friendly meal planning feature.'],
   ['body', 'Company', `400 16px/20.8px ${H}`, '0', 'color:var(--text-secondary)', '.co', 'Company names in the experience list', 'Type B Digital'],
   ['body', 'Body S', `400 15px/1.5 ${H}`, '0', 'color:var(--text-secondary)', '.states span, .st-points p', 'Descriptions in state lists and point cards', 'An entry point into the tracking experience.'],
-  ['body', 'Small', `400 14px/19.6px ${H}`, '0', 'color:var(--text-muted)', '.intro p, .facts dt, .cs-toc a, .frow small', 'Hero intro, fact labels, contents list, footer small print', 'Role · Platform · Year'],
+  ['body', 'Small', `400 14px/19.6px ${H}`, '0', 'color:var(--text-muted)', '.facts dt, .cs-toc a, .frow small', 'Fact labels, contents list, footer small print', 'Role · Platform · Year'],
 
   ['ui', 'Tag', `600 14px/19.6px ${H}`, '.14px', '', '.tag', 'Project and experience tags', '<span class="tag">Health &amp; Fitness</span> <span class="tag">SAAS</span>'],
   ['ui', 'Nav link', `400 14px/16.8px ${H}`, '0', '', '.links a, .frow a', 'Top navigation and footer links', 'Work &nbsp;&nbsp; Resume &nbsp;&nbsp; Linkedin'],
@@ -325,11 +334,11 @@ const TEXT = [
   ['mock', 'Mock label', `600 11px/1.3 ${P}`, '0', '', '.mock-d', 'Labels in mockups', 'Last period'],
   ['mock', 'Mock text', `400 9.5px/1.4 ${P}`, '0', 'color:#555', '.mock-p', 'Small body text in mockups', 'Log your period to get predictions.'],
 ];
-const GROUP_NAMES = { display: 'Display · PP Palma Heavy', heading: 'Headings · Host Grotesk', body: 'Body · Host Grotesk', ui: 'Interface · Host Grotesk', mock: 'Mockups · Poppins' };
+const GROUP_NAMES = { display: 'Display · Spectral', heading: 'Headings · Inter', body: 'Body · Inter', ui: 'Interface · Inter', mock: 'Mockups · Poppins' };
 
 function specOf(font, tracking) {
   const m = font.match(/^(\d+)\s+(.+?)\/(\S+)\s+(.+)$/);
-  const family = /Palma|display/.test(m[4]) ? 'PP Palma Heavy' : /Poppins/.test(m[4]) ? 'Poppins' : 'Host Grotesk';
+  const family = /Spectral|display/.test(m[4]) ? 'Spectral' : /Poppins/.test(m[4]) ? 'Poppins' : 'Inter';
   const size = m[2].startsWith('clamp') ? m[2].replace(/clamp\((\d+)px,[^,]+,(\d+)px\)/, '$1–$2px (fluid)') : m[2];
   return { family, weight: m[1], size, line: m[3], tracking: tracking === '0' ? '0' : tracking.replace('-', '−') };
 }
@@ -355,6 +364,7 @@ for (const wrap of document.querySelectorAll('[data-text]')) {
   }
 }
 document.getElementById('textCount').textContent = TEXT.length + ' styles';
+document.getElementById('nText').textContent = TEXT.length;
 
 // ---------- copy ----------
 let t;
