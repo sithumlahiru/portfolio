@@ -514,7 +514,7 @@ const COMPONENTS = [
   ['intro', 'Project name and headline', '.cs-head', 'The first thing in every case study.'],
   ['intro', 'Project details', '.facts', 'Role, year, platform and category. Two columns on phones.'],
   ['intro', 'Tags', '.facts dd:has(.tag)', 'Grey category tags.', (el) => { const d = document.createElement('div'); d.className = 'cs-tags'; d.append(...el.childNodes); return d; }],
-  ['intro', 'Video player', '.cs-media', 'Click or tap the video on the site to show these controls. They’re only a picture here.', (el) => { el.classList.add('vc-on', 'vc-playing'); el.inert = true; el.querySelectorAll('canvas').forEach((c) => c.remove()); }],
+  ['intro', 'Video player', '.cs-media', 'On the site these show when you hover the video, or tap it on a phone. They’re only a picture here.', (el) => { el.classList.add('vc-on', 'vc-playing'); el.inert = true; el.querySelectorAll('canvas').forEach((c) => c.remove()); }],
   ['writeup', 'Expandable feature', '.st-feature', 'Click the title to open or close it.', (el) => { el.querySelectorAll('.st-sub').forEach((x) => x.remove()); }],
   ['writeup', 'Design challenge', '.st-sub.st-story', 'The full section: label, statement and four challenge cards. Its parts are shown on their own below.'],
   ['writeup', 'Section label and statement', '.st-story', 'A small label with a line, then one big sentence.', (el) => { el.querySelector('.st-points')?.remove(); }],
