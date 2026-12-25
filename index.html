@@ -501,6 +501,12 @@ html:not(.dark) .theme .sun,html.dark .theme .moon{display:none}
 .feat.no-shot .feat-b{grid-column:2}
 .feat-shot{margin:0;display:flex;justify-content:center;gap:5%;height:clamp(260px,30vw,380px);overflow:hidden;border-radius:var(--r-lg);background:var(--surface-soft)}
 .feat-shot img{width:42%;max-width:220px;height:auto;align-self:flex-start;margin-top:7%;border-radius:18px 18px 0 0;box-shadow:0 14px 40px var(--shade-soft)}
+/* a real screenshot in an iPhone frame, see iphone(). Sizes are relative to the frame's width, so it scales as one piece. */
+.iphone{width:42%;max-width:220px;align-self:flex-start;margin-top:7%;container-type:inline-size}
+.iphone-b{display:block;padding:3cqw;border-radius:16cqw;background:#050506;box-shadow:inset 0 0 0 .7cqw #77777c,0 14px 40px var(--shade-soft)}
+.iphone-s{display:block;position:relative;overflow:hidden;padding-top:9cqw;border-radius:13cqw;background:#131517}
+.iphone-s::before{content:"";position:absolute;z-index:1;left:50%;top:2.8cqw;width:27cqw;height:7.8cqw;margin-left:-13.5cqw;border-radius:99px;background:#000}
+.feat-shot .iphone img{display:block;width:100%;max-width:none;margin:0;border-radius:0;box-shadow:none}
 .mock-phone{width:42%;max-width:220px;align-self:flex-start;margin-top:7%;height:120%;display:flex;flex-direction:column;border-radius:18px 18px 0 0;overflow:hidden;background:var(--surface);box-shadow:0 14px 40px var(--shade-soft);font-family:var(--font-sans);color:var(--ink)}
 .mock-top{height:17%;flex:none;background:linear-gradient(160deg,var(--text-muted),var(--text-secondary))}
 .mock-sheet{flex:1;margin-top:-14px;padding:14% 9% 0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;border-radius:16px 16px 0 0;background:var(--surface);position:relative}
@@ -899,6 +905,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
   // Goal (statement + sticky notes) · Research (statement + 4 findings) · Solution (rows) · Outcomes (statement + 3 numbers).
   // To add a feature, add another chapter({...}) to MACROACTIVE_FEATURES; the sidebar links are built from it.
   const shot = (src, alt) => `<img src="media/${src}" alt="${alt}" loading="lazy" decoding="async">`;
+  const iphone = (src, alt) => `<span class="iphone"><span class="iphone-b"><span class="iphone-s">${shot(src, alt)}</span></span></span>`;
   const phone = html => `<div class="mock-phone" aria-hidden="true"><div class="mock-top"></div><div class="mock-sheet">${html}</div></div>`;
   // Research prompts, shown until a chapter or project has its own: research:'one sentence', findings:[['Heading','Sentence'], …four in all]
   const RESEARCH = {
@@ -968,7 +975,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
           ['Being clear about billing','Explaining trials, renewals and payment dates before a member commits.'],
           ['Giving members control','Letting people change, pause or cancel a plan without having to ask for help.']],
         rows:[
-          {title:'Plan Selection', shot:STANDIN.shots[0], text:[
+          {title:'Plan Selection', shot:iphone('sub-registration-complete.webp','Registration complete screen with the steps Register, Pay and Complete, a thank you message and a Get Started button'), text:[
             'Members see the plans their coach offers side by side, with the price and what is included in each.',
             'Billing options sit next to the price, so the full cost is clear before moving on.']},
           {title:'Sign-up &amp; Checkout', shot:STANDIN.shots[1], text:[
