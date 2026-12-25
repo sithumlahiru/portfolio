@@ -904,7 +904,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
 
   // MacroActive write-up: one chapter per feature. Every chapter goes through chapter(), so they all share one layout:
   // Goal (statement + sticky notes) · Research (statement + 4 findings) · Solution (rows) · Outcomes (statement + 3 numbers).
-  // To add a feature, add another chapter({...}) to MACROACTIVE_FEATURES; the sidebar links are built from it.
+  // To add a feature, add another chapter({...}) to MACROACTIVE2_FEATURES; the sidebar links are built from it.
   const shot = (src, alt) => `<img src="media/${src}" alt="${alt}" loading="lazy" decoding="async">`;
   const iphone = (src, alt) => `<span class="iphone"><span class="iphone-b"><span class="iphone-s">${shot(src, alt)}</span></span></span>`;
   const phone = html => `<div class="mock-phone" aria-hidden="true"><div class="mock-top"></div><div class="mock-sheet">${html}</div></div>`;
@@ -964,161 +964,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
     stats: Array(3).fill(['00','Outcome to add','Say what this number shows.'])
   };
 
-  const MACROACTIVE_FEATURES = {
-    body: [
-      // draft text and stand-in images
-      chapter({
-        id:'subscription', name:'Subscription',
-        challenge:'Joining a coach had to feel simple, from choosing a plan to starting the first workout.',
-        points:[
-          ['Making plans easy to compare','Showing what each plan includes and costs so members can choose with confidence.'],
-          ['Reducing sign-up steps','Asking only for what is needed to get started and leaving the rest for later.'],
-          ['Being clear about billing','Explaining trials, renewals and payment dates before a member commits.'],
-          ['Giving members control','Letting people change, pause or cancel a plan without having to ask for help.']],
-        rows:[
-          {title:'Plan Selection', shot:iphone('sub-registration-complete.webp','Registration complete screen with the steps Register, Pay and Complete, a thank you message and a Get Started button'), text:[
-            'Members see the plans their coach offers side by side, with the price and what is included in each.',
-            'Billing options sit next to the price, so the full cost is clear before moving on.']},
-          {title:'Sign-up &amp; Checkout', shot:STANDIN.shots[1], text:[
-            'Account details and payment are split into short steps, with a summary of the chosen plan always in view.',
-            'Clear error and success states help members fix a problem quickly and know when they are in.']},
-          {title:'Managing a Plan', shot:STANDIN.shots[2], text:[
-            'Members can view their current plan, next payment date and payment method from one screen.',
-            'Changes show what will happen and when, so there are no surprises on the next bill.']},
-          {title:'Renewals &amp; Reminders', shot:STANDIN.shots[3], text:[
-            'Reminders let members know before a trial ends or a plan renews.',
-            'If a payment fails, a simple prompt helps them update their details and keep their access.']}],
-        outcome:'Members can join, manage and renew their plan in one place.',
-        stats:STANDIN.stats
-      }),
-      chapter({
-        id:'period-tracker', name:'Period Tracker',
-        challenge:'The goal was to let female users log their periods, stay ahead and plan workouts around their period days.',
-        points:[
-          ['Simplifying cycle setup','Making the initial configuration process clear without overwhelming users with too much information.'],
-          ['Supporting changing information','Allowing users to record, edit and manage cycle dates as their tracking information changes.'],
-          ['Handling different tracking scenarios','Designing appropriate experiences for users with limited history as well as those with available predictions.'],
-          ['Integrating the experience','Making cycle information accessible through the dashboard without separating it from the wider MacroActive experience.']],
-        rows:[
-          {title:'Personalised Cycle Setup', shot:shot('pt-length.jpg','Setup step asking how long a period lasts on average'), text:[
-            'The experience begins with a guided onboarding process that helps users configure their cycle information. Users can enter their average cycle length, period duration, and the date of their last period.',
-            'The step-by-step approach keeps the initial setup focused and establishes the information needed for cycle tracking and predictions. Users can also revisit and update their details when needed.']},
-          {title:'Interactive Cycle Calendar', shot:shot('pt-calendar.jpg','Calendar with the dates of the most recent period selected'), text:[
-            'The calendar acts as the central interaction point for cycle tracking, bringing historical records, predicted dates and period management into one interface.',
-            'Logged and predicted dates are presented visually, helping users understand their tracking history and anticipate upcoming periods. Date selection and editing interactions also allow users to record new periods or correct existing information.']},
-          {title:'Period Logging &amp; Management', label:'Illustration of a period logged confirmation screen',
-            shot:phone(`<span class="mock-x">&times;</span><span class="mock-check"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M5 12.5l4.2 4.2L19 7" fill="none" style="stroke:var(--surface)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b class="mock-h">Period Logged!</b><span class="mock-d">16 – 19 October 2022</span><span class="mock-p">Your cycle predictions have been updated.</span><span class="mock-row"><span>Edit dates</span><span>&rsaquo;</span></span><span class="mock-btn">Done</span>`), text:[
-            'Users can record their periods and make changes to existing entries through dedicated logging and editing flows.',
-            'Confirmation, saving and success states provide feedback throughout these interactions, helping users understand when information is being updated and when changes have been completed.']},
-          {title:'Contextual Dashboard Integration', shot:shot('pt-popup.jpg','Pop-up announcing period predictions on the dashboard')+shot('pt-dashboard-widget.jpg','Dashboard with the Period Tracker widget in its first-time state'), text:[
-            'The Period Tracker extends beyond its dedicated calendar through an integrated dashboard widget. Rather than displaying the same information to everyone, the widget adapts to different tracking scenarios.',
-            "This state-based approach keeps dashboard information relevant to the user's progress and avoids presenting predictions when there isn't enough tracking information."]}],
-        outcome:'MacroActive grew from fitness and nutrition into wellness.',
-        stats:[
-          ['1','New wellness capability','Cycle tracking added to MacroActive alongside fitness and nutrition.'],
-          ['4','Connected flows','Setup, calendar, logging and dashboard, working as one feature.'],
-          ['3','Adaptive widget states','First-time, limited history and upcoming period.']]
-      }),
-      chapter({
-        id:'step-tracker', name:'Step Tracker',
-        challenge:'Steps had to count without asking members to log anything.',
-        points:[
-          ['Setting a realistic goal','Helping members choose a daily target that fits their routine rather than a fixed number.'],
-          ['Syncing without effort','Bringing in steps from connected devices automatically, with clear states when data is missing.'],
-          ['Keeping progress motivating','Showing progress in a way that encourages members on slower days as well as active ones.'],
-          ['Connecting to the wider app','Placing step data alongside workouts and nutrition so activity feels part of one picture.']],
-        rows:[
-          {title:'Daily Goal Setup', label:'Illustration of the daily goal setup screen', shot:STEP.goal, text:[
-            'Members start by choosing a daily step goal, with a suggested target based on their activity level.',
-            'The goal can be changed at any time, so the target keeps pace as members get more active.']},
-          {title:'Live Progress Ring', label:"Illustration of today's step progress ring", shot:STEP.today, text:[
-            "A progress ring shows today's steps against the goal at a glance, with distance and calories underneath.",
-            'Steps sync from connected devices in the background, so members never need to log them by hand.']},
-          {title:'Weekly History', label:'Illustration of the weekly step history', shot:STEP.week, text:[
-            'A weekly view shows daily totals and the average, helping members spot patterns in their activity.',
-            'Days that hit the goal stand out, giving members a simple sense of consistency over time.']}],
-        outcome:"Everyday movement became part of every member's progress.",
-        stats:[
-          ['0','Manual logging','Steps sync automatically from connected devices.'],
-          ['3','Core views',"Goal setup, today's progress and weekly history."],
-          ['1','Daily goal','A personal target members can adjust at any time.']]
-      }),
-      // draft text and stand-in images from here down
-      chapter({
-        id:'community-feed', name:'Community Feed',
-        challenge:'Members needed a place to share progress without leaving their training app.',
-        points:[
-          ['Making posting easy','Letting members share a win, a photo or a question in a few taps.'],
-          ['Encouraging quieter members','Giving people simple ways to join in without having to write a post.'],
-          ['Keeping conversations safe','Giving coaches the tools to guide discussions and remove anything unsuitable.'],
-          ['Staying close to training','Placing the feed beside workouts and meals so it supports the program instead of distracting from it.']],
-        rows:[
-          {title:'Shared Home Feed', shot:STANDIN.shots[0], text:[
-            'The feed brings posts from the coach and members into one place, with the newest activity first.',
-            'Coach posts are easy to recognise, so important updates stand out from everyday conversation.']},
-          {title:'Creating a Post', shot:STANDIN.shots[1], text:[
-            'Members can write a short update and add photos from a single screen.',
-            'Clear posting and success states show when an update has been shared with the community.']},
-          {title:'Comments &amp; Reactions', shot:STANDIN.shots[2], text:[
-            'Reactions give members a quick way to support each other, while comments leave room for longer conversations.',
-            'Notifications bring people back when someone responds to their post.']},
-          {title:'Coach Moderation', shot:STANDIN.shots[3], text:[
-            'Coaches can pin key posts, remove content and respond to reports from the same feed their members use.',
-            'Keeping these tools in context means coaches can look after their community without a separate system.']}],
-        outcome:'Community became part of the coaching experience.',
-        stats:STANDIN.stats
-      }),
-      chapter({
-        id:'paired-meal-plans', name:'Paired Meal Plans',
-        challenge:'Couples eat together, but their nutrition targets are rarely the same.',
-        points:[
-          ['One meal, two targets','Letting two people share a recipe while each keeps their own calories and macros.'],
-          ['Pairing two members','Making it simple to invite a partner and clear what each person will see.'],
-          ['Respecting preferences','Accounting for the allergies, dislikes and dietary needs of both people.'],
-          ['Handling changes','Keeping both plans in step when one person swaps a meal or updates a goal.']],
-        rows:[
-          {title:'Partner Pairing', shot:STANDIN.shots[0], text:[
-            'One member invites their partner, and both confirm before their plans are connected.',
-            'Each person keeps their own profile, goals and progress, and can leave the pairing at any time.']},
-          {title:'Shared Meal Calendar', shot:STANDIN.shots[1], text:[
-            'A shared calendar shows the meals both people will eat together across the week.',
-            'Meals eaten apart stay separate, so the plan fits around different routines.']},
-          {title:'Individual Portions', shot:STANDIN.shots[2], text:[
-            'Every shared recipe shows a portion for each person, based on their own targets.',
-            'Members cook once and serve two different amounts, without working anything out themselves.']},
-          {title:'Combined Shopping List', shot:STANDIN.shots[3], text:[
-            'Ingredients for both people are added together into one shopping list.',
-            'When a meal is swapped, the list updates to match, so both people shop from the same plan.']}],
-        outcome:'Two people can share one plan and still follow their own goals.',
-        stats:STANDIN.stats
-      }),
-      chapter({
-        id:'workout-watch-app', name:'Workout Watch App',
-        challenge:'Members needed to follow a workout from their wrist, without reaching for their phone.',
-        points:[
-          ['Designing for a glance','Showing only what matters mid-set on a very small screen.'],
-          ['Working with tired hands','Using large targets and few taps so logging is easy while moving.'],
-          ['Staying in step with the phone','Keeping progress the same on both devices when a workout starts on one and ends on the other.'],
-          ['Handling lost connections','Letting a workout carry on when the phone is out of reach and syncing it later.']],
-        rows:[
-          {title:'Starting a Workout', shot:STANDIN.shots[0], text:[
-            "Today's workout is ready on the watch, so members can begin with a single tap.",
-            'A short overview shows the exercises ahead before the first set starts.']},
-          {title:'Logging Sets', shot:STANDIN.shots[1], text:[
-            'Each set shows the exercise, target reps and weight, with one large button to mark it done.',
-            'Reps and weight can be adjusted on the spot when a set does not go to plan.']},
-          {title:'Rest Timer', shot:STANDIN.shots[2], text:[
-            'A rest timer starts after each set and taps the wrist when it is time to go again.',
-            'Members can skip or extend the rest without leaving the workout.']},
-          {title:'Workout Summary', shot:STANDIN.shots[3], text:[
-            'A summary at the end shows time, sets completed and heart rate.',
-            'The finished workout syncs to the phone, where the coach can see it too.']}],
-        outcome:'Members can train with their phone out of sight.',
-        stats:STANDIN.stats
-      })
-    ].join('')
-  };
-  // MacroActive 2: its own copy of the write-up above, so either one can be edited without changing the other
+  // MacroActive's full write-up. Only the MacroActive 2 copy shows it for now; the original shows the NDA note.
   const MACROACTIVE2_FEATURES = {
     body: [
       // draft text and stand-in images
@@ -1286,13 +1132,14 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
     stats:STANDIN.stats
   }) };
   const projects = [
-    {slug:'macroactive', name:'MacroActive', year:'2024', line:'End-to-end solution for any fitness business', tags:['Health & Fitness','SAAS'], poster:'macroactive.jpg', story:MACROACTIVE_FEATURES,
+    // no story on these five, so they show the NDA note. Their write-ups are in the copies below: add the same story here to bring one back.
+    {slug:'macroactive', name:'MacroActive', year:'2024', line:'End-to-end solution for any fitness business', tags:['Health & Fitness','SAAS'], poster:'macroactive.jpg',
       overview:'MacroActive gives fitness businesses one place to run their coaching. Coaches manage training, nutrition and community for their members, who follow it all on their phone, the web or their watch. I designed features across the product, from subscriptions and period tracking to a workout app for the watch.',
       did:['Product design','User research','Interaction design','Prototyping & testing','Design system'], timeline:'2021 – 2024', platform:'Mobile, Web, Watch'},
-    {slug:'eventbook', name:'EventBook', year:'2025', line:'Schedule, plan and execute events with AI', tags:['AI','0-to-1'], poster:'eventbook.webp', story:PLACEHOLDER, role:'Design Lead', did:['Product design from the ground up','AI-powered workflows','Event manager and vendor tools'], timeline:'4 weeks', platform:'Web, Mobile'},
-    {slug:'fitzky', name:'Fitzky', year:'2026', line:'Single membership for fitness, shopping & event booking', tags:['Health & Fitness','eCommerce'], poster:'fitzky.webp', story:PLACEHOLDER, role:'Senior Product Designer', platform:'Web, Mobile'},
-    {slug:'dome', name:'Dome', year:'2025', line:'Real estate investing, reimagined', tags:['Real Estate','0-to-1'], poster:'dome.webp', story:PLACEHOLDER, role:'Senior Product Designer', platform:'Web, iOS'},
-    {slug:'duo', name:'Duo', year:'2026', line:'A digital fitness partner for workout, sleep and recover', tags:['Health & Fitness','Concept'], poster:'duo.webp', story:PLACEHOLDER, role:'Senior Product Designer', platform:'iOS'},
+    {slug:'eventbook', name:'EventBook', year:'2025', line:'Schedule, plan and execute events with AI', tags:['AI','0-to-1'], poster:'eventbook.webp', role:'Design Lead', did:['Product design from the ground up','AI-powered workflows','Event manager and vendor tools'], timeline:'4 weeks', platform:'Web, Mobile'},
+    {slug:'fitzky', name:'Fitzky', year:'2026', line:'Single membership for fitness, shopping & event booking', tags:['Health & Fitness','eCommerce'], poster:'fitzky.webp', role:'Senior Product Designer', platform:'Web, Mobile'},
+    {slug:'dome', name:'Dome', year:'2025', line:'Real estate investing, reimagined', tags:['Real Estate','0-to-1'], poster:'dome.webp', role:'Senior Product Designer', platform:'Web, iOS'},
+    {slug:'duo', name:'Duo', year:'2026', line:'A digital fitness partner for workout, sleep and recover', tags:['Health & Fitness','Concept'], poster:'duo.webp', role:'Senior Product Designer', platform:'iOS'},
     // Copies of the five above, for trying out changes. Open them by link only (#macroactive2, #eventbook2, …):
     // they aren't on the home page, and their previous/next cards only lead to each other.
     {slug:'macroactive2', copy:true, name:'MacroActive 2', hero:'macroactive.mp4', year:'2024', line:'End-to-end solution for any fitness business', tags:['Health & Fitness','SAAS'], poster:'macroactive.jpg', story:MACROACTIVE2_FEATURES,
@@ -1491,7 +1338,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
       ? [...s.querySelectorAll('.st-sub')].map((d,k)=>{ d.id = `cs-section-${k+1}`; d.tabIndex = -1; return [d, d.querySelector('.st-eye').textContent, 'l2']; })
       : [[s, (s.querySelector('.st-ft')||s.querySelector('h2')).textContent, 'l2'],
       ...[...s.querySelectorAll('.st-sub')].map((d,k)=>{ d.id = d.id || `${s.id}-${k+1}`; d.tabIndex = -1; return [d, d.querySelector('.st-eye').textContent, 'l3', s.id]; })]);
-    const stops = [[head, p.intro || 'Intro', 'l2'], ...(secs.length ? secs : [[sheet.querySelector('.nda'),'Overview','l2']])].filter(x=>x[0]);
+    const stops = [[head, p.intro || 'Intro', 'l2'], ...(secs.length ? secs : [[sheet.querySelector('.nda'),'NDA','l2']])].filter(x=>x[0]);
     tocHeads = stops.map(x=>x[0]);
     sheet.querySelector('.cs-toc ol').innerHTML = stops.map(([el,label,lv,par])=>`<li class="${lv}"${par?` data-parent="${par}" hidden`:''}><a href="#${el.id}" data-toc>${label}</a></li>`).join('');
     tocLinks = [...sheet.querySelectorAll('[data-toc]')];

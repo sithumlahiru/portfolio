@@ -499,12 +499,12 @@ addEventListener('beforeunload', (e) => { if (Object.keys(edits).length || bad.s
 
 load();
 
-// ---------- components (live copies from the site and its MacroActive case study) ----------
+// ---------- components (live copies from the site and its MacroActive 2 case study, which has the full write-up) ----------
 // The case study is opened in a hidden frame, the pieces below are copied out with the site's own CSS, and the frame is removed.
 // So they always match index.html. To add one: [group, name, selector, note, optional tweak to the copy].
 const COMPONENTS = [
   ['site', 'Theme button', '.theme', 'Shows a moon in light mode and a sun in dark mode. Try it: it switches the previews below.'],
-  ['page', 'Header bar', '.cs-bar', 'Stays at the top while you scroll. Holds the project name and close.', (el) => { el.style.setProperty('--bp', 1); el.querySelector('.cs-tip')?.remove(); }],
+  ['page', 'Header bar', '.cs-bar', 'Stays at the top while you scroll. Holds the project name and close. The view switch is only in the copies, like MacroActive 2.', (el) => { el.style.setProperty('--bp', 1); el.querySelector('.cs-tip')?.remove(); }],
   ['page', 'Contents menu', '.cs-toc', 'Side menu on wide screens. An open feature also lists its sections.', (el) => {
     const links = [...el.querySelectorAll('a')], parent = el.querySelector('li[data-parent]')?.dataset.parent;
     el.querySelectorAll('li[data-parent]').forEach((li) => { li.hidden = li.dataset.parent !== parent; });
@@ -596,7 +596,7 @@ function mountComponent([group, name, selector, note, tweak], doc, css) {
 }
 async function loadComponents() {
   const frame = document.createElement('iframe');
-  frame.src = '/#macroactive'; frame.tabIndex = -1; frame.setAttribute('aria-hidden', 'true');
+  frame.src = '/#macroactive2'; frame.tabIndex = -1; frame.setAttribute('aria-hidden', 'true');
   frame.style.cssText = 'position:fixed;left:-9999px;top:0;width:1280px;height:800px;border:0;visibility:hidden';
   document.body.append(frame);
   let made = [];
