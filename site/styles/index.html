@@ -536,6 +536,7 @@ const COMPONENTS = [
   ['intro', 'Tags', '.facts dd:has(.tag)', 'Grey category tags.', (el) => { const d = document.createElement('div'); d.className = 'cs-tags'; d.append(...el.childNodes); return d; }],
   ['intro', 'Video player', '.cs-media', 'Click or tap the video on the site to show these controls. They’re only a picture here.', (el) => { el.classList.add('vc-on', 'vc-playing'); el.inert = true; el.querySelectorAll('canvas').forEach((c) => c.remove()); }],
   ['writeup', 'Expandable feature', '.st-feature', 'Click the title to open or close it.', (el) => { el.querySelectorAll('.st-sub').forEach((x) => x.remove()); }],
+  ['writeup', 'Design challenge', '.st-sub.st-story', 'The full section: label, statement and four challenge cards. Its parts are shown on their own below.'],
   ['writeup', 'Section label and statement', '.st-story', 'A small label with a line, then one big sentence.', (el) => { el.querySelector('.st-points')?.remove(); }],
   ['writeup', 'Challenge cards', '.st-points', 'Two columns, or one on phones.'],
   ['writeup', 'Feature row', '.feat', 'Image on the left, text level with its bottom edge. Stacks on phones.'],
@@ -549,7 +550,7 @@ const PREVIEW_CSS = `:host{display:block;color:#121212;font:400 16px/1.5 var(--f
 .cs-bar{position:relative;margin:0;padding:0}.cs-bar::before{display:none}
 .cs-toc{display:block;position:static;padding:0;max-width:240px}
 .cs-head,.cs-body{padding:0}
-.cs-body .st,.facts,.cs-tags,.st-sub,.st-points,.st-stats,.feat{margin:0!important}
+.cs-body .st,.facts,.cs-tags,.st-sub,.st>.st-points,.st-stats,.feat{margin:0!important}
 .feat{padding:0}.st-fb>div>:last-child{margin-bottom:0}.st-tog{padding-top:0}.st-feature:not(.open) .st-tog{padding-bottom:0}`;
 
 function mountComponent([group, name, selector, note, tweak], doc, css) {
