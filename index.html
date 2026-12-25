@@ -870,7 +870,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
   // Edit the copy below. Fields left as null show as "Add …" on the page.
   // intro: optional label for the first sidebar link (defaults to 'Intro')
   // overview: two or three sentences shown first under the video
-  // did: what you did on the project, a few words each, listed under the role in My Role
+  // did: what you did on the project, a few words each, listed in My Role, after the job title if role is set
   // timeline: when you worked on it, e.g. '2021 – 2024' or '4 weeks' (default: year)
   // hero / heroPoster: optional video and poster at the top of the case study (default: the home card's slug.mp4 and poster)
   // head: optional header for one case study inside a project: title, line (hl = word shown in blue) and tags, in place of the facts row
@@ -1101,7 +1101,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
   const projects = [
     {slug:'macroactive', name:'MacroActive', year:'2024', line:'End-to-end solution for any fitness business', tags:['Health & Fitness','SAAS'], poster:'macroactive.jpg', story:MACROACTIVE_FEATURES,
       overview:'MacroActive gives fitness businesses one place to run their coaching. Coaches manage training, nutrition and community for their members, who follow it all on their phone, the web or their watch. I designed features across the product, from subscriptions and period tracking to a workout app for the watch.',
-      role:'Senior Product Designer', did:['User research','Feature design','Subscription flow redesign','Web app redesign','Design system'], timeline:'2021 – 2024', platform:'Mobile, Web, Watch', visuals:['macroactive-current-signup.mp4']},
+      did:['Product design','User research','Interaction design'], timeline:'2021 – 2024', platform:'Mobile, Web, Watch', visuals:['macroactive-current-signup.mp4']},
     {slug:'eventbook', name:'EventBook', year:'2025', line:'Schedule, plan and execute events with AI', tags:['AI','0-to-1'], poster:'eventbook.webp', story:PLACEHOLDER, role:'Design Lead', did:['Product design from the ground up','AI-powered workflows','Event manager and vendor tools'], timeline:'4 weeks', platform:'Web, Mobile', visuals:['eventbook-cs.mp4']},
     {slug:'fitzky', name:'Fitzky', year:'2026', line:'Single membership for fitness, shopping & event booking', tags:['Health & Fitness','eCommerce'], poster:'fitzky.webp', story:PLACEHOLDER, role:'Senior Product Designer', platform:'Web, Mobile', visuals:['fitzky-cs.mp4']},
     {slug:'dome', name:'Dome', year:'2025', line:'Real estate investing, reimagined', tags:['Real Estate','0-to-1'], poster:'dome.webp', story:PLACEHOLDER, role:'Senior Product Designer', platform:'Web, iOS', visuals:['dome-cs.mp4']},
