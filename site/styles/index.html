@@ -173,10 +173,9 @@ mark{background:var(--highlight);color:inherit;padding:0 .08em;border-radius:2px
       <li><a class="l1" href="#fonts">Fonts <span>2</span></a></li>
       <li><a class="l1" href="#text">Text styles <span id="nText"></span></a>
         <ol>
-          <li><a class="l2" href="#t-display">Display</a></li>
+          <li><a class="l2" href="#t-display">Titles</a></li>
           <li><a class="l2" href="#t-heading">Headings</a></li>
-          <li><a class="l2" href="#t-body">Body</a></li>
-          <li><a class="l2" href="#t-ui">Interface</a></li>
+          <li><a class="l2" href="#t-body">Text</a></li>
         </ol></li>
     </ol>
   </nav>
@@ -228,7 +227,6 @@ mark{background:var(--highlight);color:inherit;padding:0 .08em;border-radius:2px
     <div data-text="display" id="t-display"></div>
     <div data-text="heading" id="t-heading"></div>
     <div data-text="body" id="t-body"></div>
-    <div data-text="ui" id="t-ui"></div>
   </section>
 </main>
 
@@ -337,8 +335,8 @@ document.getElementById('nColours').textContent = COLOURS.length;
 
 // ---------- text styles (from index.html's CSS) ----------
 // [group, name, css font, letter-spacing, extra css, selector, where used, sample]
-const FAMILY = { display: 'var(--font-display)', heading: 'var(--font-sans)', body: 'var(--font-sans)', ui: 'var(--font-sans)' };
-const GROUP_NAMES = { display: 'Display · Faculty Glyphic', heading: 'Headings · System UI', body: 'Body · System UI', ui: 'Interface · System UI' };
+const FAMILY = { display: 'var(--font-display)', heading: 'var(--font-sans)', body: 'var(--font-sans)' };
+const GROUP_NAMES = { display: 'Titles · Faculty Glyphic', heading: 'Headings · System UI', body: 'Text · System UI' };
 const REPO = 'sithumlahiru/portfolio';
 const TOKEN_KEY = 'seo-console-token';   // shared with /site/seo
 const LIVE = { staging: 'the staging site', main: 'sithum.design' };
