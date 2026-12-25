@@ -459,10 +459,6 @@ if(document.documentElement.classList.contains('sp')){
 .mock-btn{width:100%;margin-top:8px;padding:9px 0;border-radius:999px;background:#FDB913;color:#fff;font:700 11px/1 var(--font-sans)}
 .cs-main .feat-b h3{margin:0 0 var(--s3);font:var(--t-subhead-w) var(--t-subhead-s)/var(--t-subhead-l) var(--font-sans);letter-spacing:var(--t-subhead-t);color:var(--t-subhead-c,var(--text-muted))}
 .feat-b p:last-child{margin-bottom:0}
-.states{list-style:none;display:grid;gap:var(--s2);margin:0 0 1em;padding:0}
-.states li{display:grid;gap:2px;padding:var(--s3) var(--s5);border-radius:var(--r-md);background:#f4f4f4;border-left:3px solid #cfcfcf}
-.states strong{font:var(--t-card-w) var(--t-card-s)/var(--t-card-l) var(--font-sans);color:var(--t-card-c,var(--text-muted));letter-spacing:var(--t-card-t)}
-.states span{font:var(--t-small-w) var(--t-small-s)/var(--t-small-l) var(--font-sans);color:var(--t-small-c,var(--text-secondary));letter-spacing:var(--t-small-t)}
 /* Story sections: small label, big statement, supporting text, two images */
 .cs-body .st-feature{margin:0}
 .cs-main .st-feature>h2.st-fh{margin:0;font:inherit;letter-spacing:0}
@@ -852,12 +848,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
           <figure class="feat-shot"><img src="media/pt-popup.jpg" alt="Pop-up announcing period predictions on the dashboard" loading="lazy" decoding="async"><img src="media/pt-dashboard-widget.jpg" alt="Dashboard with the Period Tracker widget in its first-time state" loading="lazy" decoding="async"></figure>
           <div class="feat-b">
             <h3>Contextual Dashboard Integration</h3>
-            <p>The Period Tracker extends beyond its dedicated calendar through an integrated dashboard widget. Rather than displaying the same information to everyone, the widget adapts to different tracking scenarios:</p>
-            <ul class="states">
-              <li><strong>First-time users</strong><span>An entry point into the tracking experience.</span></li>
-              <li><strong>Limited tracking history</strong><span>An appropriate state when there isn't enough information to provide predictions.</span></li>
-              <li><strong>Upcoming period</strong><span>Relevant predicted-period information for users with sufficient tracking history.</span></li>
-            </ul>
+            <p>The Period Tracker extends beyond its dedicated calendar through an integrated dashboard widget. Rather than displaying the same information to everyone, the widget adapts to different tracking scenarios.</p>
             <p>This state-based approach keeps dashboard information relevant to the user's progress and avoids presenting predictions when there isn't enough tracking information.</p>
           </div>
         </div>
