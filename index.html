@@ -389,12 +389,10 @@ if(document.documentElement.classList.contains('sp')){
 @keyframes csFade{from{opacity:0}to{opacity:1}}
 @keyframes csMain{from{opacity:0;transform:translate3d(0,28px,0)}to{opacity:1;transform:none}}
 .cs-head{padding:clamp(28px,3.5vw,52px) 0 clamp(32px,4vw,48px)}
-/* the project name sits small on top (Subheading style, secondary text colour); the sentence under it is the page's H1, in the same style as the home headline */
-.cs-name{margin:0;font:var(--t-subhead-w) var(--t-subhead-s)/var(--t-subhead-l) var(--font-sans);letter-spacing:var(--t-subhead-t);color:var(--text-secondary)}
-.cs-line{margin:var(--s5) 0 0;font:var(--t-display-w) var(--t-display-s)/var(--t-display-l) var(--font-display);letter-spacing:var(--t-display-t);text-wrap:wrap;color:var(--t-display-c,var(--text-muted))}
-/* one line on wider screens: a long sentence shrinks just enough to fit (--em = its natural width in ems, set by fitTitle); phones wrap */
-.cs-head{container-type:inline-size}
-@media(min-width:761px){.cs-line{white-space:nowrap;font-size:min(var(--t-display-s),calc(100cqw / var(--em,1)))}}
+/* the project name sits small on top (Card title style, secondary text colour); the sentence under it is the page's H1, in the same style as the home headline */
+.cs-name{margin:0;font:var(--t-card-w) var(--t-card-s)/var(--t-card-l) var(--font-sans);letter-spacing:var(--t-card-t);color:var(--text-secondary)}
+.cs-line{margin:var(--s5) 0 0;font:var(--t-display-w) var(--t-display-s)/var(--t-display-l) var(--font-display);letter-spacing:var(--t-display-t);text-wrap:balance;color:var(--t-display-c,var(--text-muted))}
+@media(min-width:761px){.cs-line{max-width:60%}}   /* phones use the full width */
 .cs-hl{color:var(--accent)}
 .cs-tags{display:flex;flex-wrap:wrap;gap:var(--s1);margin:clamp(24px,3vw,40px) 0 0}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s5);margin:clamp(24px,3vw,40px) 0 0;padding:0}
@@ -1036,15 +1034,6 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
     buildToc(p);
   }
 
-  // heading: note how wide the sentence is on one line, in ems, so CSS can keep it on one line at any width
-  function fitTitle(){
-    const h = sheet.querySelector('.cs-line'); if(!h) return;
-    h.style.cssText = 'display:inline-block;white-space:nowrap;font-size:100px';
-    const w = h.offsetWidth; h.style.cssText = '';
-    if(w) h.style.setProperty('--em', (w/100*1.01).toFixed(3));
-  }
-  if(document.fonts) document.fonts.ready.then(()=>{ if(!cs.hidden) fitTitle(); });
-
   // minimal player on the main video. The host serves videos without byte ranges, so browsers can't seek in them;
   // the first time the controls open, the whole clip is loaded into memory and swapped in, and seeking works from there
   const clips = new Map();
@@ -1209,7 +1198,6 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
     }
     cs.scrollTop = 0;
     maskLines([sheet.querySelector('.cs-toc-h'), ...sheet.querySelectorAll('.cs-toc li.l2 a')], .12, .05);
-    fitTitle();
     maskLines([...sheet.querySelectorAll('.cs-name,.cs-line')], .3);
     placeThumb();                                           // needs layout, so only once the sheet is showing
     showTip();
