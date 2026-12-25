@@ -223,21 +223,29 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
 </header>
 
 <style>
-/* hero: badge above a two-tone headline, button two thirds across on the headline's last line */
+/* hero: badge above a two-tone headline, button at the right edge on the headline's last line */
 .hero{display:grid;grid-template-columns:minmax(0,67fr) minmax(0,33fr);align-items:end;padding-top:clamp(48px,6vw,112px);padding-bottom:clamp(64px,9vw,168px)}
 .hero-badge{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:6px;margin:0 0 clamp(16px,1.6vw,28px);padding:5px 12px 5px 8px;border-radius:999px;background:#f7f7f7;font:400 var(--t-label-s)/var(--t-label-l) var(--font-sans);letter-spacing:var(--t-label-t)}
 .hero-badge svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .hero h1{margin:0;font:400 var(--t-hero-s)/var(--t-hero-l) var(--font-display);letter-spacing:var(--t-hero-t);text-wrap:balance}
 .hero h1 span{color:var(--text-muted)}
-.hero-cta{justify-self:start;padding:12px 20px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font:500 var(--t-btn-s)/var(--t-btn-l) var(--font-sans);letter-spacing:var(--t-btn-t);white-space:nowrap;transition:background .15s}
+.hero-cta{justify-self:end;padding:12px 20px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font:500 var(--t-btn-s)/var(--t-btn-l) var(--font-sans);letter-spacing:var(--t-btn-t);white-space:nowrap;transition:background .15s}
 .hero-cta:hover{background:#333}
-@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr)}.hero-cta{margin-top:28px}}
+/* button labels: on hover a band of slashes sweeps across the text, and back again on leave. Both layers are masked by the same moving band */
+.sl{position:relative;display:inline-block;white-space:nowrap}
+.sl>span,.sl::after{-webkit-mask-size:500% 100%;mask-size:500% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:78% 0;mask-position:78% 0;transition:-webkit-mask-position .9s cubic-bezier(.4,0,.3,1),mask-position .9s cubic-bezier(.4,0,.3,1)}
+.sl>span{display:block;-webkit-mask-image:linear-gradient(90deg,#000 38%,transparent 42%,transparent 58%,#000 62%);mask-image:linear-gradient(90deg,#000 38%,transparent 42%,transparent 58%,#000 62%)}
+.sl::after{content:"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\";content:"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\" / "";position:absolute;inset:0;margin:0 auto;width:100%;width:round(down,100%,.278em);overflow:hidden;letter-spacing:0;pointer-events:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent 38%,#000 42%,#000 58%,transparent 62%);mask-image:linear-gradient(90deg,transparent 38%,#000 42%,#000 58%,transparent 62%)}
+@media(hover:hover) and (pointer:fine){:is(a,button):hover>.sl>span,:is(a,button):hover>.sl::after{-webkit-mask-position:22% 0;mask-position:22% 0}}
+:is(a,button):focus-visible>.sl>span,:is(a,button):focus-visible>.sl::after{-webkit-mask-position:22% 0;mask-position:22% 0}
+@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr)}.hero-cta{justify-self:start;margin-top:28px}}
 </style>
 <main id="top">
 <section class="wrap hero">
   <p class="hero-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.2s4.8-4 4.8-7.5a4.8 4.8 0 0 0-9.6 0C3.2 10.2 8 14.2 8 14.2Z"/><circle cx="8" cy="6.7" r="1.7"/></svg>Product Designer based in New Zealand</p>
   <h1>Sithum. <span>Product designer crafting thoughtful and creative solutions from 0 to 1.</span></h1>
-  <a class="hero-cta" href="mailto:sithumlahiru.ux@gmail.com?subject=Project%20enquiry">Discuss your project</a>
+  <a class="hero-cta" href="mailto:sithumlahiru.ux@gmail.com?subject=Project%20enquiry"><span class="sl"><span>Discuss your project</span></span></a>
 </section>
 
 <style>
@@ -985,8 +993,8 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
       <div class="cs-bar">
         <span class="cs-bar-title" aria-hidden="true">${esc(p.head ? p.head.title : p.name)}</span>
         <div class="cs-bar-r">
-        <div class="cs-tabs-wrap"><div class="cs-tabs" role="group" aria-label="View"><button type="button" data-view="deep" aria-pressed="true" data-kbd="W" data-kbd-label="Walkthrough"><svg class="vi" width="18" height="18" viewBox="-0.5 -0.5 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 6.125V12.5m0 -6.375c0 -1.065 0.066875 -2.24 -1.02375 -2.795625C6.075 3.125 5.55 3.125 4.5 3.125H2.875C2.1025 3.125 1.875 3.398125 1.875 4.125v5.5c0 0.355 -0.0225 0.746875 0.34125 0.931875 0.13375 0.068125 0.308125 0.068125 0.6575 0.068125h1.770625c1.485625 0 2.0375 0.6475 2.855625 1.875m0 -6.375c0 -1.065 -0.0675 -2.24 1.02375 -2.795625C8.924375 3.125 9.45 3.125 10.5 3.125h1.625c0.771875 0 1 0.2725 1 1v5.5c0 0.354375 0.021875 0.746875 -0.34125 0.931875 -0.133125 0.068125 -0.308125 0.068125 -0.6575 0.068125h-1.770625c-1.485625 0 -2.0375 0.6475 -2.855625 1.875"/></svg><span class="vl">Walkthrough</span></button><button type="button" data-view="visuals" aria-pressed="false" data-kbd="S" data-kbd-label="Showcase"><svg class="vi" width="18" height="18" viewBox="-0.5 -0.5 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.0625 5a1.25 1.25 0 1 0 2.5 0 1.25 1.25 0 0 0 -2.5 0m9.016875 1.24375c-4.13125 -0.5675 -7.69375 2.5 -7.454375 6.56875"/><path d="M1.875 8.16625c1.7375 -0.240625 3.296875 0.59875 4.14 1.9375"/><path d="M1.875 5.875c0 -1.4 0 -2.1 0.2725 -2.635a2.5 2.5 0 0 1 1.0925 -1.0925C3.775 1.875 4.475 1.875 5.875 1.875h3.25c1.4 0 2.1 0 2.635 0.2725a2.5 2.5 0 0 1 1.0925 1.0925C13.125 3.775 13.125 4.475 13.125 5.875v3.25c0 1.4 0 2.1 -0.2725 2.635a2.5 2.5 0 0 1 -1.0925 1.0925C11.225 13.125 10.525 13.125 9.125 13.125H5.875c-1.4 0 -2.1 0 -2.635 -0.2725a2.5 2.5 0 0 1 -1.0925 -1.0925C1.875 11.225 1.875 10.525 1.875 9.125z"/></svg><span class="vl">Showcase</span></button></div>
-        ${tipSeen?'':`<div class="cs-tip" role="note"><p><strong>Two ways to view</strong>Walkthrough takes you through the thinking. Showcase shows only the images and videos.</p><button type="button" data-tip-ok>Got it</button></div>`}</div>
+        <div class="cs-tabs-wrap"><div class="cs-tabs" role="group" aria-label="View"><button type="button" data-view="deep" aria-pressed="true" data-kbd="W" data-kbd-label="Walkthrough"><svg class="vi" width="18" height="18" viewBox="-0.5 -0.5 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 6.125V12.5m0 -6.375c0 -1.065 0.066875 -2.24 -1.02375 -2.795625C6.075 3.125 5.55 3.125 4.5 3.125H2.875C2.1025 3.125 1.875 3.398125 1.875 4.125v5.5c0 0.355 -0.0225 0.746875 0.34125 0.931875 0.13375 0.068125 0.308125 0.068125 0.6575 0.068125h1.770625c1.485625 0 2.0375 0.6475 2.855625 1.875m0 -6.375c0 -1.065 -0.0675 -2.24 1.02375 -2.795625C8.924375 3.125 9.45 3.125 10.5 3.125h1.625c0.771875 0 1 0.2725 1 1v5.5c0 0.354375 0.021875 0.746875 -0.34125 0.931875 -0.133125 0.068125 -0.308125 0.068125 -0.6575 0.068125h-1.770625c-1.485625 0 -2.0375 0.6475 -2.855625 1.875"/></svg><span class="vl sl"><span>Walkthrough</span></span></button><button type="button" data-view="visuals" aria-pressed="false" data-kbd="S" data-kbd-label="Showcase"><svg class="vi" width="18" height="18" viewBox="-0.5 -0.5 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.0625 5a1.25 1.25 0 1 0 2.5 0 1.25 1.25 0 0 0 -2.5 0m9.016875 1.24375c-4.13125 -0.5675 -7.69375 2.5 -7.454375 6.56875"/><path d="M1.875 8.16625c1.7375 -0.240625 3.296875 0.59875 4.14 1.9375"/><path d="M1.875 5.875c0 -1.4 0 -2.1 0.2725 -2.635a2.5 2.5 0 0 1 1.0925 -1.0925C3.775 1.875 4.475 1.875 5.875 1.875h3.25c1.4 0 2.1 0 2.635 0.2725a2.5 2.5 0 0 1 1.0925 1.0925C13.125 3.775 13.125 4.475 13.125 5.875v3.25c0 1.4 0 2.1 -0.2725 2.635a2.5 2.5 0 0 1 -1.0925 1.0925C11.225 13.125 10.525 13.125 9.125 13.125H5.875c-1.4 0 -2.1 0 -2.635 -0.2725a2.5 2.5 0 0 1 -1.0925 -1.0925C1.875 11.225 1.875 10.525 1.875 9.125z"/></svg><span class="vl sl"><span>Showcase</span></span></button></div>
+        ${tipSeen?'':`<div class="cs-tip" role="note"><p><strong>Two ways to view</strong>Walkthrough takes you through the thinking. Showcase shows only the images and videos.</p><button type="button" data-tip-ok><span class="sl"><span>Got it</span></span></button></div>`}</div>
         <button class="cs-close" type="button" data-close aria-label="Close case study" data-kbd="Esc" data-kbd-label="Close"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></button>
         </div>
       </div>
@@ -1012,7 +1020,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
           <svg class="nda-i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
           <h2 id="nda-h">This project is under an NDA</h2>
           <p>The full case study can't be shared publicly. Get in touch and I'm happy to walk you through the work, the process and the outcomes.</p>
-          <a class="nda-cta" href="mailto:sithumlahiru.ux@gmail.com?subject=Case%20study%20walkthrough">Get in touch</a>
+          <a class="nda-cta" href="mailto:sithumlahiru.ux@gmail.com?subject=Case%20study%20walkthrough"><span class="sl"><span>Get in touch</span></span></a>
         </section>`}
       </div>
       <div class="cs-gallery">${p.visuals.map(f=>/\.(mp4|webm|mov)$/i.test(f)
