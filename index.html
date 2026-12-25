@@ -555,6 +555,7 @@ html:not(.dark) .theme .sun,html.dark .theme .moon{display:none}
 .st-sub{margin-top:clamp(48px,6vw,84px)}
 @media(max-width:760px){.st-sub+.st-sub{margin-top:80px}}   /* phones: more room between Goal, Research, Solution and Outcomes */
 .cs-main .st-eye{margin:0 0 16px;font:var(--t-label-w) var(--t-label-s)/var(--t-label-l) var(--font-sans);letter-spacing:var(--t-label-t);color:var(--accent)}
+html.dark .cs-main .st-eye{color:#5f87ec}   /* the dark accent is only 4.15:1 on the page, too low for small text; this is 5.5:1 */
 .st-story .st-eye{margin-bottom:var(--s5);padding-bottom:16px;border-bottom:1px solid var(--surface-subtle)}   /* same line as the one above the Solution rows */
 .st-story p.st-statement{margin:0 0 var(--s3);max-width:44ch;font:var(--t-heading-w) var(--t-heading-s)/var(--t-heading-l) var(--font-sans);letter-spacing:var(--t-heading-t);color:var(--t-heading-c,var(--text-muted));text-wrap:balance}
 .st-story p{max-width:56ch}
