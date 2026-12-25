@@ -473,7 +473,7 @@ if(document.documentElement.classList.contains('sp')){
 .st-fb>div>:last-child{margin-bottom:clamp(48px,6vw,80px)}
 .st-fb>div>.st-feature-media{margin-top:4px}
 .st-feature-media{border-radius:var(--r-md);overflow:hidden;aspect-ratio:16/9;background:var(--surface-subtle)}
-.st-feature-media video{width:100%;height:100%;object-fit:cover;display:block}
+.st-feature-media :is(video,img){width:100%;height:100%;object-fit:cover;display:block}
 .st-mock-banner{display:flex;justify-content:center;gap:4%;background:#f2f2f2}
 .st-mock-banner .mock-phone{width:26%;margin-top:6%}
 @media(max-width:700px){.st-mock-banner .mock-phone{width:48%}.st-mock-banner .mock-phone:not(:nth-child(2)){display:none}}
@@ -784,178 +784,160 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
   // visuals: images/videos in media/ shown in both views (Visuals view shows only these), e.g. visuals:['macroactive-01.webp','macroactive-02.mp4']
   const D = 'Draft placeholder — replace with your case study.';
 
-  // Full write-up for the Period Tracker case study (shown in place of the NDA note).
-  // Each <section class="st"> gets a sidebar link from its <h2>.
-  // MacroActive write-up: one chapter per feature (each .st h2 becomes a sidebar link)
+  // MacroActive write-up: one chapter per feature. Every chapter goes through chapter(), so they all share one layout:
+  // banner · Design Challenge (statement + 4 points) · Feature Breakdown (rows) · Outcomes (statement + 4 numbers).
+  // To add a feature, add another chapter({...}) to MACROACTIVE_FEATURES; the sidebar links are built from it.
+  const shot = (src, alt) => `<img src="media/${src}" alt="${alt}" loading="lazy" decoding="async">`;
+  const phone = html => `<div class="mock-phone" aria-hidden="true"><div class="mock-top"></div><div class="mock-sheet">${html}</div></div>`;
+  const chapter = f => `
+      <section class="st st-feature" id="cs-${f.id}" tabindex="-1">
+        <h2 class="st-fh"><button type="button" class="st-tog" aria-expanded="false" aria-controls="cs-${f.id}-b"><span class="st-ft">${f.name}</span><svg class="chev" width="20" height="20" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
+        <div class="st-fb" id="cs-${f.id}-b"><div>
+        ${f.banner}
+      <div class="st-sub st-story">
+        <h3 class="st-eye">Design Challenge</h3>
+        <p class="st-statement">${f.challenge}</p>
+        <div class="st-points">${f.points.map(([h,p])=>`<div><h4>${h}</h4><p>${p}</p></div>`).join('')}</div>
+      </div>
+      <div class="st-sub">
+        <h3 class="st-eye">Feature Breakdown</h3>
+        ${f.rows.map(r=>`<div class="feat">
+          <figure class="feat-shot"${r.label ? ` aria-label="${r.label}"` : ''}>${r.shot}</figure>
+          <div class="feat-b"><h3>${r.title}</h3>${r.text.map(t=>`<p>${t}</p>`).join('')}</div>
+        </div>`).join('')}
+      </div>
+      <div class="st-sub st-story">
+        <h3 class="st-eye">Outcomes</h3>
+        <p class="st-statement">${f.outcome}</p>
+        <div class="st-stats">${f.stats.map(([n,h,p])=>`<div><b>${n}</b><h4>${h}</h4><p>${p}</p></div>`).join('')}</div>
+      </div>
+        </div></div>
+      </section>`;
+
+  // Step Tracker's illustrated screens, used in its banner and its rows
+  const STEP = {
+    goal: phone(`<span class="mock-x">&times;</span><b class="mock-h">Set your daily goal</b><span class="mock-p">Pick a step target that fits your routine.</span><span class="mock-big">8,000<small>steps</small></span><span class="mock-row"><span>Suggested for you</span><span>&rsaquo;</span></span><span class="mock-btn">Save goal</span>`),
+    today: phone(`<b class="mock-h">Today</b><span class="mock-ring" style="--v:.78"><b>6,240</b><small>of 8,000</small></span><span class="mock-row"><span>4.6 km</span><span>312 kcal</span></span>`),
+    week: phone(`<b class="mock-h">This week</b><span class="mock-p">Avg 7,420 steps a day</span><span class="mock-bars"><i style="--h:.62"></i><i style="--h:.9"></i><i style="--h:.48"></i><i style="--h:1"></i><i style="--h:.74"></i><i style="--h:.55"></i><i class="on" style="--h:.78"></i></span><span class="mock-days"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></span>`)
+  };
+  // Stand-ins for Community Feed and Paired Meal Plans: Period Tracker screenshots and empty outcome numbers.
+  // Replace with the real screens and results before these go to the live site.
+  const STANDIN = {
+    banner: `<div class="st-feature-media">${shot('period-tracker.jpg','Placeholder image')}</div>`,
+    shots: ['pt-length.jpg','pt-calendar.jpg','pt-dashboard-widget.jpg','pt-popup.jpg'].map(f=>shot(f,'Placeholder screenshot')),
+    stats: Array(4).fill(['00','Outcome to add','Say what this number shows.'])
+  };
+
   const MACROACTIVE_FEATURES = {
-    body: `
-      <section class="st st-feature" id="cs-period-tracker" tabindex="-1">
-        <h2 class="st-fh"><button type="button" class="st-tog" aria-expanded="false" aria-controls="cs-period-tracker-b"><span class="st-ft">Period Tracker</span><svg class="chev" width="20" height="20" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
-        <div class="st-fb" id="cs-period-tracker-b"><div>
-        <div class="st-feature-media"><video autoplay muted loop playsinline preload="metadata" poster="media/period-tracker.jpg" aria-label="Period Tracker preview"><source src="media/period-tracker.mp4" type="video/mp4"></video></div>
-
-      <div class="st-sub st-story">
-        <h3 class="st-eye">Design Challenge</h3>
-        <p class="st-statement">Period tracking had to feel native in an app built for workouts and meals.</p>
-        <div class="st-points">
-          <div><h4>Simplifying cycle setup</h4><p>Making the initial configuration process clear without overwhelming users with too much information.</p></div>
-          <div><h4>Supporting changing information</h4><p>Allowing users to record, edit and manage cycle dates as their tracking information changes.</p></div>
-          <div><h4>Handling different tracking scenarios</h4><p>Designing appropriate experiences for users with limited history as well as those with available predictions.</p></div>
-          <div><h4>Integrating the experience</h4><p>Making cycle information accessible through the dashboard without separating it from the wider MacroActive experience.</p></div>
-        </div>
-      </div>
-
-      <div class="st-sub">
-        <h3 class="st-eye">Feature Breakdown</h3>
-        <div class="feat">
-          <figure class="feat-shot"><img src="media/pt-length.jpg" alt="Setup step asking how long a period lasts on average" loading="lazy" decoding="async"></figure>
-          <div class="feat-b">
-            <h3>Personalised Cycle Setup</h3>
-            <p>The experience begins with a guided onboarding process that helps users configure their cycle information. Users can enter their average cycle length, period duration, and the date of their last period.</p>
-            <p>The step-by-step approach keeps the initial setup focused and establishes the information needed for cycle tracking and predictions. Users can also revisit and update their details when needed.</p>
-          </div>
-        </div>
-        <div class="feat">
-          <figure class="feat-shot"><img src="media/pt-calendar.jpg" alt="Calendar with the dates of the most recent period selected" loading="lazy" decoding="async"></figure>
-          <div class="feat-b">
-            <h3>Interactive Cycle Calendar</h3>
-            <p>The calendar acts as the central interaction point for cycle tracking, bringing historical records, predicted dates and period management into one interface.</p>
-            <p>Logged and predicted dates are presented visually, helping users understand their tracking history and anticipate upcoming periods. Date selection and editing interactions also allow users to record new periods or correct existing information.</p>
-          </div>
-        </div>
-        <div class="feat">
-          <figure class="feat-shot" aria-label="Illustration of a period logged confirmation screen">
-            <div class="mock-phone" aria-hidden="true">
-              <div class="mock-top"></div>
-              <div class="mock-sheet">
-                <span class="mock-x">&times;</span>
-                <span class="mock-check"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                <b class="mock-h">Period Logged!</b>
-                <span class="mock-d">16 – 19 October 2022</span>
-                <span class="mock-p">Your cycle predictions have been updated.</span>
-                <span class="mock-row"><span>Edit dates</span><span>&rsaquo;</span></span>
-                <span class="mock-btn">Done</span>
-              </div>
-            </div>
-          </figure>
-          <div class="feat-b">
-            <h3>Period Logging &amp; Management</h3>
-            <p>Users can record their periods and make changes to existing entries through dedicated logging and editing flows.</p>
-            <p>Confirmation, saving and success states provide feedback throughout these interactions, helping users understand when information is being updated and when changes have been completed.</p>
-          </div>
-        </div>
-        <div class="feat">
-          <figure class="feat-shot"><img src="media/pt-popup.jpg" alt="Pop-up announcing period predictions on the dashboard" loading="lazy" decoding="async"><img src="media/pt-dashboard-widget.jpg" alt="Dashboard with the Period Tracker widget in its first-time state" loading="lazy" decoding="async"></figure>
-          <div class="feat-b">
-            <h3>Contextual Dashboard Integration</h3>
-            <p>The Period Tracker extends beyond its dedicated calendar through an integrated dashboard widget. Rather than displaying the same information to everyone, the widget adapts to different tracking scenarios.</p>
-            <p>This state-based approach keeps dashboard information relevant to the user's progress and avoids presenting predictions when there isn't enough tracking information.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="st-sub st-story">
-        <h3 class="st-eye">Outcomes</h3>
-        <p class="st-statement">MacroActive grew from fitness and nutrition into wellness.</p>
-        <div class="st-stats">
-          <div><b>1</b><h4>New wellness capability</h4><p>Cycle tracking added to MacroActive alongside fitness and nutrition.</p></div>
-          <div><b>4</b><h4>Connected flows</h4><p>Setup, calendar, logging and dashboard, working as one feature.</p></div>
-          <div><b>3</b><h4>Adaptive widget states</h4><p>First-time, limited history and upcoming period.</p></div>
-          <div><b>24/7</b><h4>Editable cycle data</h4><p>Users can review, record and correct their cycle information.</p></div>
-        </div>
-      </div>
-        </div></div>
-      </section>
-
-      <section class="st st-feature" id="cs-step-tracker" tabindex="-1">
-        <h2 class="st-fh"><button type="button" class="st-tog" aria-expanded="false" aria-controls="cs-step-tracker-b"><span class="st-ft">Step Tracker</span><svg class="chev" width="20" height="20" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
-        <div class="st-fb" id="cs-step-tracker-b"><div>
-        <div class="st-feature-media st-mock-banner" aria-label="Illustration of Step Tracker screens"><div class="mock-phone" aria-hidden="true"><div class="mock-top"></div><div class="mock-sheet">
-                <span class="mock-x">&times;</span>
-                <b class="mock-h">Set your daily goal</b>
-                <span class="mock-p">Pick a step target that fits your routine.</span>
-                <span class="mock-big">8,000<small>steps</small></span>
-                <span class="mock-row"><span>Suggested for you</span><span>&rsaquo;</span></span>
-                <span class="mock-btn">Save goal</span>
-              </div></div><div class="mock-phone" aria-hidden="true"><div class="mock-top"></div><div class="mock-sheet">
-                <b class="mock-h">Today</b>
-                <span class="mock-ring" style="--v:.78"><b>6,240</b><small>of 8,000</small></span>
-                <span class="mock-row"><span>4.6 km</span><span>312 kcal</span></span>
-              </div></div><div class="mock-phone" aria-hidden="true"><div class="mock-top"></div><div class="mock-sheet">
-                <b class="mock-h">This week</b>
-                <span class="mock-p">Avg 7,420 steps a day</span>
-                <span class="mock-bars"><i style="--h:.62"></i><i style="--h:.9"></i><i style="--h:.48"></i><i style="--h:1"></i><i style="--h:.74"></i><i style="--h:.55"></i><i class="on" style="--h:.78"></i></span>
-                <span class="mock-days"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></span>
-              </div></div></div>
-
-      <div class="st-sub st-story">
-        <h3 class="st-eye">Design Challenge</h3>
-        <p class="st-statement">Steps had to count without asking members to log anything.</p>
-        <p>The tracker needed to sync quietly from the phone or watch, stay motivating on low days, and sit naturally beside workouts and meals.</p>
-        <div class="st-points">
-          <div><h4>Setting a realistic goal</h4><p>Helping members choose a daily target that fits their routine rather than a fixed number.</p></div>
-          <div><h4>Syncing without effort</h4><p>Bringing in steps from connected devices automatically, with clear states when data is missing.</p></div>
-          <div><h4>Keeping progress motivating</h4><p>Showing progress in a way that encourages members on slower days as well as active ones.</p></div>
-          <div><h4>Connecting to the wider app</h4><p>Placing step data alongside workouts and nutrition so activity feels part of one picture.</p></div>
-        </div>
-      </div>
-
-      <div class="st-sub">
-        <h3 class="st-eye">Feature Breakdown</h3>
-        <div class="feat">
-          <figure class="feat-shot" aria-label="Illustration of the daily goal setup screen"><div class="mock-phone" aria-hidden="true"><div class="mock-top"></div><div class="mock-sheet">
-                <span class="mock-x">&times;</span>
-                <b class="mock-h">Set your daily goal</b>
-                <span class="mock-p">Pick a step target that fits your routine.</span>
-                <span class="mock-big">8,000<small>steps</small></span>
-                <span class="mock-row"><span>Suggested for you</span><span>&rsaquo;</span></span>
-                <span class="mock-btn">Save goal</span>
-              </div></div></figure>
-          <div class="feat-b">
-            <h3>Daily Goal Setup</h3>
-            <p>Members start by choosing a daily step goal, with a suggested target based on their activity level.</p>
-            <p>The goal can be changed at any time, so the target keeps pace as members get more active.</p>
-          </div>
-        </div>
-        <div class="feat">
-          <figure class="feat-shot" aria-label="Illustration of today's step progress ring"><div class="mock-phone" aria-hidden="true"><div class="mock-top"></div><div class="mock-sheet">
-                <b class="mock-h">Today</b>
-                <span class="mock-ring" style="--v:.78"><b>6,240</b><small>of 8,000</small></span>
-                <span class="mock-row"><span>4.6 km</span><span>312 kcal</span></span>
-              </div></div></figure>
-          <div class="feat-b">
-            <h3>Live Progress Ring</h3>
-            <p>A progress ring shows today's steps against the goal at a glance, with distance and calories underneath.</p>
-            <p>Steps sync from connected devices in the background, so members never need to log them by hand.</p>
-          </div>
-        </div>
-        <div class="feat">
-          <figure class="feat-shot" aria-label="Illustration of the weekly step history"><div class="mock-phone" aria-hidden="true"><div class="mock-top"></div><div class="mock-sheet">
-                <b class="mock-h">This week</b>
-                <span class="mock-p">Avg 7,420 steps a day</span>
-                <span class="mock-bars"><i style="--h:.62"></i><i style="--h:.9"></i><i style="--h:.48"></i><i style="--h:1"></i><i style="--h:.74"></i><i style="--h:.55"></i><i class="on" style="--h:.78"></i></span>
-                <span class="mock-days"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></span>
-              </div></div></figure>
-          <div class="feat-b">
-            <h3>Weekly History</h3>
-            <p>A weekly view shows daily totals and the average, helping members spot patterns in their activity.</p>
-            <p>Days that hit the goal stand out, giving members a simple sense of consistency over time.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="st-sub st-story">
-        <h3 class="st-eye">Outcomes</h3>
-        <p class="st-statement">Everyday movement became part of every member's progress.</p>
-        <div class="st-stats">
-          <div><b>0</b><h4>Manual logging</h4><p>Steps sync automatically from connected devices.</p></div>
-          <div><b>3</b><h4>Core views</h4><p>Goal setup, today's progress and weekly history.</p></div>
-          <div><b>1</b><h4>Daily goal</h4><p>A personal target members can adjust at any time.</p></div>
-          <div><b>7</b><h4>Day history</h4><p>A weekly view of totals, averages and goals met.</p></div>
-        </div>
-      </div>
-        </div></div>
-      </section>`
+    body: [
+      chapter({
+        id:'period-tracker', name:'Period Tracker',
+        banner:`<div class="st-feature-media"><video autoplay muted loop playsinline preload="metadata" poster="media/period-tracker.jpg" aria-label="Period Tracker preview"><source src="media/period-tracker.mp4" type="video/mp4"></video></div>`,
+        challenge:'Period tracking had to feel native in an app built for workouts and meals.',
+        points:[
+          ['Simplifying cycle setup','Making the initial configuration process clear without overwhelming users with too much information.'],
+          ['Supporting changing information','Allowing users to record, edit and manage cycle dates as their tracking information changes.'],
+          ['Handling different tracking scenarios','Designing appropriate experiences for users with limited history as well as those with available predictions.'],
+          ['Integrating the experience','Making cycle information accessible through the dashboard without separating it from the wider MacroActive experience.']],
+        rows:[
+          {title:'Personalised Cycle Setup', shot:shot('pt-length.jpg','Setup step asking how long a period lasts on average'), text:[
+            'The experience begins with a guided onboarding process that helps users configure their cycle information. Users can enter their average cycle length, period duration, and the date of their last period.',
+            'The step-by-step approach keeps the initial setup focused and establishes the information needed for cycle tracking and predictions. Users can also revisit and update their details when needed.']},
+          {title:'Interactive Cycle Calendar', shot:shot('pt-calendar.jpg','Calendar with the dates of the most recent period selected'), text:[
+            'The calendar acts as the central interaction point for cycle tracking, bringing historical records, predicted dates and period management into one interface.',
+            'Logged and predicted dates are presented visually, helping users understand their tracking history and anticipate upcoming periods. Date selection and editing interactions also allow users to record new periods or correct existing information.']},
+          {title:'Period Logging &amp; Management', label:'Illustration of a period logged confirmation screen',
+            shot:phone(`<span class="mock-x">&times;</span><span class="mock-check"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b class="mock-h">Period Logged!</b><span class="mock-d">16 – 19 October 2022</span><span class="mock-p">Your cycle predictions have been updated.</span><span class="mock-row"><span>Edit dates</span><span>&rsaquo;</span></span><span class="mock-btn">Done</span>`), text:[
+            'Users can record their periods and make changes to existing entries through dedicated logging and editing flows.',
+            'Confirmation, saving and success states provide feedback throughout these interactions, helping users understand when information is being updated and when changes have been completed.']},
+          {title:'Contextual Dashboard Integration', shot:shot('pt-popup.jpg','Pop-up announcing period predictions on the dashboard')+shot('pt-dashboard-widget.jpg','Dashboard with the Period Tracker widget in its first-time state'), text:[
+            'The Period Tracker extends beyond its dedicated calendar through an integrated dashboard widget. Rather than displaying the same information to everyone, the widget adapts to different tracking scenarios.',
+            "This state-based approach keeps dashboard information relevant to the user's progress and avoids presenting predictions when there isn't enough tracking information."]}],
+        outcome:'MacroActive grew from fitness and nutrition into wellness.',
+        stats:[
+          ['1','New wellness capability','Cycle tracking added to MacroActive alongside fitness and nutrition.'],
+          ['4','Connected flows','Setup, calendar, logging and dashboard, working as one feature.'],
+          ['3','Adaptive widget states','First-time, limited history and upcoming period.'],
+          ['24/7','Editable cycle data','Users can review, record and correct their cycle information.']]
+      }),
+      chapter({
+        id:'step-tracker', name:'Step Tracker',
+        banner:`<div class="st-feature-media st-mock-banner" aria-label="Illustration of Step Tracker screens">${STEP.goal}${STEP.today}${STEP.week}</div>`,
+        challenge:'Steps had to count without asking members to log anything.',
+        points:[
+          ['Setting a realistic goal','Helping members choose a daily target that fits their routine rather than a fixed number.'],
+          ['Syncing without effort','Bringing in steps from connected devices automatically, with clear states when data is missing.'],
+          ['Keeping progress motivating','Showing progress in a way that encourages members on slower days as well as active ones.'],
+          ['Connecting to the wider app','Placing step data alongside workouts and nutrition so activity feels part of one picture.']],
+        rows:[
+          {title:'Daily Goal Setup', label:'Illustration of the daily goal setup screen', shot:STEP.goal, text:[
+            'Members start by choosing a daily step goal, with a suggested target based on their activity level.',
+            'The goal can be changed at any time, so the target keeps pace as members get more active.']},
+          {title:'Live Progress Ring', label:"Illustration of today's step progress ring", shot:STEP.today, text:[
+            "A progress ring shows today's steps against the goal at a glance, with distance and calories underneath.",
+            'Steps sync from connected devices in the background, so members never need to log them by hand.']},
+          {title:'Weekly History', label:'Illustration of the weekly step history', shot:STEP.week, text:[
+            'A weekly view shows daily totals and the average, helping members spot patterns in their activity.',
+            'Days that hit the goal stand out, giving members a simple sense of consistency over time.']}],
+        outcome:"Everyday movement became part of every member's progress.",
+        stats:[
+          ['0','Manual logging','Steps sync automatically from connected devices.'],
+          ['3','Core views',"Goal setup, today's progress and weekly history."],
+          ['1','Daily goal','A personal target members can adjust at any time.'],
+          ['7','Day history','A weekly view of totals, averages and goals met.']]
+      }),
+      // draft text and stand-in images from here down
+      chapter({
+        id:'community-feed', name:'Community Feed',
+        banner:STANDIN.banner,
+        challenge:'Members needed a place to share progress without leaving their training app.',
+        points:[
+          ['Making posting easy','Letting members share a win, a photo or a question in a few taps.'],
+          ['Encouraging quieter members','Giving people simple ways to join in without having to write a post.'],
+          ['Keeping conversations safe','Giving coaches the tools to guide discussions and remove anything unsuitable.'],
+          ['Staying close to training','Placing the feed beside workouts and meals so it supports the program instead of distracting from it.']],
+        rows:[
+          {title:'Shared Home Feed', shot:STANDIN.shots[0], text:[
+            'The feed brings posts from the coach and members into one place, with the newest activity first.',
+            'Coach posts are easy to recognise, so important updates stand out from everyday conversation.']},
+          {title:'Creating a Post', shot:STANDIN.shots[1], text:[
+            'Members can write a short update and add photos from a single screen.',
+            'Clear posting and success states show when an update has been shared with the community.']},
+          {title:'Comments &amp; Reactions', shot:STANDIN.shots[2], text:[
+            'Reactions give members a quick way to support each other, while comments leave room for longer conversations.',
+            'Notifications bring people back when someone responds to their post.']},
+          {title:'Coach Moderation', shot:STANDIN.shots[3], text:[
+            'Coaches can pin key posts, remove content and respond to reports from the same feed their members use.',
+            'Keeping these tools in context means coaches can look after their community without a separate system.']}],
+        outcome:'Community became part of the coaching experience.',
+        stats:STANDIN.stats
+      }),
+      chapter({
+        id:'paired-meal-plans', name:'Paired Meal Plans',
+        banner:STANDIN.banner,
+        challenge:'Couples eat together, but their nutrition targets are rarely the same.',
+        points:[
+          ['One meal, two targets','Letting two people share a recipe while each keeps their own calories and macros.'],
+          ['Pairing two members','Making it simple to invite a partner and clear what each person will see.'],
+          ['Respecting preferences','Accounting for the allergies, dislikes and dietary needs of both people.'],
+          ['Handling changes','Keeping both plans in step when one person swaps a meal or updates a goal.']],
+        rows:[
+          {title:'Partner Pairing', shot:STANDIN.shots[0], text:[
+            'One member invites their partner, and both confirm before their plans are connected.',
+            'Each person keeps their own profile, goals and progress, and can leave the pairing at any time.']},
+          {title:'Shared Meal Calendar', shot:STANDIN.shots[1], text:[
+            'A shared calendar shows the meals both people will eat together across the week.',
+            'Meals eaten apart stay separate, so the plan fits around different routines.']},
+          {title:'Individual Portions', shot:STANDIN.shots[2], text:[
+            'Every shared recipe shows a portion for each person, based on their own targets.',
+            'Members cook once and serve two different amounts, without working anything out themselves.']},
+          {title:'Combined Shopping List', shot:STANDIN.shots[3], text:[
+            'Ingredients for both people are added together into one shopping list.',
+            'When a meal is swapped, the list updates to match, so both people shop from the same plan.']}],
+        outcome:'Two people can share one plan and still follow their own goals.',
+        stats:STANDIN.stats
+      })
+    ].join('')
   };
   const projects = [
     {slug:'macroactive', name:'MacroActive', year:'2024', line:'End-to-end solution for any fitness business', tags:['Health & Fitness','SAAS'], poster:'macroactive.jpg', story:MACROACTIVE_FEATURES,
