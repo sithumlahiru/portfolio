@@ -85,7 +85,6 @@
   --t-panel-s:clamp(22px,2.2vw,28px);--t-panel-l:1.3;--t-panel-t:-0.4px;
   --t-subhead-s:clamp(20px,2vw,24px);--t-subhead-l:1.25;--t-subhead-t:-0.4px;
   --t-next-s:clamp(20px,2vw,24px);--t-next-l:1.3;--t-next-t:-0.4px;
-  --t-lede-s:clamp(18px,1.8vw,24px);--t-lede-l:1.35;--t-lede-t:-0.2px;
   --t-titlem-s:18px;--t-titlem-l:25.2px;--t-titlem-t:-0.2px;
   --t-role-s:18px;--t-role-l:23.4px;--t-role-t:-0.2px;
   --t-ncard-s:clamp(16px,1.6vw,20px);--t-ncard-l:1.2;--t-ncard-t:-0.2px;
@@ -483,12 +482,6 @@ if(document.documentElement.classList.contains('sp')){
 .st-tog{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--s5);padding:clamp(28px,3.5vw,44px) 0;cursor:pointer}
 .st-tog:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:var(--r-md)}
 .st-ft{display:block;font:400 var(--t-feature-s)/var(--t-feature-l) var(--font-display);letter-spacing:var(--t-feature-t);color:var(--ink)}
-.st-tog .st-lede{grid-column:1;display:block;max-width:46ch;margin-top:var(--s3);font:500 var(--t-lede-s)/var(--t-lede-l) var(--font-sans);letter-spacing:var(--t-lede-t);color:var(--text-secondary)}
-/* collapsed: title only. The line slides in with the section body */
-.st-tog{grid-template-rows:auto 1fr;transition:grid-template-rows .45s cubic-bezier(.16,1,.3,1)}
-.st-tog .st-lede{min-height:0;overflow:hidden;transition:margin-top .45s cubic-bezier(.16,1,.3,1),opacity .3s,visibility .45s}
-.st-feature:not(.open) .st-tog{grid-template-rows:auto 0fr}
-.st-feature:not(.open) .st-lede{margin-top:0;opacity:0;visibility:hidden}
 .st-tog .chev{grid-column:2;grid-row:1;align-self:center;margin:0;color:var(--ink)}
 .st-feature.open .st-tog .chev{transform:rotate(180deg)}
 .st-fb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.16,1,.3,1)}
@@ -812,7 +805,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
   const MACROACTIVE_FEATURES = {
     body: `
       <section class="st st-feature" id="cs-period-tracker" tabindex="-1">
-        <h2 class="st-fh"><button type="button" class="st-tog" aria-expanded="false" aria-controls="cs-period-tracker-b"><span class="st-ft">Period Tracker</span><span class="st-lede">Bringing menstrual cycle tracking into MacroActive's fitness and nutrition ecosystem, for a more holistic wellness experience.</span><svg class="chev" width="20" height="20" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
+        <h2 class="st-fh"><button type="button" class="st-tog" aria-expanded="false" aria-controls="cs-period-tracker-b"><span class="st-ft">Period Tracker</span><svg class="chev" width="20" height="20" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
         <div class="st-fb" id="cs-period-tracker-b"><div>
         <div class="st-feature-media"><video autoplay muted loop playsinline preload="metadata" poster="media/period-tracker.jpg" aria-label="Period Tracker preview"><source src="media/period-tracker.mp4" type="video/mp4"></video></div>
 
@@ -896,7 +889,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
       </section>
 
       <section class="st st-feature" id="cs-step-tracker" tabindex="-1">
-        <h2 class="st-fh"><button type="button" class="st-tog" aria-expanded="false" aria-controls="cs-step-tracker-b"><span class="st-ft">Step Tracker</span><span class="st-lede">Turning everyday movement into a daily goal members can see, track and build on inside MacroActive.</span><svg class="chev" width="20" height="20" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
+        <h2 class="st-fh"><button type="button" class="st-tog" aria-expanded="false" aria-controls="cs-step-tracker-b"><span class="st-ft">Step Tracker</span><svg class="chev" width="20" height="20" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
         <div class="st-fb" id="cs-step-tracker-b"><div>
         <div class="st-feature-media st-mock-banner" aria-label="Illustration of Step Tracker screens"><div class="mock-phone" aria-hidden="true"><div class="mock-top"></div><div class="mock-sheet">
                 <span class="mock-x">&times;</span>
