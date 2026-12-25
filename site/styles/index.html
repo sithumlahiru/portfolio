@@ -548,10 +548,14 @@ function setPreview(next) {
 for (const b of document.querySelectorAll('.seg [data-theme]')) b.onclick = () => setPreview(b.dataset.theme);
 
 function mountComponent([group, name, selector, note, tweak], doc, css) {
-  const src = doc.querySelector((group === 'site' ? '' : '.cs-sheet ') + selector);
+  // write-up pieces come from Period Tracker, which has real content; anything it lacks comes from the first feature that has it
+  const real = doc.querySelector('#cs-period-tracker');
+  const src = (group === 'writeup' && real && (real.matches(selector) ? real : real.querySelector(selector)))
+    || doc.querySelector((group === 'site' ? '' : '.cs-sheet ') + selector);
   if (!src) return false;
   let el = document.importNode(src, true);
-  el.querySelectorAll('.mw').forEach((w) => w.replaceWith(...w.childNodes));   // word wrappers from the load animation
+  el.querySelectorAll('.mw').forEach((w) => { w.closest('[style*="nowrap"]')?.style.removeProperty('white-space'); w.replaceWith(...w.childNodes); });   // word wrappers,
+  el.querySelectorAll('.mbr').forEach((b) => b.remove());                                                                                      // and held line breaks, from the load animation
   el = tweak?.(el) || el;
   for (const x of [el, ...el.querySelectorAll('[src],[poster],[href]')]) for (const a of ['src', 'poster', 'href'])
     if (x.hasAttribute(a)) x.setAttribute(a, new URL(x.getAttribute(a), location.origin + '/').href);

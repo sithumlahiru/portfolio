@@ -914,7 +914,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
     today: phone(`<b class="mock-h">Today</b><span class="mock-ring" style="--v:.78"><b>6,240</b><small>of 8,000</small></span><span class="mock-row"><span>4.6 km</span><span>312 kcal</span></span>`),
     week: phone(`<b class="mock-h">This week</b><span class="mock-p">Avg 7,420 steps a day</span><span class="mock-bars"><i style="--h:.62"></i><i style="--h:.9"></i><i style="--h:.48"></i><i style="--h:1"></i><i style="--h:.74"></i><i style="--h:.55"></i><i class="on" style="--h:.78"></i></span><span class="mock-days"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></span>`)
   };
-  // Stand-ins for Community Feed and Paired Meal Plans: Period Tracker screenshots and empty outcome numbers.
+  // Stand-ins for Subscription, Community Feed, Paired Meal Plans and Workout Watch App: Period Tracker screenshots and empty outcome numbers.
   // Replace with the real screens and results before these go to the live site.
   const STANDIN = {
     banner: `<div class="st-feature-media">${shot('period-tracker.jpg','Placeholder image')}</div>`,
@@ -924,6 +924,32 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
 
   const MACROACTIVE_FEATURES = {
     body: [
+      // draft text and stand-in images
+      chapter({
+        id:'subscription', name:'Subscription',
+        banner:STANDIN.banner,
+        challenge:'Joining a coach had to feel simple, from choosing a plan to starting the first workout.',
+        points:[
+          ['Making plans easy to compare','Showing what each plan includes and costs so members can choose with confidence.'],
+          ['Reducing sign-up steps','Asking only for what is needed to get started and leaving the rest for later.'],
+          ['Being clear about billing','Explaining trials, renewals and payment dates before a member commits.'],
+          ['Giving members control','Letting people change, pause or cancel a plan without having to ask for help.']],
+        rows:[
+          {title:'Plan Selection', shot:STANDIN.shots[0], text:[
+            'Members see the plans their coach offers side by side, with the price and what is included in each.',
+            'Billing options sit next to the price, so the full cost is clear before moving on.']},
+          {title:'Sign-up &amp; Checkout', shot:STANDIN.shots[1], text:[
+            'Account details and payment are split into short steps, with a summary of the chosen plan always in view.',
+            'Clear error and success states help members fix a problem quickly and know when they are in.']},
+          {title:'Managing a Plan', shot:STANDIN.shots[2], text:[
+            'Members can view their current plan, next payment date and payment method from one screen.',
+            'Changes show what will happen and when, so there are no surprises on the next bill.']},
+          {title:'Renewals &amp; Reminders', shot:STANDIN.shots[3], text:[
+            'Reminders let members know before a trial ends or a plan renews.',
+            'If a payment fails, a simple prompt helps them update their details and keep their access.']}],
+        outcome:'Members can join, manage and renew their plan in one place.',
+        stats:STANDIN.stats
+      }),
       chapter({
         id:'period-tracker', name:'Period Tracker',
         banner:`<div class="st-feature-media"><video autoplay muted loop playsinline preload="metadata" poster="media/period-tracker.jpg" aria-label="Period Tracker preview"><source src="media/period-tracker.mp4" type="video/mp4"></video></div>`,
@@ -1027,6 +1053,31 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
             'Ingredients for both people are added together into one shopping list.',
             'When a meal is swapped, the list updates to match, so both people shop from the same plan.']}],
         outcome:'Two people can share one plan and still follow their own goals.',
+        stats:STANDIN.stats
+      }),
+      chapter({
+        id:'workout-watch-app', name:'Workout Watch App',
+        banner:STANDIN.banner,
+        challenge:'Members needed to follow a workout from their wrist, without reaching for their phone.',
+        points:[
+          ['Designing for a glance','Showing only what matters mid-set on a very small screen.'],
+          ['Working with tired hands','Using large targets and few taps so logging is easy while moving.'],
+          ['Staying in step with the phone','Keeping progress the same on both devices when a workout starts on one and ends on the other.'],
+          ['Handling lost connections','Letting a workout carry on when the phone is out of reach and syncing it later.']],
+        rows:[
+          {title:'Starting a Workout', shot:STANDIN.shots[0], text:[
+            "Today's workout is ready on the watch, so members can begin with a single tap.",
+            'A short overview shows the exercises ahead before the first set starts.']},
+          {title:'Logging Sets', shot:STANDIN.shots[1], text:[
+            'Each set shows the exercise, target reps and weight, with one large button to mark it done.',
+            'Reps and weight can be adjusted on the spot when a set does not go to plan.']},
+          {title:'Rest Timer', shot:STANDIN.shots[2], text:[
+            'A rest timer starts after each set and taps the wrist when it is time to go again.',
+            'Members can skip or extend the rest without leaving the workout.']},
+          {title:'Workout Summary', shot:STANDIN.shots[3], text:[
+            'A summary at the end shows time, sets completed and heart rate.',
+            'The finished workout syncs to the phone, where the coach can see it too.']}],
+        outcome:'Members can train with their phone out of sight.',
         stats:STANDIN.stats
       })
     ].join('')
