@@ -555,7 +555,7 @@ html:not(.dark) .theme .sun,html.dark .theme .moon{display:none}
 .mock-days span{flex:1}
 .st-sub{margin-top:clamp(48px,6vw,84px)}
 .cs-main .st-eye{margin:0 0 16px;font:var(--t-label-w) var(--t-label-s)/var(--t-label-l) var(--font-sans);letter-spacing:var(--t-label-t);color:var(--t-label-c,var(--text-muted))}
-.st-story .st-eye{margin-bottom:var(--s5);padding-bottom:16px;border-bottom:1px solid var(--surface-subtle)}   /* same line as the one above the Feature Breakdown rows */
+.st-story .st-eye{margin-bottom:var(--s5);padding-bottom:16px;border-bottom:1px solid var(--surface-subtle)}   /* same line as the one above the Solution rows */
 .st-story p.st-statement{margin:0 0 var(--s3);max-width:44ch;font:var(--t-heading-w) var(--t-heading-s)/var(--t-heading-l) var(--font-sans);letter-spacing:var(--t-heading-t);color:var(--t-heading-c,var(--text-muted));text-wrap:balance}
 .st-story p{max-width:56ch}
 .st-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);margin-top:clamp(20px,2.5vw,32px)}
@@ -878,7 +878,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
   const D = 'Draft placeholder — replace with your case study.';
 
   // MacroActive write-up: one chapter per feature. Every chapter goes through chapter(), so they all share one layout:
-  // banner · Design Challenge (statement + 4 points) · Research (statement + 4 findings) · Feature Breakdown (rows) · Outcomes (statement + 3 numbers).
+  // banner · Goal (statement + 4 points) · Research (statement + 4 findings) · Solution (rows) · Outcomes (statement + 3 numbers).
   // To add a feature, add another chapter({...}) to MACROACTIVE_FEATURES; the sidebar links are built from it.
   const shot = (src, alt) => `<img src="media/${src}" alt="${alt}" loading="lazy" decoding="async">`;
   const phone = html => `<div class="mock-phone" aria-hidden="true"><div class="mock-top"></div><div class="mock-sheet">${html}</div></div>`;
@@ -897,9 +897,9 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
         <p class="st-statement">${line}</p>
         <div class="st-points">${points.map(([h,p])=>`<div><h4>${h}</h4><p>${p}</p></div>`).join('')}</div>
       </div>`;
-  const sections = (f, breakdown) => `${story('Design Challenge', f.challenge, f.points)}${f.research ? story('Research', f.research, f.findings) : ''}
+  const sections = (f, goal) => `${story(goal, f.challenge, f.points)}${f.research ? story('Research', f.research, f.findings) : ''}
       <div class="st-sub">
-        <h3 class="st-eye">${breakdown}</h3>
+        <h3 class="st-eye">Solution</h3>
         ${f.rows.map(r=>`<div class="feat">
           <figure class="feat-shot"${r.label ? ` aria-label="${r.label}"` : ''}>${r.shot}</figure>
           <div class="feat-b"><h3>${r.title}</h3>${r.text.map(t=>`<p>${t}</p>`).join('')}</div>
@@ -914,12 +914,12 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
       <section class="st st-feature" id="cs-${f.id}" tabindex="-1">
         <h2 class="st-fh"><button type="button" class="st-tog" aria-expanded="false" aria-controls="cs-${f.id}-b"><span class="st-ft">${f.name}</span><span class="st-sign" aria-hidden="true"></span></button></h2>
         <div class="st-fb" id="cs-${f.id}-b"><div>
-        ${f.banner}${sections({...RESEARCH, ...f}, 'Feature Breakdown')}
+        ${f.banner}${sections({...RESEARCH, ...f}, 'Goal')}
         </div></div>
       </section>`;
   // a general case study: the same three sections shown straight on the page, with no expandable features
   const general = f => `
-      <section class="st st-general">${sections(f, 'Solution')}
+      <section class="st st-general">${sections(f, 'Design Challenge')}
       </section>`;
 
   // Step Tracker's illustrated screens, used in its banner and its rows
@@ -1291,7 +1291,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
     const used = new Set();
     // stops: the top, then each write-up section (or the NDA banner when there is no write-up)
     const head = sheet.querySelector('.cs-head'); head.id = 'cs-intro'; head.tabIndex = -1;
-    // a feature chapter also lists its parts (Design Challenge, Feature Breakdown, ...), shown only while it is open
+    // a feature chapter also lists its parts (Goal, Research, Solution, ...), shown only while it is open
     // a general case study lists its sections directly
     const secs = [...sheet.querySelectorAll('.st')].flatMap(s=>s.classList.contains('st-general')
       ? [...s.querySelectorAll('.st-sub')].map((d,k)=>{ d.id = `cs-section-${k+1}`; d.tabIndex = -1; return [d, d.querySelector('.st-eye').textContent, 'l2']; })
