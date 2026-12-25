@@ -496,18 +496,18 @@ html:not(.dark) .theme .sun,html.dark .theme .moon{display:none}
 .st,.cs-body .st{margin:0 0 clamp(64px,8vw,112px);scroll-margin-top:calc(64px + var(--s5));outline:none}
 .cs-main .st h2{margin:0 0 var(--s5);font:var(--t-heading-w) var(--t-heading-s)/var(--t-heading-l) var(--font-sans);letter-spacing:var(--t-heading-t);color:var(--t-heading-c,var(--text-muted))}
 .st p{margin:0 0 1em;max-width:62ch;font:var(--t-body-w) var(--t-body-s)/var(--t-body-l) var(--font-sans);letter-spacing:var(--t-body-t);color:var(--t-body-c,var(--text-secondary))}
-.feat{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,48px);align-items:start;padding:clamp(18px,1.75vw,22px) 0}
+.feat{display:grid;grid-template-columns:minmax(0,1.21fr) minmax(0,.79fr);gap:clamp(24px,4vw,48px);align-items:start;padding:clamp(18px,1.75vw,22px) 0}
 .st-eye+.feat{border-top:1px solid var(--surface-subtle)}   /* one line, under the section label */
 .feat.no-shot .feat-b{grid-column:2}
-.feat-shot{margin:0;display:flex;justify-content:center;gap:5%;height:clamp(286px,33vw,418px);overflow:hidden;border-radius:var(--r-lg);background:var(--surface-soft)}
-.feat-shot img{width:42%;max-width:242px;height:auto;align-self:flex-start;margin-top:7%;border-radius:18px 18px 0 0;box-shadow:0 14px 40px var(--shade-soft)}
+.feat-shot{margin:0;display:flex;justify-content:center;gap:5%;height:clamp(315px,36.3vw,460px);overflow:hidden;border-radius:var(--r-lg);background:var(--surface-soft)}
+.feat-shot img{width:42%;max-width:266px;height:auto;align-self:flex-start;margin-top:7%;border-radius:18px 18px 0 0;box-shadow:0 14px 40px var(--shade-soft)}
 /* a real screenshot in an iPhone frame, see iphone(). Sizes are relative to the frame's width, so it scales as one piece. */
-.iphone{width:42%;max-width:242px;align-self:flex-start;margin-top:7%;container-type:inline-size}
+.iphone{width:42%;max-width:266px;align-self:flex-start;margin-top:7%;container-type:inline-size}
 .iphone-b{display:block;padding:3cqw;border-radius:16cqw;background:#050506;box-shadow:inset 0 0 0 .7cqw #77777c,0 14px 40px var(--shade-soft)}
 .iphone-s{display:block;position:relative;overflow:hidden;padding-top:9cqw;border-radius:13cqw;background:#131517}
 .iphone-s::before{content:"";position:absolute;z-index:1;left:50%;top:2.8cqw;width:27cqw;height:7.8cqw;margin-left:-13.5cqw;border-radius:99px;background:#000}
 .feat-shot .iphone img{display:block;width:100%;max-width:none;margin:0;border-radius:0;box-shadow:none}
-.mock-phone{width:42%;max-width:242px;align-self:flex-start;margin-top:7%;height:120%;display:flex;flex-direction:column;border-radius:18px 18px 0 0;overflow:hidden;background:var(--surface);box-shadow:0 14px 40px var(--shade-soft);font-family:var(--font-sans);color:var(--ink)}
+.mock-phone{width:42%;max-width:266px;align-self:flex-start;margin-top:7%;height:120%;display:flex;flex-direction:column;border-radius:18px 18px 0 0;overflow:hidden;background:var(--surface);box-shadow:0 14px 40px var(--shade-soft);font-family:var(--font-sans);color:var(--ink)}
 .mock-top{height:17%;flex:none;background:linear-gradient(160deg,var(--text-muted),var(--text-secondary))}
 .mock-sheet{flex:1;margin-top:-14px;padding:14% 9% 0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;border-radius:16px 16px 0 0;background:var(--surface);position:relative}
 .mock-x{position:absolute;top:8px;right:12px;font:300 20px/1 var(--font-sans);color:var(--ink)}
@@ -593,7 +593,7 @@ html.dark .cs-main .st-eye{color:#5f87ec}   /* the dark accent is only 4.15:1 on
 .st-stats h4{margin:0 0 6px;font:var(--t-card-w) var(--t-card-s)/var(--t-card-l) var(--font-sans);color:var(--t-card-c,var(--text-muted));letter-spacing:var(--t-card-t)}
 .st-stats p{margin:0;font-size:var(--t-small-s);line-height:var(--t-small-l);letter-spacing:var(--t-small-t);color:var(--t-small-c,var(--text-secondary))}
 @media(max-width:700px){.st-stats{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){.feat-shot>:is(img,.iphone,.mock-phone){width:46%}.st-points,.feat{grid-template-columns:minmax(0,1fr)}.feat{gap:var(--s5)}.feat.no-shot .feat-b{grid-column:auto}}
+@media(max-width:700px){.feat-shot>:is(img,.iphone,.mock-phone){width:51%}.st-points,.feat{grid-template-columns:minmax(0,1fr)}.feat{gap:var(--s5)}.feat.no-shot .feat-b{grid-column:auto}}
 .nda{display:grid;justify-items:start;gap:var(--s3);padding:clamp(28px,4vw,48px);border-radius:var(--r-lg);background:var(--surface-soft);outline:none}
 .nda-i{color:var(--ink)}
 .nda h2{margin:var(--s2) 0 0;font:var(--t-subhead-w) var(--t-subhead-s)/var(--t-subhead-l) var(--font-sans);letter-spacing:var(--t-subhead-t);color:var(--t-subhead-c,var(--text-muted))}
