@@ -563,10 +563,12 @@ html:not(.dark) .theme .sun,html.dark .theme .moon{display:none}
 .st-points p{margin:0;font-size:var(--t-small-s);line-height:var(--t-small-l);letter-spacing:var(--t-small-t);color:var(--t-small-c,var(--text-secondary))}
 /* sticky notes on a dotted canvas, used for Goal. Two columns, or three when there are 3, 5 or 6 notes (.three). One column on phones.
    The note colours are only used here, so they aren't part of the palette. */
-.notes{--drop:28px;display:grid;grid-template-columns:repeat(2,minmax(0,248px));justify-content:center;gap:var(--s5);margin-top:clamp(20px,2.5vw,32px);padding:clamp(28px,4vw,48px) var(--s5) calc(clamp(28px,4vw,48px) + var(--drop));border-radius:var(--r-lg);
+.notes{--drop:28px;isolation:isolate;display:grid;grid-template-columns:repeat(2,minmax(0,248px));justify-content:center;gap:var(--s5);margin-top:clamp(20px,2.5vw,32px);padding:clamp(28px,4vw,48px) var(--s5) calc(clamp(28px,4vw,48px) + var(--drop));border-radius:var(--r-lg);
   background:radial-gradient(circle,color-mix(in srgb,var(--text-muted) 45%,transparent) 1px,transparent 1.5px) center/24px 24px var(--surface-soft)}
 .notes.three{--drop:40px;grid-template-columns:repeat(3,minmax(0,248px))}
 .note{--note:#ffe299;display:flex;flex-direction:column;min-height:248px;padding:var(--s5);background:var(--note);box-shadow:0 1px 2px var(--shade-soft),0 6px 14px color-mix(in srgb,var(--shade-soft) 70%,transparent)}
+.note{position:relative;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none;transition:scale .2s var(--ease-out),box-shadow .2s ease}   /* draggable: an up or down swipe still scrolls the page */
+.note.held{cursor:grabbing;scale:1.03;box-shadow:0 2px 4px var(--shade-soft),0 16px 32px var(--shade-soft)}
 .note:nth-child(3n+2){--note:#b3efbd}
 .note:nth-child(3n){--note:#d3bdff}
 .notes:not(.three) .note:nth-child(even){transform:translateY(var(--drop))}
@@ -575,6 +577,9 @@ html:not(.dark) .theme .sun,html.dark .theme .moon{display:none}
 .note h4{margin:0 0 6px;font:var(--t-card-w) var(--t-card-s)/var(--t-card-l) var(--font-sans);letter-spacing:var(--t-card-t);color:var(--ink)}
 .st .note p{margin:0;font-size:var(--t-small-s);line-height:var(--t-small-l);letter-spacing:var(--t-small-t);color:color-mix(in srgb,var(--ink) 80%,transparent)}
 .st .note .note-by{margin-top:auto;padding-top:var(--s5);color:color-mix(in srgb,var(--ink) 68%,transparent)}
+/* little tooltip under the canvas, pointing up at it */
+.st .notes-tip{position:relative;width:max-content;margin:14px auto 0;padding:5px 12px;border-radius:999px;background:var(--ink);color:var(--surface);font:var(--t-label-w) var(--t-label-s)/var(--t-label-l) var(--font-sans);letter-spacing:var(--t-label-t)}
+.notes-tip::before{content:"";position:absolute;left:50%;top:-3px;width:10px;height:10px;margin-left:-5px;border-radius:2px;background:inherit;transform:rotate(45deg)}
 @media(max-width:700px){.notes,.notes.three{--drop:0px;grid-template-columns:minmax(0,1fr);gap:var(--s3);padding:var(--s7) var(--s5)}.note{width:84%;min-height:180px}.note:nth-child(even){justify-self:end}}
 .st-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3);margin-top:clamp(20px,2.5vw,32px)}
 .st-stats>div{padding:clamp(18px,2vw,24px);border-radius:var(--r-lg);background:var(--surface-soft)}
@@ -797,7 +802,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
   if(matchMedia('(hover:hover) and (pointer:fine)').matches){
     const dot=document.createElement('div'); dot.className='cdot'; dot.setAttribute('aria-hidden','true'); dot.innerHTML='<i></i><b></b>'; const lbl=dot.querySelector('b');
     document.body.appendChild(dot); document.documentElement.classList.add('has-cdot');
-    const CLICK='a[href],button:not([disabled]),select,summary,label,[role=button],[onclick],.card,.th,input[type=checkbox],input[type=radio],input[type=range],input[type=submit],.cs-media video';
+    const CLICK='a[href],button:not([disabled]),select,summary,label,[role=button],[onclick],.card,.th,input[type=checkbox],input[type=radio],input[type=range],input[type=submit],.cs-media video,.note';
     const smooth=!matchMedia('(prefers-reduced-motion: reduce)').matches;
     let x=-100,y=-100,cx=-100,cy=-100,raf=0;
     const tick=()=>{ cx+=(x-cx)*.65; cy+=(y-cy)*.65;      // follow factor: higher = tighter to the pointer
@@ -906,7 +911,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
   };
   const cards = points => `<div class="st-points">${points.map(([h,p])=>`<div><h4>${h}</h4><p>${p}</p></div>`).join('')}</div>`;
   // sticky notes: ['Heading','Sentence'] each; the sentence can be left out
-  const notes = points => `<div class="notes${[3,5,6].includes(points.length)?' three':''}">${points.map(([h,p])=>`<div class="note"><h4>${h}</h4>${p?`<p>${p}</p>`:''}<p class="note-by">Sithum Lahiru</p></div>`).join('')}</div>`;
+  const notes = points => `<div class="notes${[3,5,6].includes(points.length)?' three':''}">${points.map(([h,p])=>`<div class="note"><h4>${h}</h4>${p?`<p>${p}</p>`:''}<p class="note-by">Sithum Lahiru</p></div>`).join('')}</div><p class="notes-tip">Drag the notes around</p>`;
   const story = (label, line, body) => `
       <div class="st-sub st-story">
         <h3 class="st-eye">${label}</h3>
@@ -1559,6 +1564,34 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
 
   // touch: drag the sheet down from the top of its scroll to close it, like a bottom sheet
   let dragY0 = null, dragDy = 0, dragT0 = 0, dragging = false;
+  // sticky notes: drag them anywhere on their canvas; the last one picked up stays on top
+  let noteTop = 0;
+  cs.addEventListener('pointerdown', e=>{
+    const n = e.target.closest('.note'); if(!n || e.button || !e.isPrimary) return;
+    const c = n.parentElement.getBoundingClientRect(), b = n.getBoundingClientRect(), edge = 8;
+    const [x0, y0] = n._at || [0, 0], clamp = (v, lo, hi)=>Math.max(lo, Math.min(hi, v));
+    const move = m=>{
+      if(m.pointerId !== e.pointerId) return;
+      // measured from the canvas, so scrolling mid-drag doesn't throw the note off
+      const now = n.parentElement.getBoundingClientRect();
+      n._at = [x0 + clamp(m.clientX - e.clientX - (now.left - c.left), c.left + edge - b.left, c.right - edge - b.right),
+               y0 + clamp(m.clientY - e.clientY - (now.top - c.top), c.top + edge - b.top, c.bottom - edge - b.bottom)];
+      n.style.translate = `${n._at[0]}px ${n._at[1]}px`;
+    };
+    const drop = m=>{
+      if(m.pointerId !== e.pointerId) return;
+      n.classList.remove('held');
+      n.removeEventListener('pointermove', move);
+      for(const t of ['pointerup','pointercancel','lostpointercapture']) n.removeEventListener(t, drop);
+    };
+    n.style.zIndex = ++noteTop; n.classList.add('held');
+    try{ n.setPointerCapture(e.pointerId); }catch(_){}
+    n.addEventListener('pointermove', move);
+    for(const t of ['pointerup','pointercancel','lostpointercapture']) n.addEventListener(t, drop);
+  });
+  // the layout changes with the width, so put moved notes back rather than leave them off the canvas
+  let notesW = innerWidth;
+  addEventListener('resize', ()=>{ if(innerWidth === notesW) return; notesW = innerWidth; cs.querySelectorAll('.note').forEach(n=>{ n._at = null; n.style.translate = ''; }); });
   cs.addEventListener('touchstart', e=>{
     if(!isOpen || e.touches.length>1 || cs.scrollTop>0){ dragY0 = null; return; }
     dragY0 = e.touches[0].clientY; dragDy = 0; dragT0 = Date.now(); dragging = false;
