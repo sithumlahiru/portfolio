@@ -512,8 +512,8 @@ const COMPONENTS = [
   }],
   ['page', 'More project cards', '.next-grid', 'Links to the previous and next project at the end of the page.'],
   ['intro', 'Project name and headline', '.cs-head', 'The first thing in every case study.'],
-  ['intro', 'Project details', '.facts', 'Role, year, platform and category. Two columns on phones.'],
-  ['intro', 'Tags', '.facts dd:has(.tag)', 'Grey category tags.', (el) => { const d = document.createElement('div'); d.className = 'cs-tags'; d.append(...el.childNodes); return d; }],
+  ['intro', 'Project details', '.facts', 'Overview, role, platform and category, with a label on the left. Labels sit on top on phones.'],
+  ['intro', 'Tags', '.xp .tags', 'Grey tags, used in the experience list.', (el) => { const d = document.createElement('div'); d.className = 'cs-tags'; d.append(...el.childNodes); return d; }],
   ['intro', 'Video player', '.cs-media', 'On the site these show when you hover the video, or tap it on a phone. They’re only a picture here.', (el) => { el.classList.add('vc-on', 'vc-playing'); el.inert = true; el.querySelectorAll('canvas').forEach((c) => c.remove()); }],
   ['writeup', 'Expandable feature', '.st-feature', 'Click the title to open or close it.', (el) => { el.querySelectorAll('.st-sub').forEach((x) => x.remove()); }],
   ['writeup', 'Design challenge', '.st-sub.st-story', 'The full section: label, statement and four challenge cards. Its parts are shown on their own below.'],
@@ -551,10 +551,11 @@ function mountComponent([group, name, selector, note, tweak], doc, css) {
   // write-up pieces come from Period Tracker, which has real content; anything it lacks comes from the first feature that has it
   const real = doc.querySelector('#cs-period-tracker');
   const src = (group === 'writeup' && real && (real.matches(selector) ? real : real.querySelector(selector)))
-    || doc.querySelector((group === 'site' ? '' : '.cs-sheet ') + selector);
+    || (group !== 'site' && doc.querySelector('.cs-sheet ' + selector)) || doc.querySelector(selector);
   if (!src) return false;
   let el = document.importNode(src, true);
   el.querySelectorAll('.mw').forEach((w) => { w.closest('[style*="nowrap"]')?.style.removeProperty('white-space'); w.replaceWith(...w.childNodes); });   // word wrappers,
+  for (const x of [el, ...el.querySelectorAll('.tx-wait')]) x.classList.remove('tx-wait');   // text still waiting to slide in
   el.querySelectorAll('.mbr').forEach((b) => b.remove());                                                                                      // and held line breaks, from the load animation
   el = tweak?.(el) || el;
   for (const x of [el, ...el.querySelectorAll('[src],[poster],[href]')]) for (const a of ['src', 'poster', 'href'])
@@ -563,7 +564,7 @@ function mountComponent([group, name, selector, note, tweak], doc, css) {
   box.className = 'cmp';
   box.innerHTML = '<div class="cmp-h"><h4></h4><code></code><p></p></div><div class="cmp-box"><div></div></div>';
   box.querySelector('h4').textContent = name;
-  box.querySelector('code').textContent = selector.startsWith('.facts dd') ? '.tag.n' : selector;
+  box.querySelector('code').textContent = selector === '.xp .tags' ? '.tag.n' : selector;
   box.querySelector('p').textContent = note;
   const root = box.querySelector('.cmp-box>div').attachShadow({ mode: 'open' });
   root.innerHTML = `<style></style><style></style><div class="${theme}" data-root><div class="cs-sheet"><div class="cs-main"></div></div></div>`;

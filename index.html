@@ -432,15 +432,10 @@ html:not(.dark) .theme .sun,html.dark .theme .moon{display:none}
 .cs-main h2,.cs-main h3{scroll-margin-top:calc(64px + var(--s5))}
 @media(max-width:900px){.cs-layout{grid-template-columns:minmax(0,1fr)}.cs-toc{display:none}}
 /* opening a case study: the contents list comes in first, then the content follows piece by piece —
-   title and description slide up from behind a mask line by line, then the visual and the rest rise in, with the four facts following under the visual */
+   title and description slide up from behind a mask line by line, then the visual and the rest rise in, and the details under it slide in line by line as they come into view */
 @media(prefers-reduced-motion:no-preference){
   .cs-toc ol{animation:csFade .5s ease .12s both}
   .cs-tags>*{animation:maskUp 1s var(--ease-out) .6s both}
-  .facts :is(dt,dd){animation:maskUp 1s var(--ease-out) .95s both}
-  .facts>div:nth-child(1) :is(dt,dd){animation-delay:.95s}
-  .facts>div:nth-child(2) :is(dt,dd){animation-delay:1.01s}
-  .facts>div:nth-child(3) :is(dt,dd){animation-delay:1.07s}
-  .facts>div:nth-child(4) :is(dt,dd){animation-delay:1.13s}
   .cs-main>:not(.cs-head,.facts){animation:csMain .65s var(--ease-out) .8s both}
 }
 @keyframes csFade{from{opacity:0}to{opacity:1}}
@@ -452,11 +447,15 @@ html:not(.dark) .theme .sun,html.dark .theme .moon{display:none}
 @media(min-width:761px){.cs-line{max-width:80%}}   /* phones use the full width */
 .cs-hl{color:var(--accent)}
 .cs-tags{display:flex;flex-wrap:wrap;gap:var(--s1);margin:clamp(24px,3vw,40px) 0 0}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s5);margin:clamp(24px,3vw,40px) 0 0;padding:0}
-.facts div{margin:0}
-.facts dt{font:var(--t-small-w) var(--t-small-s)/var(--t-small-l) var(--font-sans);color:var(--t-small-c,var(--text-muted));letter-spacing:var(--t-small-t)}
-.facts dd{margin:var(--s1) 0 0;font:var(--t-card-w) var(--t-card-s)/var(--t-card-l) var(--font-sans);display:flex;flex-wrap:wrap;gap:var(--s1);letter-spacing:var(--t-card-t);color:var(--t-card-c,var(--text-muted))}
-.facts dd.todo{color:var(--text-muted);font-weight:400}
+/* project details: one row per fact, label on the left and content on the right, with a line between rows. Stacks on phones */
+.facts{margin:clamp(28px,3.6vw,48px) 0 0;padding:0}
+.facts>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:var(--s2-5) var(--s5);padding:var(--s7) 0;border-top:1px solid var(--surface-subtle)}
+.facts>div:first-child{padding-top:0;border-top:0}
+.facts dt{padding-top:2px;font:var(--t-small-w) var(--t-small-s)/var(--t-small-l) var(--font-sans);color:var(--t-small-c,var(--text-muted));letter-spacing:var(--t-small-t)}
+.facts dd{grid-column:2;margin:0;font:var(--t-title-w) var(--t-card-s)/var(--t-card-l) var(--font-display);letter-spacing:var(--t-title-t);color:var(--ink)}
+.facts .lead-in{max-width:32em;font-size:var(--t-subhead-s);line-height:var(--t-subhead-l);text-wrap:pretty}
+.facts>div:first-child dt{padding-top:6px}
+.facts .todo{color:var(--text-muted)}
 .cs-media{border-radius:var(--r-md);overflow:hidden;aspect-ratio:16/9;background:var(--surface-subtle)}
 .cs-media video,.cs-media img{width:100%;height:100%;object-fit:cover;display:block}
 /* minimal player: play/pause, a seekbar and full screen, shown while the mouse is over the video, or after a tap on touch screens */
@@ -587,7 +586,7 @@ html:not(.dark) .theme .sun,html.dark .theme .moon{display:none}
 .ncard:hover{background:var(--surface-subtle)}
 .ncard:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media(max-width:520px){.next-grid{grid-template-columns:minmax(0,1fr);gap:var(--s3)}}
-@media(max-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.facts>div{grid-template-columns:minmax(0,1fr);padding:var(--s5) 0}.facts>div:first-child dt,.facts dt{padding-top:0}.facts dd{grid-column:1}}
 </style>
 <div id="case" hidden role="dialog" aria-modal="true" aria-labelledby="cs-title"><div class="cs-sheet" tabindex="-1"></div></div>
 
@@ -868,6 +867,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
   // ---- case studies ----------------------------------------------------
   // Edit the copy below. Fields left as null show as "Add …" on the page.
   // intro: optional label for the first sidebar link (defaults to 'Intro')
+  // overview: two or three sentences shown first under the video
   // hero / heroPoster: optional video and poster at the top of the case study (default: the home card's slug.mp4 and poster)
   // head: optional header for one case study inside a project: title, line (hl = word shown in blue) and tags, in place of the facts row
   // visuals: images/videos in media/ shown in both views (Visuals view shows only these), e.g. visuals:['macroactive-01.webp','macroactive-02.mp4']
@@ -1096,6 +1096,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
   }) };
   const projects = [
     {slug:'macroactive', name:'MacroActive', year:'2024', line:'End-to-end solution for any fitness business', tags:['Health & Fitness','SAAS'], poster:'macroactive.jpg', story:MACROACTIVE_FEATURES,
+      overview:'MacroActive gives fitness businesses one place to run their coaching. Coaches manage training, nutrition and community for their members, who follow it all on their phone, the web or their watch. I designed features across the product, from subscriptions and period tracking to a workout app for the watch.',
       role:'Senior Product Designer', platform:'Mobile, Web, Watch', visuals:['macroactive-current-signup.mp4']},
     {slug:'eventbook', name:'EventBook', year:'2025', line:'Schedule, plan and execute events with AI', tags:['AI','0-to-1'], poster:'eventbook.webp', story:PLACEHOLDER, role:'Design Lead', platform:'Web, Mobile', visuals:['eventbook-cs.mp4']},
     {slug:'fitzky', name:'Fitzky', year:'2026', line:'Single membership for fitness, shopping & event booking', tags:['Health & Fitness','eCommerce'], poster:'fitzky.webp', story:PLACEHOLDER, role:'Senior Product Designer', platform:'Web, Mobile', visuals:['fitzky-cs.mp4']},
@@ -1106,7 +1107,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
   }));
   const bySlug = Object.fromEntries(projects.map(p=>[p.slug,p]));
   const esc = t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const fact = (label,val)=>`<div><dt>${label}</dt><dd class="${val?'':'todo'}">${val||'Add '+label.toLowerCase()}</dd></div>`;
+  const fact = (label,items)=>`<div><dt>${label}</dt>${items.filter(Boolean).map(t=>`<dd>${esc(t)}</dd>`).join('') || `<dd class="todo">Add ${label.toLowerCase()}</dd>`}</div>`;
   const sec = (title,text,fallback)=>`<section><h2>${title}</h2><p>${esc(text||fallback)}</p></section>`;
 
   const home = document.getElementById('top'), cs = document.getElementById('case'), sheet = cs.querySelector('.cs-sheet');
@@ -1134,10 +1135,10 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
       </header>
       <div class="cs-media"><video autoplay muted loop playsinline preload="metadata" poster="media/${p.heroPoster||p.poster}" aria-label="${esc(p.head ? p.head.title : p.name)} preview"><source src="media/${p.hero||p.slug+'.mp4'}" type="video/mp4"></video></div>
       ${p.head ? '' : `<dl class="facts">
-        ${fact('Role',p.role&&esc(p.role))}
-        ${fact('Year',esc(p.year))}
-        ${fact('Platform',p.platform&&esc(p.platform))}
-        <div><dt>Category</dt><dd>${p.tags.map(t=>`<span class="tag n">${esc(t)}</span>`).join('')}</dd></div>
+        <div><dt>Overview</dt><dd class="lead-in${p.overview?'':' todo'}">${esc(p.overview||'Add two or three sentences on what this product is, who it was for and what you did.')}</dd></div>
+        ${fact('My Role',[p.role&&`${p.role}, ${p.year}`])}
+        ${fact('Platform',(p.platform||'').split(', '))}
+        ${fact('Category',p.tags)}
       </dl>`}
       <div class="cs-body">${p.story ? p.story.body : `
         <section class="nda" id="cs-overview" tabindex="-1" aria-labelledby="nda-h">
@@ -1350,6 +1351,18 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
     cs.scrollTop = 0;
     maskLines([sheet.querySelector('.cs-toc-h'), ...sheet.querySelectorAll('.cs-toc li.l2 a')], .12, .08);
     maskLines([...sheet.querySelectorAll('.cs-name,.cs-line')], .3);
+    // project details: each row slides in line by line as it comes into view, after the title and video
+    if(!still && 'IntersectionObserver' in window){
+      const rows = [...sheet.querySelectorAll('.facts>div')];
+      rows.forEach(x=>x.classList.add('tx-wait'));
+      const io = new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach((e,i)=>{
+        io.unobserve(e.target);
+        maskLines([e.target.querySelector('dt')], .1+i*.16);
+        maskLines([...e.target.querySelectorAll('dd')], .1+i*.16);
+        e.target.classList.remove('tx-wait');
+      }), {rootMargin:'0px 0px -6% 0px'});
+      setTimeout(()=>rows.forEach(x=>io.observe(x)), 700);
+    }
     placeThumb();                                           // needs layout, so only once the sheet is showing
     showTip();
     paintCase();                                            // now that it's on screen, set the bar and contents state
