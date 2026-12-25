@@ -878,16 +878,26 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
   const D = 'Draft placeholder — replace with your case study.';
 
   // MacroActive write-up: one chapter per feature. Every chapter goes through chapter(), so they all share one layout:
-  // banner · Design Challenge (statement + 4 points) · Feature Breakdown (rows) · Outcomes (statement + 3 numbers).
+  // banner · Design Challenge (statement + 4 points) · Research (statement + 4 findings) · Feature Breakdown (rows) · Outcomes (statement + 3 numbers).
   // To add a feature, add another chapter({...}) to MACROACTIVE_FEATURES; the sidebar links are built from it.
   const shot = (src, alt) => `<img src="media/${src}" alt="${alt}" loading="lazy" decoding="async">`;
   const phone = html => `<div class="mock-phone" aria-hidden="true"><div class="mock-top"></div><div class="mock-sheet">${html}</div></div>`;
-  const sections = (f, breakdown) => `
+  // Research prompts, shown until a chapter has its own: research:'one sentence', findings:[['Heading','Sentence'], …four in all]
+  const RESEARCH = {
+    research:'Add one sentence on the most important thing you learned from research.',
+    findings:[
+      ['Who took part','Add who you spoke to or tested with, and how many people.'],
+      ['How it was done','Add the methods you used, such as interviews, surveys or usability tests.'],
+      ['What people needed','Add the main need or frustration that came up.'],
+      ['What it changed','Add how this shaped the design.']]
+  };
+  const story = (label, line, points) => `
       <div class="st-sub st-story">
-        <h3 class="st-eye">Design Challenge</h3>
-        <p class="st-statement">${f.challenge}</p>
-        <div class="st-points">${f.points.map(([h,p])=>`<div><h4>${h}</h4><p>${p}</p></div>`).join('')}</div>
-      </div>
+        <h3 class="st-eye">${label}</h3>
+        <p class="st-statement">${line}</p>
+        <div class="st-points">${points.map(([h,p])=>`<div><h4>${h}</h4><p>${p}</p></div>`).join('')}</div>
+      </div>`;
+  const sections = (f, breakdown) => `${story('Design Challenge', f.challenge, f.points)}${f.research ? story('Research', f.research, f.findings) : ''}
       <div class="st-sub">
         <h3 class="st-eye">${breakdown}</h3>
         ${f.rows.map(r=>`<div class="feat">
@@ -904,7 +914,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
       <section class="st st-feature" id="cs-${f.id}" tabindex="-1">
         <h2 class="st-fh"><button type="button" class="st-tog" aria-expanded="false" aria-controls="cs-${f.id}-b"><span class="st-ft">${f.name}</span><span class="st-sign" aria-hidden="true"></span></button></h2>
         <div class="st-fb" id="cs-${f.id}-b"><div>
-        ${f.banner}${sections(f, 'Feature Breakdown')}
+        ${f.banner}${sections({...RESEARCH, ...f}, 'Feature Breakdown')}
         </div></div>
       </section>`;
   // a general case study: the same three sections shown straight on the page, with no expandable features
