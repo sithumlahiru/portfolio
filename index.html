@@ -577,10 +577,10 @@ html:not(.dark) .theme .sun,html.dark .theme .moon{display:none}
 .note h4{margin:0 0 6px;font:var(--t-card-w) var(--t-card-s)/var(--t-card-l) var(--font-sans);letter-spacing:var(--t-card-t);color:var(--ink)}
 .st .note p{margin:0;font-size:var(--t-small-s);line-height:var(--t-small-l);letter-spacing:var(--t-small-t);color:color-mix(in srgb,var(--ink) 80%,transparent)}
 .st .note .note-by{margin-top:auto;padding-top:var(--s5);color:color-mix(in srgb,var(--ink) 68%,transparent)}
-/* little tooltip under the canvas, pointing up at it */
-.st .notes-tip{position:relative;width:max-content;margin:14px auto 0;padding:5px 12px;border-radius:999px;background:var(--ink);color:var(--surface);font:var(--t-label-w) var(--t-label-s)/var(--t-label-l) var(--font-sans);letter-spacing:var(--t-label-t)}
-.notes-tip::before{content:"";position:absolute;left:50%;top:-3px;width:10px;height:10px;margin-left:-5px;border-radius:2px;background:inherit;transform:rotate(45deg)}
-@media(max-width:700px){.notes,.notes.three{--drop:0px;grid-template-columns:minmax(0,1fr);gap:var(--s3);padding:var(--s7) var(--s5)}.note{width:84%;min-height:180px}.note:nth-child(even){justify-self:end}}
+/* small hint at the bottom of the canvas, behind the notes */
+.notes{position:relative;padding-bottom:calc(clamp(28px,4vw,48px) + var(--drop) + 36px)}
+.notes-hint{position:absolute;left:50%;bottom:var(--s5);transform:translateX(-50%);white-space:nowrap;pointer-events:none}
+@media(max-width:700px){.notes,.notes.three{--drop:0px;grid-template-columns:minmax(0,1fr);gap:var(--s3);padding:var(--s7) var(--s5) 68px}.note{width:84%;min-height:180px}.note:nth-child(even){justify-self:end}}
 .st-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3);margin-top:clamp(20px,2.5vw,32px)}
 .st-stats>div{padding:clamp(18px,2vw,24px);border-radius:var(--r-lg);background:var(--surface-soft)}
 .st-stats b{display:block;margin-bottom:var(--s5);font:var(--t-title-w) var(--t-title-s)/var(--t-title-l) var(--font-display);letter-spacing:var(--t-title-t);color:var(--t-title-c,var(--text-muted));white-space:nowrap}
@@ -911,7 +911,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
   };
   const cards = points => `<div class="st-points">${points.map(([h,p])=>`<div><h4>${h}</h4><p>${p}</p></div>`).join('')}</div>`;
   // sticky notes: ['Heading','Sentence'] each; the sentence can be left out
-  const notes = points => `<div class="notes${[3,5,6].includes(points.length)?' three':''}">${points.map(([h,p])=>`<div class="note"><h4>${h}</h4>${p?`<p>${p}</p>`:''}<p class="note-by">Sithum Lahiru</p></div>`).join('')}</div><p class="notes-tip">Drag the notes around</p>`;
+  const notes = points => `<div class="notes${[3,5,6].includes(points.length)?' three':''}">${points.map(([h,p])=>`<div class="note"><h4>${h}</h4>${p?`<p>${p}</p>`:''}<p class="note-by">Sithum Lahiru</p></div>`).join('')}<span class="tag n notes-hint">Drag the notes around</span></div>`;
   const story = (label, line, body) => `
       <div class="st-sub st-story">
         <h3 class="st-eye">${label}</h3>
