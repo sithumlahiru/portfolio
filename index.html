@@ -496,12 +496,12 @@ if(document.documentElement.classList.contains('sp')){
 .st-points>div{padding:clamp(18px,2vw,24px);border-radius:var(--r-lg);background:#f2f2f2}
 .st-points h4{margin:0 0 6px;font:var(--t-card-w) var(--t-card-s)/var(--t-card-l) var(--font-sans);letter-spacing:var(--t-card-t);color:var(--t-card-c,var(--text-muted))}
 .st-points p{margin:0;font-size:var(--t-small-s);line-height:var(--t-small-l);letter-spacing:var(--t-small-t);color:var(--t-small-c,var(--text-secondary))}
-.st-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3);margin-top:clamp(28px,3.5vw,44px)}
+.st-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3);margin-top:clamp(28px,3.5vw,44px)}
 .st-stats>div{padding:clamp(18px,2vw,24px);border-radius:var(--r-lg);background:#f2f2f2}
 .st-stats b{display:block;margin-bottom:var(--s5);font:var(--t-title-w) var(--t-title-s)/var(--t-title-l) var(--font-display);letter-spacing:var(--t-title-t);color:var(--t-title-c,var(--text-muted));white-space:nowrap}
 .st-stats h4{margin:0 0 6px;font:var(--t-card-w) var(--t-card-s)/var(--t-card-l) var(--font-sans);color:var(--t-card-c,var(--text-muted));letter-spacing:var(--t-card-t)}
 .st-stats p{margin:0;font-size:var(--t-small-s);line-height:var(--t-small-l);letter-spacing:var(--t-small-t);color:var(--t-small-c,var(--text-secondary))}
-@media(max-width:900px){.st-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.st-stats{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.st-points,.feat{grid-template-columns:minmax(0,1fr)}.feat{gap:var(--s5)}.feat.no-shot .feat-b{grid-column:auto}}
 .nda{display:grid;justify-items:start;gap:var(--s3);padding:clamp(28px,4vw,48px);border-radius:var(--r-lg);background:#f4f4f4;outline:none}
 .nda-i{color:var(--ink)}
@@ -785,7 +785,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
   const D = 'Draft placeholder — replace with your case study.';
 
   // MacroActive write-up: one chapter per feature. Every chapter goes through chapter(), so they all share one layout:
-  // banner · Design Challenge (statement + 4 points) · Feature Breakdown (rows) · Outcomes (statement + 4 numbers).
+  // banner · Design Challenge (statement + 4 points) · Feature Breakdown (rows) · Outcomes (statement + 3 numbers).
   // To add a feature, add another chapter({...}) to MACROACTIVE_FEATURES; the sidebar links are built from it.
   const shot = (src, alt) => `<img src="media/${src}" alt="${alt}" loading="lazy" decoding="async">`;
   const phone = html => `<div class="mock-phone" aria-hidden="true"><div class="mock-top"></div><div class="mock-sheet">${html}</div></div>`;
@@ -825,7 +825,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
   const STANDIN = {
     banner: `<div class="st-feature-media">${shot('period-tracker.jpg','Placeholder image')}</div>`,
     shots: ['pt-length.jpg','pt-calendar.jpg','pt-dashboard-widget.jpg','pt-popup.jpg'].map(f=>shot(f,'Placeholder screenshot')),
-    stats: Array(4).fill(['00','Outcome to add','Say what this number shows.'])
+    stats: Array(3).fill(['00','Outcome to add','Say what this number shows.'])
   };
 
   const MACROACTIVE_FEATURES = {
@@ -857,8 +857,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
         stats:[
           ['1','New wellness capability','Cycle tracking added to MacroActive alongside fitness and nutrition.'],
           ['4','Connected flows','Setup, calendar, logging and dashboard, working as one feature.'],
-          ['3','Adaptive widget states','First-time, limited history and upcoming period.'],
-          ['24/7','Editable cycle data','Users can review, record and correct their cycle information.']]
+          ['3','Adaptive widget states','First-time, limited history and upcoming period.']]
       }),
       chapter({
         id:'step-tracker', name:'Step Tracker',
@@ -883,8 +882,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
         stats:[
           ['0','Manual logging','Steps sync automatically from connected devices.'],
           ['3','Core views',"Goal setup, today's progress and weekly history."],
-          ['1','Daily goal','A personal target members can adjust at any time.'],
-          ['7','Day history','A weekly view of totals, averages and goals met.']]
+          ['1','Daily goal','A personal target members can adjust at any time.']]
       }),
       // draft text and stand-in images from here down
       chapter({
