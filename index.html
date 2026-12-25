@@ -231,14 +231,14 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
 .hero h1 span{color:var(--text-muted)}
 .hero-cta{justify-self:end;padding:12px 20px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font:500 var(--t-btn-s)/var(--t-btn-l) var(--font-sans);letter-spacing:var(--t-btn-t);white-space:nowrap;transition:background .15s}
 .hero-cta:hover{background:#333}
-/* button labels: on hover a band of slashes sweeps across the text, and back again on leave. Both layers are masked by the same moving band */
+/* button labels: on hover a band of slashes sweeps across the text once; on leave it resets unseen, as both ends show plain text. Both layers are masked by the same moving band */
 .sl{position:relative;display:inline-block;white-space:nowrap}
-.sl>span,.sl::after{-webkit-mask-size:500% 100%;mask-size:500% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:78% 0;mask-position:78% 0;transition:-webkit-mask-position .9s cubic-bezier(.4,0,.3,1),mask-position .9s cubic-bezier(.4,0,.3,1)}
+.sl>span,.sl::after{-webkit-mask-size:500% 100%;mask-size:500% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:78% 0;mask-position:78% 0}
 .sl>span{display:block;-webkit-mask-image:linear-gradient(90deg,#000 38%,transparent 42%,transparent 58%,#000 62%);mask-image:linear-gradient(90deg,#000 38%,transparent 42%,transparent 58%,#000 62%)}
 .sl::after{content:"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\";content:"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\" / "";position:absolute;inset:0;margin:0 auto;width:100%;width:round(down,100%,.278em);overflow:hidden;letter-spacing:0;pointer-events:none;
   -webkit-mask-image:linear-gradient(90deg,transparent 38%,#000 42%,#000 58%,transparent 62%);mask-image:linear-gradient(90deg,transparent 38%,#000 42%,#000 58%,transparent 62%)}
-@media(hover:hover) and (pointer:fine){:is(a,button):hover>.sl>span,:is(a,button):hover>.sl::after{-webkit-mask-position:22% 0;mask-position:22% 0}}
-:is(a,button):focus-visible>.sl>span,:is(a,button):focus-visible>.sl::after{-webkit-mask-position:22% 0;mask-position:22% 0}
+@media(hover:hover) and (pointer:fine){:is(a,button):hover>.sl>span,:is(a,button):hover>.sl::after{-webkit-mask-position:22% 0;mask-position:22% 0;transition:-webkit-mask-position .9s cubic-bezier(.4,0,.3,1),mask-position .9s cubic-bezier(.4,0,.3,1)}}
+:is(a,button):focus-visible>.sl>span,:is(a,button):focus-visible>.sl::after{-webkit-mask-position:22% 0;mask-position:22% 0;transition:-webkit-mask-position .9s cubic-bezier(.4,0,.3,1),mask-position .9s cubic-bezier(.4,0,.3,1)}
 @media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr)}.hero-cta{justify-self:start;margin-top:28px}}
 </style>
 <main id="top">
