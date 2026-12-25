@@ -225,7 +225,7 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
 
 <style>
 /* hero: badge above a two-tone headline, button at the right edge on the headline's last line */
-.hero{display:grid;grid-template-columns:minmax(0,67fr) minmax(0,33fr);align-items:end;padding-top:clamp(48px,6vw,112px);padding-bottom:clamp(64px,9vw,168px)}
+.hero{display:grid;grid-template-columns:minmax(0,67fr) minmax(0,33fr);align-items:end;padding-top:clamp(62px,7.3vw,137px);padding-bottom:clamp(83px,11vw,205px)}
 .hero-badge{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:6px;margin:0 0 clamp(16px,1.6vw,28px);padding:5px 12px 5px 8px;border-radius:999px;background:#f7f7f7;font:400 var(--t-label-s)/var(--t-label-l) var(--font-sans);letter-spacing:var(--t-label-t)}
 .hero-badge svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .hero h1{margin:0;font:400 var(--t-hero-s)/var(--t-hero-l) var(--font-display);letter-spacing:var(--t-hero-t);text-wrap:balance}
@@ -246,11 +246,10 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
 <section class="wrap hero">
   <p class="hero-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.2s4.8-4 4.8-7.5a4.8 4.8 0 0 0-9.6 0C3.2 10.2 8 14.2 8 14.2Z"/><circle cx="8" cy="6.7" r="1.7"/></svg>Based in New Zealand</p>
   <h1>Sithum. <span>Product designer crafting thoughtful and creative solutions from 0 to 1.</span></h1>
-  <a class="hero-cta" href="mailto:sithumlahiru.ux@gmail.com?subject=Project%20enquiry"><span class="sl"><span>Discuss your project</span></span></a>
+  <a class="hero-cta" href="https://www.linkedin.com/in/sithumlahiru/" target="_blank" rel="noopener"><span class="sl"><span>Contact</span></span></a>
 </section>
 
 <style>
-#work{overflow-x:clip}   /* the 3D tilt pokes past the screen edges; without this phones get a wider page */
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5);align-items:start}
 .col{display:flex;flex-direction:column;gap:var(--s5)}
 .card{display:block;text-decoration:none;color:var(--ink)}
@@ -262,12 +261,6 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]),html.has-cdot textare
 .meta-t{margin-top:var(--s2);font:600 var(--t-titlem-s)/var(--t-titlem-l) var(--font-sans);letter-spacing:var(--t-titlem-t)}
 .meta-m{font:400 var(--t-bodym-s)/var(--t-bodym-l) var(--font-sans);color:var(--text-muted);letter-spacing:var(--t-bodym-t)}
 @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr);gap:var(--s10)}.col{gap:var(--s10)}}
-/* grid starts leaning back in 3D (top edge recedes, lower part comes forward) and lies flat as you scroll */
-@media (prefers-reduced-motion:no-preference){
-  .grid.tilt{transform:perspective(1100px) rotateX(calc(var(--tilt,0) * 1deg));transform-origin:50% 160px;will-change:transform}
-  .card.fold{transform:perspective(1100px) rotateX(calc(var(--fold,0) * 1deg))!important;transform-origin:50% 160px;will-change:transform}
-}
-
 .media>video.cover,.media>img.cover{width:100%;height:100%;object-fit:cover;display:block;background:#eee}
 </style>
 <section class="wrap" id="work" aria-label="Selected work">
@@ -664,48 +657,8 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
       fontsReady.then(start); setTimeout(start,1000);
     }
   }
-  // 3D tilt on the work grid: 24° as its top enters the bottom of the screen, flat once it has risen 60% of a screen
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    const grid=document.querySelector('#work .grid'), work=document.getElementById('work');
-    let queued=false, last=-1;
-    const paint=()=>{
-      queued=false;
-      const p=Math.min(1,Math.max(0,(scrollY+innerHeight-work.offsetTop)/(innerHeight*.6)));   // offsetTop ignores the tilt itself
-      const t=(1-p*p*(3-2*p))*24;                         // smoothstep, eased to flat
-      if(Math.abs(t-last)<.01) return; last=t;
-      grid.classList.toggle('tilt',t>.01);                // drop the transform entirely once flat, so text stays crisp
-      grid.style.setProperty('--tilt',t.toFixed(2));
-    };
-    const req=()=>{ if(!queued){ queued=true; requestAnimationFrame(paint); } };
-    addEventListener('scroll',req,{passive:true}); addEventListener('resize',req); addEventListener('hashchange',()=>{ last=-1; req(); });
-    paint();
-  }
-  // mobile: each later card folds in the same way as it rises from the bottom of the screen (replaces the fade-up reveal)
-  const phone=matchMedia('(max-width:760px)').matches;
-  if(phone && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-    const cards=[...document.querySelectorAll('#work .card')].slice(1);
-    let queued=false, tops=[];
-    const docTop=el=>{ let y=0; for(let n=el;n;n=n.offsetParent) y+=n.offsetTop; return y; };   // ignores transforms, so no feedback
-    const measure=()=>{ tops=cards.map(docTop); };
-    const paint=()=>{
-      queued=false; const vh=innerHeight;
-      cards.forEach((c,i)=>{
-        const y=tops[i]-scrollY;                                         // card top in the viewport
-        const p=Math.min(1,Math.max(0,(vh-y)/(vh*.6)));                  // 0 entering at the bottom, 1 after rising 60% of a screen
-        const t=(1-p*p*(3-2*p))*24;
-        c.classList.toggle('fold',t>.01);
-        c.style.setProperty('--fold',t.toFixed(2));
-      });
-    };
-    const req=()=>{ if(!queued){ queued=true; requestAnimationFrame(paint); } };
-    addEventListener('scroll',req,{passive:true});
-    addEventListener('resize',()=>{ measure(); req(); });
-    addEventListener('load',()=>{ measure(); req(); });
-    if('ResizeObserver' in window) new ResizeObserver(()=>{ measure(); req(); }).observe(document.querySelector('#work .grid'));
-    measure(); paint();
-  }
   // reveal the remaining work cards on scroll (cards 1 and 2 come in with the load sequence)
-  if(!phone && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window){
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window){
     const later=[...document.querySelectorAll('#work .card')].filter(c=>c.previousElementSibling);
     later.forEach(c=>c.classList.add('rv'));
     const cardIO=new IntersectionObserver(entries=>{
