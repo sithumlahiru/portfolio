@@ -479,15 +479,13 @@ html:not(.dark) .theme .sun,html.dark .theme .moon{display:none}
 .cs-media:fullscreen .vc{bottom:max(var(--s5),env(safe-area-inset-bottom))}
 @media(prefers-reduced-motion:reduce){.vc{transition:none}}
 .cs-gallery{display:grid;gap:var(--s5)}
-.cs-gallery figure{margin:0;border-radius:var(--r-md);overflow:hidden;background:var(--surface-subtle)}
-.cs-gallery img,.cs-gallery video{width:100%;height:auto;display:block}
 .cs-sheet .cs-gallery-empty{display:none}
-.cs-sheet:not(.v-visuals) .cs-gallery{display:none}   /* Walkthrough ends at the NDA banner; the extra visuals live in Showcase */
+.cs-sheet:not(.v-visuals) .cs-gallery{display:none}   /* filled from the walkthrough by fillShowcase() */
 /* Visuals view: hide the reading parts, keep the columns where they are so nothing jumps sideways */
 .v-visuals .cs-toc{visibility:hidden}
 .v-visuals .facts,.v-visuals .cs-body{display:none}
 .v-visuals .cs-gallery{margin-top:var(--s5)}
-.cs-sheet.v-visuals .cs-gallery-empty{display:block;margin-top:var(--s5)}
+.cs-sheet.v-visuals .cs-gallery:empty+.cs-gallery-empty{display:block;margin-top:var(--s5)}
 .cs-body{margin:0;padding-top:clamp(64px,8vw,100px)}
 .cs-body h3{margin:var(--s7) 0 var(--s2);font:var(--t-card-w) var(--t-card-s)/var(--t-card-l) var(--font-sans);letter-spacing:var(--t-card-t);color:var(--t-card-c,var(--text-muted))}
 .cs-body section{margin-bottom:clamp(48px,6vw,72px)}
@@ -874,7 +872,6 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
   // timeline: when you worked on it, e.g. '2021 – 2024' or '4 weeks' (default: year)
   // hero / heroPoster: optional video and poster at the top of the case study (default: the home card's slug.mp4 and poster)
   // head: optional header for one case study inside a project: title, line (hl = word shown in blue) and tags, in place of the facts row
-  // visuals: images/videos in media/ shown in both views (Visuals view shows only these), e.g. visuals:['macroactive-01.webp','macroactive-02.mp4']
   const D = 'Draft placeholder — replace with your case study.';
 
   // MacroActive write-up: one chapter per feature. Every chapter goes through chapter(), so they all share one layout:
@@ -1111,13 +1108,13 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
   const projects = [
     {slug:'macroactive', name:'MacroActive', year:'2024', line:'End-to-end solution for any fitness business', tags:['Health & Fitness','SAAS'], poster:'macroactive.jpg', story:MACROACTIVE_FEATURES,
       overview:'MacroActive gives fitness businesses one place to run their coaching. Coaches manage training, nutrition and community for their members, who follow it all on their phone, the web or their watch. I designed features across the product, from subscriptions and period tracking to a workout app for the watch.',
-      did:['Product design','User research','Interaction design','Prototyping & testing','Design system'], timeline:'2021 – 2024', platform:'Mobile, Web, Watch', visuals:['macroactive-current-signup.mp4']},
-    {slug:'eventbook', name:'EventBook', year:'2025', line:'Schedule, plan and execute events with AI', tags:['AI','0-to-1'], poster:'eventbook.webp', story:PLACEHOLDER, role:'Design Lead', did:['Product design from the ground up','AI-powered workflows','Event manager and vendor tools'], timeline:'4 weeks', platform:'Web, Mobile', visuals:['eventbook-cs.mp4']},
-    {slug:'fitzky', name:'Fitzky', year:'2026', line:'Single membership for fitness, shopping & event booking', tags:['Health & Fitness','eCommerce'], poster:'fitzky.webp', story:PLACEHOLDER, role:'Senior Product Designer', platform:'Web, Mobile', visuals:['fitzky-cs.mp4']},
-    {slug:'dome', name:'Dome', year:'2025', line:'Real estate investing, reimagined', tags:['Real Estate','0-to-1'], poster:'dome.webp', story:PLACEHOLDER, role:'Senior Product Designer', platform:'Web, iOS', visuals:['dome-cs.mp4']},
+      did:['Product design','User research','Interaction design','Prototyping & testing','Design system'], timeline:'2021 – 2024', platform:'Mobile, Web, Watch'},
+    {slug:'eventbook', name:'EventBook', year:'2025', line:'Schedule, plan and execute events with AI', tags:['AI','0-to-1'], poster:'eventbook.webp', story:PLACEHOLDER, role:'Design Lead', did:['Product design from the ground up','AI-powered workflows','Event manager and vendor tools'], timeline:'4 weeks', platform:'Web, Mobile'},
+    {slug:'fitzky', name:'Fitzky', year:'2026', line:'Single membership for fitness, shopping & event booking', tags:['Health & Fitness','eCommerce'], poster:'fitzky.webp', story:PLACEHOLDER, role:'Senior Product Designer', platform:'Web, Mobile'},
+    {slug:'dome', name:'Dome', year:'2025', line:'Real estate investing, reimagined', tags:['Real Estate','0-to-1'], poster:'dome.webp', story:PLACEHOLDER, role:'Senior Product Designer', platform:'Web, iOS'},
     {slug:'duo', name:'Duo', year:'2026', line:'A digital fitness partner for workout, sleep and recover', tags:['Health & Fitness','Concept'], poster:'duo.webp', story:PLACEHOLDER, role:'Senior Product Designer', platform:'iOS'}
   ].map(p=>({
-    overview: null, problem: null, approach: null, outcome: null, did: [], visuals: [], ...p
+    overview: null, problem: null, approach: null, outcome: null, did: [], ...p
   }));
   const bySlug = Object.fromEntries(projects.map(p=>[p.slug,p]));
   const esc = t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1161,14 +1158,13 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
           <a class="nda-cta" href="mailto:sithumlahiru.ux@gmail.com?subject=Case%20study%20walkthrough"><span class="sl"><span>Get in touch</span></span></a>
         </section>`}
       </div>
-      <div class="cs-gallery">${p.visuals.map(f=>/\.(mp4|webm|mov)$/i.test(f)
-        ? `<figure><video autoplay muted loop playsinline preload="metadata" aria-label="${esc(p.name)} visual"><source src="media/${esc(f)}"></video></figure>`
-        : `<figure><img src="media/${esc(f)}" alt="${esc(p.name)} visual" loading="lazy" decoding="async"></figure>`).join('')}</div>
-      ${p.visuals.length?'':`<span class="draft cs-gallery-empty">Add images and videos to <code>visuals</code> for ${esc(p.name)} and they show here.</span>`}
+      <div class="cs-gallery"></div>
+      <span class="draft cs-gallery-empty">Photos and videos added to the ${esc(p.name)} walkthrough show here.</span>
       <nav class="next" aria-label="More projects"><h3 class="next-h" data-no-toc>More projects</h3><div class="next-grid">${nexts.map((n,k)=>
         `<a class="ncard" href="#${n.slug}" data-next data-kbd="${k?'D':'A'}" data-kbd-label="${k?'Next':'Previous'} project"><img src="media/${n.poster}" alt="" loading="lazy" decoding="async"><span class="ncard-name">${esc(n.name)}</span></a>`).join('')}</div></nav>
       </div>
       </div>`;
+    fillShowcase();
     sheet.querySelectorAll('video').forEach(v=>{ if(still){ v.removeAttribute('autoplay'); v.pause(); } else { v.muted = true; v.play().catch(()=>{}); } });
     playerFor(sheet.querySelector('.cs-media'));
     setView(view, false);                                   // open in the mode the visitor last chose
@@ -1268,6 +1264,13 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
     if(first) tabs.classList.add('nt');
     tabs.style.setProperty('--tx', on.offsetLeft+'px'); tabs.style.setProperty('--tw', on.offsetWidth+'px');
     if(first){ void tabs.offsetWidth; tabs.classList.remove('nt'); }
+  }
+  // Showcase: copies of the walkthrough's photos and videos, in the order they appear there.
+  // Stand-ins (alt text starting "Placeholder") and drawn phone screens are left out, so real media shows up as soon as it's added.
+  function fillShowcase(){
+    const real = [...sheet.querySelectorAll('.cs-body :is(.st-feature-media,.feat-shot)')]
+      .filter(b=>[...b.querySelectorAll('img,video')].some(m=>!/^Placeholder/.test(m.alt||'')));
+    sheet.querySelector('.cs-gallery').replaceChildren(...real.map(b=>b.cloneNode(true)));
   }
   function setView(v, user){
     view = v;
