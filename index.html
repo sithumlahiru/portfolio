@@ -118,10 +118,11 @@ mark{background:linear-gradient(var(--highlight),var(--highlight)) no-repeat 0 0
 .mw{display:inline-block;animation:maskUp 1.1s var(--ease-out) var(--d,0s) both}   /* one word; words on the same line share a delay (see maskLines) */
 .tx-wait{opacity:0}
 @keyframes inRise{0%{transform:translate3d(0,56px,0);opacity:0}35%{opacity:1}100%{transform:none;opacity:1}}
-html.ld :is(.brand svg,.links .sl,.hero-badges,.hero h1,.hero-cta),html.ld .grid .card:first-child .media{opacity:0}
-html.ld.go :is(.brand svg,.links .sl,.hero-badges,.hero h1,.hero-cta){opacity:1}
+html.ld :is(.brand svg,.links .sl,.hero-badges,.hero h1,.hero-cta,.work-h),html.ld .grid .card:first-child .media{opacity:0}
+html.ld.go :is(.brand svg,.links .sl,.hero-badges,.hero h1,.hero-cta,.work-h){opacity:1}
 html.ld.go :is(.brand svg,.links .sl){animation:maskUp 1.1s var(--ease-out) both}
 html.ld.go .hero-badges{animation:maskUp 1.1s var(--ease-out) .08s both}
+html.ld.go .work-h{animation:maskUp 1.1s var(--ease-out) .5s both}
 html.ld.go .hero-cta{animation:maskUp 1.1s var(--ease-out) .5s both}
 html.ld.go .grid .col:first-child>.card:first-child .media{animation:inRise 1.7s var(--ease-out) .65s both}
 html.ld.go .grid .col:last-child>.card:first-child .media{animation:inRise 1.7s var(--ease-out) .8s both}
@@ -196,7 +197,7 @@ if(document.documentElement.classList.contains('sp')){
 
 <style>
 /* hero: badge above a two-tone headline, button at the right edge on the headline's last line */
-.hero{display:grid;grid-template-columns:minmax(0,67fr) minmax(0,33fr);align-items:end;padding-top:clamp(62px,7.3vw,137px);padding-bottom:clamp(83px,11vw,205px)}
+.hero{display:grid;grid-template-columns:minmax(0,67fr) minmax(0,33fr);align-items:end;padding-top:clamp(62px,7.3vw,137px);padding-bottom:clamp(48px,calc(11vw - 57px),148px)}   /* 57px less than before: the Select Work label takes that space, so the cards stay put */
 /* three pills share one slot: each drops in from above and pushes the last one down and out, in a loop (hover pauses) */
 .hero-badges{--turn:9.6s;grid-column:1/-1;justify-self:start;display:grid;overflow:hidden;list-style:none;margin:0 0 clamp(16px,1.6vw,28px);padding:0}
 .hero-badges .hero-badge{grid-area:1/1;transform:translateY(calc(-100% - 6px))}
@@ -239,6 +240,8 @@ if(document.documentElement.classList.contains('sp')){
 </section>
 
 <style>
+/* same look as the section labels in the case studies (.st-eye) */
+.work-h{margin:0 0 var(--s5);padding-bottom:16px;border-bottom:1px solid var(--surface-subtle);font:var(--t-label-w) var(--t-label-s)/var(--t-label-l) var(--font-sans);letter-spacing:var(--t-label-t);color:var(--t-label-c,var(--text-muted))}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5);align-items:start}
 .col{display:flex;flex-direction:column;gap:var(--s5)}
 .card{display:block;text-decoration:none;color:var(--ink)}
@@ -252,7 +255,8 @@ if(document.documentElement.classList.contains('sp')){
 @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr);gap:var(--s10)}.col{gap:var(--s10)}}
 .media>video.cover,.media>img.cover{width:100%;height:100%;object-fit:cover;display:block;background:#eee}
 </style>
-<section class="wrap" id="work" aria-label="Selected work">
+<section class="wrap" id="work" aria-labelledby="work-h">
+  <h2 class="work-h" id="work-h">Select Work</h2>
   <div class="grid">
     <div class="col">
       <a class="card" href="#macroactive">
