@@ -586,6 +586,7 @@ html:not(.dark) .theme .sun,html.dark .theme .moon{display:none}
 
 <style>
 .foot{position:relative;background:var(--ink);color:var(--surface);overflow:hidden;isolation:isolate}
+html.dark .foot{background:color-mix(in srgb,var(--ink) 50%,#000)}   /* a step darker than the dark page, so the footer still reads as its own block */
 /* One broad glow rises from below the edge without changing shape. */
 .foot::before{content:"";position:absolute;inset:auto -10% 0;height:74%;z-index:-1;pointer-events:none;
   background:radial-gradient(76% 100% at 50% 100%,
