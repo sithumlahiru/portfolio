@@ -960,13 +960,27 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
       })
     ].join('')
   };
+  // Placeholder write-up for projects without real content yet: two empty features in the same layout as MacroActive.
+  // Replace story:placeholder(...) on a project with its own {body:[chapter({...})].join('')}, or remove it to show the NDA note instead.
+  const BLANK = phone(`<b class="mock-h">Screenshot</b><span class="mock-p">Add an image here.</span>`);
+  const placeholder = (slug, poster) => ({ body: ['one','two'].map(n=>chapter({
+    id:`${slug}-feature-${n}`, name:`Feature ${n}`,
+    banner:`<div class="st-feature-media">${shot(poster,'Placeholder image')}</div>`,
+    challenge:'Add one sentence on the goal of this feature and who it was for.',
+    points:['one','two','three','four'].map(k=>[`Challenge ${k}`,'Add a sentence on what made this part hard to design.']),
+    rows:['one','two','three'].map(k=>({title:`Part ${k}`, label:'Placeholder screenshot', shot:BLANK, text:[
+      'Add what this part of the feature does and how people use it.',
+      'Add why it was designed this way and what it improved.']})),
+    outcome:'Add one sentence on what changed because of this feature.',
+    stats:STANDIN.stats
+  })).join('') });
   const projects = [
     {slug:'macroactive', name:'MacroActive', year:'2024', line:'End-to-end solution for any fitness business', tags:['Health & Fitness','SAAS'], poster:'macroactive.jpg', story:MACROACTIVE_FEATURES,
       role:'Senior Product Designer', platform:'Mobile, Web, Watch', visuals:['macroactive-current-signup.mp4']},
-    {slug:'fitzky', name:'Fitzky', year:'2026', line:'Single membership for fitness, shopping & event booking', tags:['Health & Fitness','eCommerce'], poster:'fitzky.webp', role:'Senior Product Designer', platform:'Web, Mobile', visuals:['fitzky-cs.mp4']},
-    {slug:'eventbook', name:'EventBook', year:'2025', line:'Schedule, plan and execute events with AI', tags:['AI','0-to-1'], poster:'eventbook.webp', role:'Design Lead', platform:'Web, Mobile', visuals:['eventbook-cs.mp4']},
-    {slug:'dome', name:'Dome', year:'2025', line:'Real estate investing, reimagined', tags:['Real Estate','0-to-1'], poster:'dome.webp', role:'Senior Product Designer', platform:'Web, iOS', visuals:['dome-cs.mp4']},
-    {slug:'duo', name:'Duo', year:'2026', line:'A digital fitness partner for workout, sleep and recover', tags:['Health & Fitness','Concept'], poster:'duo.webp', role:'Senior Product Designer', platform:'iOS'}
+    {slug:'fitzky', name:'Fitzky', year:'2026', line:'Single membership for fitness, shopping & event booking', tags:['Health & Fitness','eCommerce'], poster:'fitzky.webp', story:placeholder('fitzky','fitzky.webp'), role:'Senior Product Designer', platform:'Web, Mobile', visuals:['fitzky-cs.mp4']},
+    {slug:'eventbook', name:'EventBook', year:'2025', line:'Schedule, plan and execute events with AI', tags:['AI','0-to-1'], poster:'eventbook.webp', story:placeholder('eventbook','eventbook.webp'), role:'Design Lead', platform:'Web, Mobile', visuals:['eventbook-cs.mp4']},
+    {slug:'dome', name:'Dome', year:'2025', line:'Real estate investing, reimagined', tags:['Real Estate','0-to-1'], poster:'dome.webp', story:placeholder('dome','dome.webp'), role:'Senior Product Designer', platform:'Web, iOS', visuals:['dome-cs.mp4']},
+    {slug:'duo', name:'Duo', year:'2026', line:'A digital fitness partner for workout, sleep and recover', tags:['Health & Fitness','Concept'], poster:'duo.webp', story:placeholder('duo','duo.webp'), role:'Senior Product Designer', platform:'iOS'}
   ].map(p=>({
     overview: null, problem: null, approach: null, outcome: null, visuals: [], ...p
   }));
