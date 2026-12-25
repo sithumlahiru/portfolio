@@ -68,7 +68,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Faculty+Glyphic&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Faculty+Glyphic&family=Geist:wght@400..700&display=swap">
 <!-- type:start · managed by /site/styles, edits inside this block get replaced -->
 <style>
 :root{
@@ -123,7 +123,7 @@
 /* VOICE: quiet, confident, first person — type does the shouting.
    IDEA: a gallery wall — white page, framed work, a name signed at the bottom.
    PICTURE: the two-column work grid, each card a project cover.
-   COLOUR and TYPE: Sithum Lahiru DS — #fff, ink #121212, one blue #1951D4; Faculty Glyphic (titles) + Helvetica (everything else).
+   COLOUR and TYPE: Sithum Lahiru DS — #fff, ink #121212, one blue #1951D4; Faculty Glyphic (titles) + Geist (everything else).
    LAYOUT: nav, hero (badge, two-tone headline, button on the right), masonry grid, narrow bio column, experience list, dark footer with wordmark. */
 :root{color-scheme:light;
   /* --dk: 0 = light, 1 = dark; stays 0 now that the work grid no longer fades the page to dark */
@@ -131,7 +131,7 @@
   --surface:color-mix(in srgb,#121212 var(--dk-pct),#fff);--surface-subtle:color-mix(in srgb,#2a2a2a var(--dk-pct),#ebebeb);--surface-inverse:#121212;
   --ink:color-mix(in srgb,#fff var(--dk-pct),#121212);--text-secondary:color-mix(in srgb,#b3b3b3 var(--dk-pct),#555);--text-muted:color-mix(in srgb,#9a9a9a var(--dk-pct),#767676);--on-inverse:#fff;--accent:#1951d4;--overlay-tag:rgba(0,0,0,.16);--highlight:color-mix(in srgb,#2f6bff 26%,#fff);
   --s1:4px;--s2:8px;--s2-5:10px;--s3:12px;--s5:20px;--s7:28px;--s10:40px;--r-sm:4px;--r-md:8px;--r-lg:12px;--gutter:20px;
-  --font-display:"Faculty Glyphic",Optima,sans-serif;--font-sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
+  --font-display:"Faculty Glyphic",Optima,sans-serif;--font-sans:Geist,"Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{margin:0;background:linear-gradient(#ededed,rgba(237,237,237,0)) no-repeat 0 0/100% 88px var(--surface);color:var(--ink);font:500 var(--t-body-s)/var(--t-body-l) var(--font-sans);letter-spacing:var(--t-body-t);overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -242,7 +242,7 @@ if(document.documentElement.classList.contains('sp')){
 .sl{position:relative;display:inline-block;white-space:nowrap}
 .sl>span,.sl::after{-webkit-mask-size:500% 100%;mask-size:500% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:78% 0;mask-position:78% 0}
 .sl>span{display:block;-webkit-mask-image:linear-gradient(90deg,#000 38%,transparent 42%,transparent 58%,#000 62%);mask-image:linear-gradient(90deg,#000 38%,transparent 42%,transparent 58%,#000 62%)}
-.sl::after{content:"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\";content:"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\" / "";position:absolute;inset:0;margin:0 auto;width:100%;width:round(down,100%,.278em);overflow:hidden;letter-spacing:0;pointer-events:none;
+.sl::after{content:"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\";content:"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\" / "";position:absolute;inset:0;margin:0 auto;width:100%;width:round(down,100%,.278em);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;overflow:hidden;letter-spacing:0;pointer-events:none;
   -webkit-mask-image:linear-gradient(90deg,transparent 38%,#000 42%,#000 58%,transparent 62%);mask-image:linear-gradient(90deg,transparent 38%,#000 42%,#000 58%,transparent 62%)}
 @media(hover:hover) and (pointer:fine){:is(a,button):hover>.sl>span,:is(a,button):hover>.sl::after{-webkit-mask-position:22% 0;mask-position:22% 0;transition:-webkit-mask-position .9s cubic-bezier(.4,0,.3,1),mask-position .9s cubic-bezier(.4,0,.3,1)}}
 :is(a,button):focus-visible>.sl>span,:is(a,button):focus-visible>.sl::after{-webkit-mask-position:22% 0;mask-position:22% 0;transition:-webkit-mask-position .9s cubic-bezier(.4,0,.3,1),mask-position .9s cubic-bezier(.4,0,.3,1)}
@@ -670,7 +670,8 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
   if(!document.documentElement.classList.contains('ld')) started();
   if(document.documentElement.classList.contains('ld')){
     const root = document.documentElement, splash = root.classList.contains('sp');
-    const start=()=>{ if(start.done) return; start.done=true; requestAnimationFrame(()=>{ maskLines([document.querySelector('.hero h1')], .16); root.classList.add('go'); started(); });
+    const start=()=>{ if(start.done) return; start.done=true; requestAnimationFrame(()=>{ if(!root.classList.contains('ld')) return;   // a background tab can deliver this frame late, when the page is already showing
+      maskLines([document.querySelector('.hero h1')], .16); root.classList.add('go'); started(); });
       // drop the intro hooks when finished so nothing lingers
       setTimeout(()=>{ root.classList.remove('ld','go'); started(); },3400); };   // started() again in case a background tab held the frame back
     const fontsReady = (document.fonts&&document.fonts.ready||Promise.resolve());
