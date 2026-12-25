@@ -552,6 +552,7 @@ html:not(.dark) .theme .sun,html.dark .theme .moon{display:none}
 .mock-days{display:flex;gap:7%;width:100%;font:500 8.5px/1 var(--font-sans);color:var(--text-muted)}
 .mock-days span{flex:1}
 .st-sub{margin-top:clamp(48px,6vw,84px)}
+@media(max-width:760px){.st-sub+.st-sub{margin-top:80px}}   /* phones: more room between Goal, Research, Solution and Outcomes */
 .cs-main .st-eye{margin:0 0 16px;font:var(--t-label-w) var(--t-label-s)/var(--t-label-l) var(--font-sans);letter-spacing:var(--t-label-t);color:var(--t-label-c,var(--text-muted))}
 .st-story .st-eye{margin-bottom:var(--s5);padding-bottom:16px;border-bottom:1px solid var(--surface-subtle)}   /* same line as the one above the Solution rows */
 .st-story p.st-statement{margin:0 0 var(--s3);max-width:44ch;font:var(--t-heading-w) var(--t-heading-s)/var(--t-heading-l) var(--font-sans);letter-spacing:var(--t-heading-t);color:var(--t-heading-c,var(--text-muted));text-wrap:balance}
