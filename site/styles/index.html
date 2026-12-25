@@ -123,26 +123,18 @@ h3.sub small{display:block;font:400 14px/19.6px var(--font-sans);color:var(--tex
 .ctl .fixed{grid-column:1/-1;margin:0;font:400 13px/18px var(--font-sans);color:var(--text-muted)}
 @media (max-width:899px){.ctl input,.ctl select{font-size:16px}}   /* below 16px, iPhones zoom the page on focus */
 
-/* apply bar */
+/* changes bar */
 .apply{position:fixed;inset:auto 0 0 0;z-index:15;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:12px var(--gutter);background:#fff;border-top:1px solid var(--surface-subtle);font:500 14px/20px var(--font-sans);letter-spacing:0}
 @media (min-width:900px){.apply{left:240px}}
-.apply p{flex:1 1 200px;margin:0;color:var(--text-secondary)}
+.apply p{flex:1 1 160px;margin:0;color:var(--text-secondary)}
+@media (max-width:599px){.apply p{flex-basis:100%}.apply .primary{flex:1}}
 .apply p.dirty{color:var(--ink);font-weight:600}
 .apply p.err{color:#c0262d}
-.btn,.apply select{height:36px;padding:0 14px;border-radius:8px;border:1px solid #d6d6d6;background:#fff;color:var(--ink);font:500 14px/1 var(--font-sans);letter-spacing:0;cursor:pointer;white-space:nowrap}
+.btn{height:36px;padding:0 14px;border-radius:8px;border:1px solid #d6d6d6;background:#fff;color:var(--ink);font:500 14px/1 var(--font-sans);letter-spacing:0;cursor:pointer;white-space:nowrap}
 .btn:hover:not(:disabled){background:#f4f4f4}
 .btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
 .btn.primary:hover:not(:disabled){background:#333}
 .btn:disabled{opacity:.4;cursor:not-allowed}
-dialog{border:0;border-radius:12px;padding:24px;width:min(460px,calc(100vw - 40px));font:400 14px/20px var(--font-sans);letter-spacing:0;box-shadow:0 20px 60px rgba(0,0,0,.25)}
-dialog::backdrop{background:rgba(18,18,18,.5)}
-dialog h2{margin:0 0 8px;font:600 18px/25px var(--font-sans)}
-dialog ol{margin:0 0 16px;padding-left:20px;color:var(--text-secondary)}
-dialog input[type=password]{display:block;width:100%;height:40px;margin:4px 0 12px;padding:0 10px;border:1px solid #d6d6d6;border-radius:6px;font:400 16px/1 var(--font-sans)}
-dialog .err{margin:12px 0 0;color:#c0262d}
-dialog .err:empty{display:none}
-dialog .acts{display:flex;gap:8px;margin-top:20px}
-
 .tag{display:inline-flex;align-items:center;padding:4px 8px;border-radius:4px;font:600 14px/19.6px var(--font-sans);letter-spacing:.14px;background:var(--surface-subtle)}
 mark{background:var(--highlight);color:inherit;padding:0 .08em;border-radius:2px}
 
@@ -187,7 +179,7 @@ mark{background:var(--highlight);color:inherit;padding:0 .08em;border-radius:2px
 <main>
   <div class="hero">
     <h1>Styles</h1>
-    <p>Every colour, font and text style used on sithum.design, taken from the site’s CSS. Click a colour to copy its value. Change a text style’s size, line height or letter spacing, then press Apply to update the whole site.</p>
+    <p>Every colour, font and text style used on sithum.design, taken from the site’s CSS. Click a colour to copy its value. Change any text style, then press Copy Claude prompt and paste it to Claude to update the site.</p>
   </div>
 
   <section id="colours">
@@ -234,32 +226,14 @@ mark{background:var(--highlight);color:inherit;padding:0 .08em;border-radius:2px
 
 <div class="apply" id="apply">
   <p id="status" role="status" aria-live="polite">Loading text styles…</p>
-  <button class="btn" type="button" id="connectBtn">Connect GitHub</button>
-  <select id="branch" aria-label="Where to apply"><option value="staging">staging</option><option value="main">main (live site)</option></select>
   <button class="btn" type="button" id="discardBtn" disabled>Discard</button>
-  <button class="btn primary" type="button" id="applyBtn" disabled>Apply to staging</button>
+  <button class="btn primary" type="button" id="copyBtn" disabled>Copy Claude prompt</button>
 </div>
-
-<dialog id="connect">
-  <form id="connectForm">
-    <h2>Connect GitHub</h2>
-    <ol>
-      <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → New fine-grained token</a>.</li>
-      <li>Repository access: only <b>portfolio</b>.</li>
-      <li>Permissions: <b>Contents</b> → Read and write.</li>
-      <li>Generate it and paste it below. The SEO console uses the same token.</li>
-    </ol>
-    <label>Token<input type="password" id="token" placeholder="github_pat_…" spellcheck="false" autocomplete="off"></label>
-    <label><input type="checkbox" id="remember" checked> Remember on this browser</label>
-    <p class="err" id="connectErr" role="alert"></p>
-    <div class="acts"><button class="btn" type="button" id="forgetBtn">Forget token</button><span style="flex:1"></span><button class="btn" type="button" id="cancelBtn">Cancel</button><button class="btn primary">Connect</button></div>
-  </form>
-</dialog>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script type="module">
-import { applyType, withEdits, sizeCss, lineCss, trackCss } from './type.js';
+import { withEdits, sizeCss, lineCss, trackCss } from './type.js';
 
 // ---------- colours (from index.html's CSS) ----------
 const COLOURS = [
@@ -339,15 +313,12 @@ document.getElementById('nColours').textContent = COLOURS.length;
 // [group, name, css font, letter-spacing, extra css, selector, where used, sample]
 const FAMILY = { display: 'var(--font-display)', heading: 'var(--font-sans)', body: 'var(--font-sans)' };
 const GROUP_NAMES = { display: 'Titles · Faculty Glyphic', heading: 'Headings · System UI', body: 'Text · System UI' };
-const REPO = 'sithumlahiru/portfolio';
-const TOKEN_KEY = 'seo-console-token';   // shared with /site/seo
-const LIVE = { staging: 'the staging site', main: 'sithum.design' };
 const $ = (id) => document.getElementById(id);
 
 let list = [];          // type.json as last loaded or applied
 let edits = {};         // { id: { min, max, size, phone, line, track, weight, color } }, only values that differ from list
 const bad = new Map();  // input -> message
-let busy = false, ready = false, note = '', noteErr = false;
+let note = '', noteErr = false;
 
 // the controls each style gets: [key, label, unit, lowest, highest, step]
 function fieldsOf(t) {
@@ -462,118 +433,65 @@ function readRow(t) {
 }
 
 function update() {
-  const n = Object.keys(edits).length, dirty = n > 0 || bad.size > 0, b = $('branch').value;
+  const n = Object.keys(edits).length, dirty = n > 0 || bad.size > 0;
   const st = $('status');
-  st.textContent = busy ? `Applying to ${b}…`
-    : note || (bad.size ? [...bad.values()][0] : n ? `${n} text style${n > 1 ? 's' : ''} changed${getToken() ? '' : '. Connect GitHub to apply.'}` : 'No changes');
-  st.className = !busy && (noteErr && note || !note && bad.size) ? 'err' : dirty ? 'dirty' : '';
-  $('discardBtn').disabled = !dirty || busy;
-  $('applyBtn').disabled = !n || bad.size > 0 || busy || !ready || !getToken();
-  $('applyBtn').textContent = `Apply to ${b}`;
-  $('connectBtn').textContent = getToken() ? 'GitHub connected' : 'Connect GitHub';
-  $('branch').disabled = $('connectBtn').disabled = busy;
-  for (const { inputs, undo } of rows.values()) { undo.disabled = busy; for (const f of Object.values(inputs)) f.input.disabled = busy; }
+  st.textContent = note || (bad.size ? [...bad.values()][0] : n ? `${n} text style${n > 1 ? 's' : ''} changed` : 'No changes');
+  st.className = (note ? noteErr : bad.size) ? 'err' : dirty ? 'dirty' : '';
+  $('discardBtn').disabled = !dirty;
+  $('copyBtn').disabled = !n || bad.size > 0;
 }
 function say(text, isErr = false) { note = text; noteErr = isErr; update(); }
 
-// ---------- GitHub ----------
-const getToken = () => sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY) || '';
-function setToken(v, remember) {
-  localStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem(TOKEN_KEY);
-  if (v) (remember ? localStorage : sessionStorage).setItem(TOKEN_KEY, v);
-}
-async function gh(path, body, method = body ? 'POST' : 'GET', accept = 'application/vnd.github+json') {
-  const res = await fetch(`https://api.github.com/repos/${REPO}${path}`, {
-    method, cache: 'no-store', body: body && JSON.stringify(body),
-    headers: { Authorization: 'Bearer ' + getToken(), Accept: accept, 'X-GitHub-Api-Version': '2022-11-28' },
-  });
-  if (!res.ok) {
-    const j = await res.json().catch(() => ({}));
-    throw Object.assign(new Error(`${res.status} ${j.message || res.statusText}`), { status: res.status });
-  }
-  return accept.includes('raw') ? res.text() : res.json();
-}
-const getRaw = (path, ref) => gh(`/contents/${path}?ref=${encodeURIComponent(ref)}`, null, 'GET', 'application/vnd.github.raw+json');
-
 async function load() {
-  const b = $('branch').value;
-  ready = false;
   let msg = '';
   try {
-    if (getToken()) list = JSON.parse(await getRaw('site/styles/type.json', b));
-    else {
-      const r = await fetch('./type.json', { cache: 'no-store' });
-      if (!r.ok) throw new Error(r.status);
-      list = await r.json();
-    }
-    ready = true;
-  } catch (e) {
-    msg = e.status === 404 ? `${b} doesn’t have editable text styles yet. Merge staging into it first.`
-      : `Couldn’t read the text styles from ${b} (${e.message}).`;
-    if (!list.length) list = await fetch('./type.json').then((r) => r.json()).catch(() => []);
-  }
+    const r = await fetch('./type.json', { cache: 'no-store' });
+    if (!r.ok) throw new Error(r.status);
+    list = await r.json();
+  } catch (e) { msg = `Couldn’t load the text styles (${e.message}). Reload to try again.`; }
   edits = {};
   buildRows();
   say(msg, !!msg);
 }
 
-$('applyBtn').onclick = async () => {
-  const b = $('branch').value;
-  if (b === 'main' && !confirm('This publishes straight to the live site, sithum.design. Continue?')) return;
-  busy = true; note = ''; update();
-  try {
-    // start from what's on the branch now, so changes made elsewhere are kept
-    const head = (await gh(`/git/ref/heads/${b}`)).object.sha;
-    const [base, html, json] = await Promise.all([gh(`/git/commits/${head}`), getRaw('index.html', head), getRaw('site/styles/type.json', head)]);
-    const next = withEdits(JSON.parse(json), edits);
-    const tree = await gh('/git/trees', { base_tree: base.tree.sha, tree: [
-      { path: 'index.html', mode: '100644', type: 'blob', content: applyType(html, next) },
-      { path: 'site/styles/type.json', mode: '100644', type: 'blob', content: '[\n' + next.map((t) => '  ' + JSON.stringify(t)).join(',\n') + '\n]\n' },
-    ] });
-    if (tree.sha !== base.tree.sha) {
-      const names = next.filter((t) => edits[t.id]).map((t) => t.name);
-      const commit = await gh('/git/commits', { message: `Update text styles: ${names.length > 4 ? names.length + ' styles' : names.join(', ')}`, tree: tree.sha, parents: [head] });
-      await gh(`/git/refs/heads/${b}`, { sha: commit.sha, force: false }, 'PATCH');
-    }
-    list = next; edits = {};
-    buildRows();
-    busy = false;
-    say(`Applied. ${LIVE[b][0].toUpperCase() + LIVE[b].slice(1)} updates in a minute or two.`);
-  } catch (e) {
-    busy = false;
-    say(`Couldn’t apply: ${e.message}.${e.status === 422 || e.status === 409 ? ' The branch just changed, so press Apply again.' : e.status === 401 || e.status === 403 ? ' Check that the token can write to the repo.' : ''}`, true);
+// ---------- Claude prompt ----------
+const FIELD_NAMES = { min: 'smallest size (phone)', max: 'largest size (desktop)', size: 'size', phone: 'size on phones', line: 'line height', track: 'letter spacing', weight: 'weight', color: 'colour' };
+function buildPrompt() {
+  const next = withEdits(list, edits);
+  const show = (t, k, v) => v + (k === 'track' ? t.unit : k === 'line' || k === 'weight' || k === 'color' ? '' : 'px');
+  const blocks = list.filter((t) => edits[t.id]).map((t) => {
+    const e = edits[t.id], n = next.find((x) => x.id === t.id), set = {};
+    for (const k of Object.keys(e)) { const f = k === 'min' || k === 'max' ? 'size' : k; set[f] = n[f]; }
+    return [`${t.name} (id "${t.id}")`, ...Object.keys(e).map((k) => `- ${FIELD_NAMES[k]}: ${show(t, k, valueOf(t, k))} → ${show(t, k, e[k])}`), `- set in type.json: ${JSON.stringify(set)}`].join('\n');
+  });
+  return `Apply these text style changes to my portfolio site.
+
+${blocks.join('\n\n')}
+
+How to apply:
+1. In site/styles/type.json, update only the fields listed above for each style id. Leave everything else as it is.
+2. From the repo root, rebuild the text settings block in index.html:
+   node --input-type=module -e "import fs from 'fs'; import { applyType } from './site/styles/type.js'; fs.writeFileSync('index.html', applyType(fs.readFileSync('index.html', 'utf8'), JSON.parse(fs.readFileSync('site/styles/type.json', 'utf8'))))"
+3. Check the home page and a case study on desktop and phone.
+4. Commit and push to staging only, not main.`;
+}
+$('copyBtn').onclick = async () => {
+  const text = buildPrompt();
+  try { await navigator.clipboard.writeText(text); }
+  catch {
+    // some embedded browsers block the clipboard API
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.cssText = 'position:fixed;opacity:0';
+    document.body.append(ta); ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove(); $('copyBtn').focus();
+    if (!ok) return say('Couldn’t copy. Your browser blocked the clipboard.', true);
   }
+  say('Prompt copied. Paste it to Claude.');
 };
 $('discardBtn').onclick = () => { edits = {}; buildRows(); say(''); };
-let lastBranch = $('branch').value;
-$('branch').onchange = async () => {
-  if ((Object.keys(edits).length || bad.size) && !confirm('Discard the changes you haven’t applied?')) { $('branch').value = lastBranch; return; }
-  lastBranch = $('branch').value;
-  if (getToken()) await load(); else update();
-};
 addEventListener('beforeunload', (e) => { if (Object.keys(edits).length || bad.size) e.preventDefault(); });
 
-$('connectBtn').onclick = () => { $('token').value = getToken(); $('connectErr').textContent = ''; $('connect').showModal(); };
-$('cancelBtn').onclick = () => $('connect').close();
-$('forgetBtn').onclick = () => { setToken(''); $('connect').close(); say(''); };
-$('connectForm').onsubmit = async (e) => {
-  e.preventDefault();
-  const v = $('token').value.trim();
-  if (!v) return;
-  const before = getToken();
-  setToken(v, $('remember').checked);
-  try {
-    const repo = await gh('');
-    if (repo.permissions && repo.permissions.push === false) throw new Error('it can read the repo but not write to it');
-    $('connect').close();
-    // keep anything already typed; Apply lays it over whatever is on the branch
-    if (Object.keys(edits).length || bad.size) say(''); else await load();
-  } catch (err) {
-    setToken(before, true);
-    $('connectErr').textContent = `That token didn’t work: ${err.message}.`;
-    update();
-  }
-};
 load();
 
 // ---------- copy ----------
