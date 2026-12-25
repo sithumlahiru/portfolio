@@ -94,14 +94,14 @@
 :root{color-scheme:light;
   --s1:4px;--s2:8px;--s2-5:10px;--s3:12px;--s5:20px;--s7:28px;--s10:40px;--r-sm:4px;--r-md:8px;--r-lg:12px;--gutter:20px;
   --font-display:"Faculty Glyphic",Optima,sans-serif;--font-sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-/* light colours. The parts listed after :root look the same in both themes (footer, phone screens, the gold Contact button, anything on top of images or a coloured background), so they always keep these. */
-:root,.foot,.hero-cta,.mock-phone,.vc,.tag.o,.cs-tip,.cs-tabs button[aria-pressed="true"],.cdot i,.cs-media:fullscreen{
+/* light colours. The parts listed after :root look the same in both themes (footer, phone screens, anything on top of images or a coloured background), so they always keep these. */
+:root,.foot,.mock-phone,.vc,.tag.o,.cs-tip,.cs-tabs button[aria-pressed="true"],.cdot i,.cs-media:fullscreen{
   /* the whole palette: 14 colours. Use these names, not raw values; for a one-off strength, color-mix() a token with transparent.
      Shown on /site/styles, so update COLOURS there when one changes. */
   --surface:#fff;--surface-soft:#f4f4f4;--surface-subtle:#ebebeb;--text-muted:#767676;--text-secondary:#555;--ink:#121212;
-  --accent:#1951d4;--notice:#f2522e;--success:#4ade80;--gold:#fdb913;
+  --accent:#1951d4;--notice:#f2522e;--success:#4ade80;--macroactive:#fdb913;
   --shade-soft:rgba(18,18,18,.16);--shade:rgba(18,18,18,.6);--tint:rgba(255,255,255,.16);--glass:rgba(255,255,255,.88)}
-/* dark colours: same names, set on <html class="dark"> by the theme button. --notice and --gold don't change. */
+/* dark colours: same names, set on <html class="dark"> by the theme button. --notice and --macroactive don't change. */
 html.dark{color-scheme:dark;
   --surface:#121212;--surface-soft:#1c1c1c;--surface-subtle:#2a2a2a;--text-muted:#9a9a9a;--text-secondary:#b3b3b3;--ink:#fff;
   --accent:#3f6fe8;--success:#15803d;
@@ -249,8 +249,8 @@ html:not(.dark) .theme .sun,html.dark .theme .moon{display:none}
 .hero h1{margin:0;font:var(--t-display-w) var(--t-display-s)/var(--t-display-l) var(--font-display);letter-spacing:var(--t-display-t);text-wrap:balance;color:var(--t-display-c,var(--text-muted))}
 .hero h1 span{color:var(--text-muted)}
 .hero h1 .mw{color:inherit}   /* word wrappers used while the headline loads in */
-.hero-cta{justify-self:end;padding:12px 20px;border-radius:999px;background:var(--gold);color:var(--ink);text-decoration:none;font:var(--t-label-w) var(--t-label-s)/var(--t-label-l) var(--font-sans);letter-spacing:var(--t-label-t);white-space:nowrap;transition:background .15s}
-.hero-cta:hover{background:color-mix(in srgb,var(--gold) 86%,var(--ink))}
+.hero-cta{justify-self:end;padding:12px 20px;border-radius:999px;background:var(--ink);color:var(--surface);text-decoration:none;font:var(--t-label-w) var(--t-label-s)/var(--t-label-l) var(--font-sans);letter-spacing:var(--t-label-t);white-space:nowrap;transition:background .15s}
+.hero-cta:hover{background:var(--text-secondary)}
 /* button labels: on hover a band of slashes sweeps across the text once; on leave it resets unseen, as both ends show plain text. Both layers are masked by the same moving band */
 .sl{position:relative;display:inline-block;white-space:nowrap}
 .sl>span,.sl::after{-webkit-mask-size:500% 100%;mask-size:500% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:78% 0;mask-position:78% 0}
@@ -508,12 +508,12 @@ html:not(.dark) .theme .sun,html.dark .theme .moon{display:none}
 .mock-top{height:17%;flex:none;background:linear-gradient(160deg,var(--text-muted),var(--text-secondary))}
 .mock-sheet{flex:1;margin-top:-14px;padding:14% 9% 0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;border-radius:16px 16px 0 0;background:var(--surface);position:relative}
 .mock-x{position:absolute;top:8px;right:12px;font:300 20px/1 var(--font-sans);color:var(--ink)}
-.mock-check{display:grid;place-items:center;width:44px;height:44px;margin-bottom:4px;border-radius:50%;background:var(--gold);box-shadow:0 6px 16px color-mix(in srgb,var(--gold) 40%,transparent)}
+.mock-check{display:grid;place-items:center;width:44px;height:44px;margin-bottom:4px;border-radius:50%;background:var(--macroactive);box-shadow:0 6px 16px color-mix(in srgb,var(--macroactive) 40%,transparent)}
 .mock-h{font:700 clamp(13px,1.3vw,16px)/1.2 var(--font-sans);letter-spacing:-0.32px}
 .mock-d{font:600 11px/14.3px var(--font-sans);color:var(--ink);letter-spacing:-0.32px}
 .mock-p{font:400 9.5px/13.3px var(--font-sans);color:var(--text-secondary);max-width:16em;letter-spacing:-0.32px}
 .mock-row{display:flex;justify-content:space-between;width:100%;margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--surface-soft);font:500 10px/1 var(--font-sans)}
-.mock-btn{width:100%;margin-top:8px;padding:9px 0;border-radius:999px;background:var(--gold);color:var(--surface);font:700 11px/1 var(--font-sans)}
+.mock-btn{width:100%;margin-top:8px;padding:9px 0;border-radius:999px;background:var(--macroactive);color:var(--surface);font:700 11px/1 var(--font-sans)}
 .cs-main .feat-b h3{margin:0 0 var(--s3);font:var(--t-card-w) var(--t-card-s)/var(--t-card-l) var(--font-sans);letter-spacing:var(--t-card-t);color:var(--t-card-c,var(--text-muted))}
 .feat-b{align-self:end}   /* text ends level with the bottom of its image */
 .feat-b p:last-child{margin-bottom:0}
@@ -544,12 +544,12 @@ html:not(.dark) .theme .sun,html.dark .theme .moon{display:none}
 @media(max-width:700px){.st-mock-banner .mock-phone{width:48%}.st-mock-banner .mock-phone:not(:nth-child(2)){display:none}}
 .mock-big{margin:10px 0 4px;font:700 clamp(24px,2.6vw,32px)/1 var(--font-sans);letter-spacing:-0.5px}
 .mock-big small{display:block;margin-top:4px;font:500 10px/1 var(--font-sans);color:var(--text-muted);letter-spacing:0}
-.mock-ring{display:grid;place-content:center;width:62%;aspect-ratio:1;margin:10px 0 4px;border-radius:50%;background:radial-gradient(closest-side,var(--surface) 78%,transparent 79%),conic-gradient(var(--gold) calc(var(--v)*360deg),var(--surface-subtle) 0)}
+.mock-ring{display:grid;place-content:center;width:62%;aspect-ratio:1;margin:10px 0 4px;border-radius:50%;background:radial-gradient(closest-side,var(--surface) 78%,transparent 79%),conic-gradient(var(--macroactive) calc(var(--v)*360deg),var(--surface-subtle) 0)}
 .mock-ring b{font:700 clamp(14px,1.5vw,18px)/1 var(--font-sans)}
 .mock-ring small{margin-top:3px;font:500 9px/1 var(--font-sans);color:var(--text-muted)}
 .mock-bars{display:flex;align-items:flex-end;gap:7%;width:100%;height:42%;margin-top:12px}
 .mock-bars i{flex:1;height:calc(var(--h)*100%);border-radius:4px;background:var(--surface-subtle)}
-.mock-bars i.on{background:var(--gold)}
+.mock-bars i.on{background:var(--macroactive)}
 .mock-days{display:flex;gap:7%;width:100%;font:500 8.5px/1 var(--font-sans);color:var(--text-muted)}
 .mock-days span{flex:1}
 .st-sub{margin-top:clamp(48px,6vw,84px)}
