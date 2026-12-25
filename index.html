@@ -73,13 +73,14 @@
 <style>
 :root{
   --t-display-s:clamp(28px,3.9vw,76px);--t-display-l:1.12;--t-display-t:-0.02em;
-  --t-title-s:clamp(28px,3vw,40px);--t-title-l:1.1;--t-title-t:-0.02em;
+  --t-csname-s:clamp(40px,6.2vw,92px);--t-csname-l:0.95;--t-csname-t:-0.04em;
+  --t-title-s:clamp(28px,3vw,40px);--t-title-l:1.1;--t-title-t:-0.01em;
   --t-mark-l:0.9;--t-mark-t:-0.07em;
-  --t-heading-s:clamp(24px,2.6vw,36px);--t-heading-l:1.25;--t-heading-t:-0.02em;
-  --t-subhead-s:clamp(20px,2vw,24px);--t-subhead-l:1.3;--t-subhead-t:-0.015em;
-  --t-card-s:16px;--t-card-l:22.4px;--t-card-t:-0.01em;
+  --t-heading-s:clamp(24px,2.6vw,36px);--t-heading-l:1.25;--t-heading-t:-0.01em;
+  --t-subhead-s:clamp(20px,2vw,24px);--t-subhead-l:1.3;--t-subhead-t:-0.01em;
+  --t-card-s:16px;--t-card-l:22.4px;--t-card-t:-0.005em;
   --t-body-s:16px;--t-body-l:24px;--t-body-t:-0.01em;
-  --t-small-s:14px;--t-small-l:19.6px;--t-small-t:0px;
+  --t-small-s:14px;--t-small-l:19.6px;--t-small-t:-0.005em;
   --t-label-s:14px;--t-label-l:19.6px;--t-label-t:0px
 }
 </style>
@@ -387,7 +388,7 @@ if(document.documentElement.classList.contains('sp')){
 @keyframes csFade{from{opacity:0}to{opacity:1}}
 @keyframes csMain{from{opacity:0;transform:translate3d(0,28px,0)}to{opacity:1;transform:none}}
 .cs-head{padding:clamp(28px,3.5vw,52px) 0 clamp(32px,4vw,48px)}
-.cs-name{margin:0;font-family:var(--font-display);font-weight:400;font-size:var(--t-display-s);line-height:var(--t-display-l);letter-spacing:var(--t-display-t)}
+.cs-name{margin:0;font-family:var(--font-display);font-weight:400;font-size:var(--t-csname-s);line-height:var(--t-csname-l);letter-spacing:var(--t-csname-t)}
 .cs-line{margin:var(--s5) 0 0;max-width:22ch;font:500 var(--t-heading-s)/var(--t-heading-l) var(--font-sans);letter-spacing:var(--t-heading-t);text-wrap:balance}
 .cs-line-wide{max-width:none;text-wrap:pretty}
 .cs-hl{color:var(--accent)}
