@@ -442,7 +442,8 @@ if(document.documentElement.classList.contains('sp')){
 .st,.cs-body .st{margin:0 0 clamp(64px,8vw,112px);scroll-margin-top:calc(64px + var(--s5));outline:none}
 .cs-main .st h2{margin:0 0 var(--s5);font:var(--t-heading-w) var(--t-heading-s)/var(--t-heading-l) var(--font-sans);letter-spacing:var(--t-heading-t);color:var(--t-heading-c,var(--text-muted))}
 .st p{margin:0 0 1em;max-width:62ch;font:var(--t-body-w) var(--t-body-s)/var(--t-body-l) var(--font-sans);letter-spacing:var(--t-body-t);color:var(--t-body-c,var(--text-secondary))}
-.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start;padding:clamp(28px,3.5vw,44px) 0;border-top:1px solid var(--surface-subtle)}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start;padding:clamp(28px,3.5vw,44px) 0}
+.st-eye+.feat{border-top:1px solid var(--surface-subtle)}   /* one line, under the section label */
 .feat.no-shot .feat-b{grid-column:2}
 .feat-shot{margin:0;display:flex;justify-content:center;gap:5%;height:clamp(260px,30vw,380px);overflow:hidden;border-radius:var(--r-lg);background:#f2f2f2}
 .feat-shot img{width:42%;max-width:220px;height:auto;align-self:flex-start;margin-top:7%;border-radius:18px 18px 0 0;box-shadow:0 14px 40px rgba(0,0,0,.12)}
@@ -456,7 +457,6 @@ if(document.documentElement.classList.contains('sp')){
 .mock-p{font:400 9.5px/13.3px var(--font-sans);color:#555;max-width:16em;letter-spacing:-0.32px}
 .mock-row{display:flex;justify-content:space-between;width:100%;margin-top:8px;padding:8px 10px;border-radius:8px;background:#f4f4f4;font:500 10px/1 var(--font-sans)}
 .mock-btn{width:100%;margin-top:8px;padding:9px 0;border-radius:999px;background:#FDB913;color:#fff;font:700 11px/1 var(--font-sans)}
-.feat:last-child{border-bottom:1px solid var(--surface-subtle)}
 .cs-main .feat-b h3{margin:0 0 var(--s3);font:var(--t-subhead-w) var(--t-subhead-s)/var(--t-subhead-l) var(--font-sans);letter-spacing:var(--t-subhead-t);color:var(--t-subhead-c,var(--text-muted))}
 .feat-b p:last-child{margin-bottom:0}
 .states{list-style:none;display:grid;gap:var(--s2);margin:0 0 1em;padding:0}
