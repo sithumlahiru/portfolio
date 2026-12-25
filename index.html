@@ -484,6 +484,7 @@ if(document.documentElement.classList.contains('sp')){
 .feat-b p:last-child{margin-bottom:0}
 /* Story sections: small label, big statement, supporting text, two images */
 .cs-body .st-feature{margin:0}
+.st-general>.st-sub:first-child{margin-top:0}
 .cs-main .st-feature>h2.st-fh{margin:0;font:inherit;letter-spacing:0}
 .st-tog{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--s5);padding:clamp(18px,2.3vw,29px) 0;cursor:pointer}
 .st-tog:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:var(--r-md)}
@@ -812,18 +813,14 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
   // To add a feature, add another chapter({...}) to MACROACTIVE_FEATURES; the sidebar links are built from it.
   const shot = (src, alt) => `<img src="media/${src}" alt="${alt}" loading="lazy" decoding="async">`;
   const phone = html => `<div class="mock-phone" aria-hidden="true"><div class="mock-top"></div><div class="mock-sheet">${html}</div></div>`;
-  const chapter = f => `
-      <section class="st st-feature" id="cs-${f.id}" tabindex="-1">
-        <h2 class="st-fh"><button type="button" class="st-tog" aria-expanded="false" aria-controls="cs-${f.id}-b"><span class="st-ft">${f.name}</span><svg class="chev" width="20" height="20" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
-        <div class="st-fb" id="cs-${f.id}-b"><div>
-        ${f.banner}
+  const sections = (f, breakdown) => `
       <div class="st-sub st-story">
         <h3 class="st-eye">Design Challenge</h3>
         <p class="st-statement">${f.challenge}</p>
         <div class="st-points">${f.points.map(([h,p])=>`<div><h4>${h}</h4><p>${p}</p></div>`).join('')}</div>
       </div>
       <div class="st-sub">
-        <h3 class="st-eye">Feature Breakdown</h3>
+        <h3 class="st-eye">${breakdown}</h3>
         ${f.rows.map(r=>`<div class="feat">
           <figure class="feat-shot"${r.label ? ` aria-label="${r.label}"` : ''}>${r.shot}</figure>
           <div class="feat-b"><h3>${r.title}</h3>${r.text.map(t=>`<p>${t}</p>`).join('')}</div>
@@ -833,8 +830,17 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
         <h3 class="st-eye">Outcomes</h3>
         <p class="st-statement">${f.outcome}</p>
         <div class="st-stats">${f.stats.map(([n,h,p])=>`<div><b>${n}</b><h4>${h}</h4><p>${p}</p></div>`).join('')}</div>
-      </div>
+      </div>`;
+  const chapter = f => `
+      <section class="st st-feature" id="cs-${f.id}" tabindex="-1">
+        <h2 class="st-fh"><button type="button" class="st-tog" aria-expanded="false" aria-controls="cs-${f.id}-b"><span class="st-ft">${f.name}</span><svg class="chev" width="20" height="20" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
+        <div class="st-fb" id="cs-${f.id}-b"><div>
+        ${f.banner}${sections(f, 'Feature Breakdown')}
         </div></div>
+      </section>`;
+  // a general case study: the same three sections shown straight on the page, with no expandable features
+  const general = f => `
+      <section class="st st-general">${sections(f, 'Solution')}
       </section>`;
 
   // Step Tracker's illustrated screens, used in its banner and its rows
@@ -960,27 +966,25 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
       })
     ].join('')
   };
-  // Placeholder write-up for projects without real content yet: two empty features in the same layout as MacroActive.
-  // Replace story:placeholder(...) on a project with its own {body:[chapter({...})].join('')}, or remove it to show the NDA note instead.
+  // Placeholder write-up for projects without real content yet: one general case study in the same style as MacroActive.
+  // Replace story:PLACEHOLDER on a project with its own {body:general({...})}, or remove it to show the NDA note instead.
   const BLANK = phone(`<b class="mock-h">Screenshot</b><span class="mock-p">Add an image here.</span>`);
-  const placeholder = (slug, poster) => ({ body: ['one','two'].map(n=>chapter({
-    id:`${slug}-feature-${n}`, name:`Feature ${n}`,
-    banner:`<div class="st-feature-media">${shot(poster,'Placeholder image')}</div>`,
-    challenge:'Add one sentence on the goal of this feature and who it was for.',
+  const PLACEHOLDER = { body: general({
+    challenge:'Add one sentence on the goal of this project and who it was for.',
     points:['one','two','three','four'].map(k=>[`Challenge ${k}`,'Add a sentence on what made this part hard to design.']),
-    rows:['one','two','three'].map(k=>({title:`Part ${k}`, label:'Placeholder screenshot', shot:BLANK, text:[
-      'Add what this part of the feature does and how people use it.',
+    rows:['one','two','three'].map(k=>({title:`Highlight ${k}`, label:'Placeholder screenshot', shot:BLANK, text:[
+      'Add what you designed here and how people use it.',
       'Add why it was designed this way and what it improved.']})),
-    outcome:'Add one sentence on what changed because of this feature.',
+    outcome:'Add one sentence on what changed because of this project.',
     stats:STANDIN.stats
-  })).join('') });
+  }) };
   const projects = [
     {slug:'macroactive', name:'MacroActive', year:'2024', line:'End-to-end solution for any fitness business', tags:['Health & Fitness','SAAS'], poster:'macroactive.jpg', story:MACROACTIVE_FEATURES,
       role:'Senior Product Designer', platform:'Mobile, Web, Watch', visuals:['macroactive-current-signup.mp4']},
-    {slug:'fitzky', name:'Fitzky', year:'2026', line:'Single membership for fitness, shopping & event booking', tags:['Health & Fitness','eCommerce'], poster:'fitzky.webp', story:placeholder('fitzky','fitzky.webp'), role:'Senior Product Designer', platform:'Web, Mobile', visuals:['fitzky-cs.mp4']},
-    {slug:'eventbook', name:'EventBook', year:'2025', line:'Schedule, plan and execute events with AI', tags:['AI','0-to-1'], poster:'eventbook.webp', story:placeholder('eventbook','eventbook.webp'), role:'Design Lead', platform:'Web, Mobile', visuals:['eventbook-cs.mp4']},
-    {slug:'dome', name:'Dome', year:'2025', line:'Real estate investing, reimagined', tags:['Real Estate','0-to-1'], poster:'dome.webp', story:placeholder('dome','dome.webp'), role:'Senior Product Designer', platform:'Web, iOS', visuals:['dome-cs.mp4']},
-    {slug:'duo', name:'Duo', year:'2026', line:'A digital fitness partner for workout, sleep and recover', tags:['Health & Fitness','Concept'], poster:'duo.webp', story:placeholder('duo','duo.webp'), role:'Senior Product Designer', platform:'iOS'}
+    {slug:'fitzky', name:'Fitzky', year:'2026', line:'Single membership for fitness, shopping & event booking', tags:['Health & Fitness','eCommerce'], poster:'fitzky.webp', story:PLACEHOLDER, role:'Senior Product Designer', platform:'Web, Mobile', visuals:['fitzky-cs.mp4']},
+    {slug:'eventbook', name:'EventBook', year:'2025', line:'Schedule, plan and execute events with AI', tags:['AI','0-to-1'], poster:'eventbook.webp', story:PLACEHOLDER, role:'Design Lead', platform:'Web, Mobile', visuals:['eventbook-cs.mp4']},
+    {slug:'dome', name:'Dome', year:'2025', line:'Real estate investing, reimagined', tags:['Real Estate','0-to-1'], poster:'dome.webp', story:PLACEHOLDER, role:'Senior Product Designer', platform:'Web, iOS', visuals:['dome-cs.mp4']},
+    {slug:'duo', name:'Duo', year:'2026', line:'A digital fitness partner for workout, sleep and recover', tags:['Health & Fitness','Concept'], poster:'duo.webp', story:PLACEHOLDER, role:'Senior Product Designer', platform:'iOS'}
   ].map(p=>({
     overview: null, problem: null, approach: null, outcome: null, visuals: [], ...p
   }));
@@ -1152,7 +1156,10 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
     // stops: the top, then each write-up section (or the NDA banner when there is no write-up)
     const head = sheet.querySelector('.cs-head'); head.id = 'cs-intro'; head.tabIndex = -1;
     // a feature chapter also lists its parts (Design Challenge, Feature Breakdown, ...), shown only while it is open
-    const secs = [...sheet.querySelectorAll('.st')].flatMap(s=>[[s, (s.querySelector('.st-ft')||s.querySelector('h2')).textContent, 'l2'],
+    // a general case study lists its sections directly
+    const secs = [...sheet.querySelectorAll('.st')].flatMap(s=>s.classList.contains('st-general')
+      ? [...s.querySelectorAll('.st-sub')].map((d,k)=>{ d.id = `cs-section-${k+1}`; d.tabIndex = -1; return [d, d.querySelector('.st-eye').textContent, 'l2']; })
+      : [[s, (s.querySelector('.st-ft')||s.querySelector('h2')).textContent, 'l2'],
       ...[...s.querySelectorAll('.st-sub')].map((d,k)=>{ d.id = d.id || `${s.id}-${k+1}`; d.tabIndex = -1; return [d, d.querySelector('.st-eye').textContent, 'l3', s.id]; })]);
     const stops = [[head, p.intro || 'Intro', 'l2'], ...(secs.length ? secs : [[sheet.querySelector('.nda'),'Overview','l2']])].filter(x=>x[0]);
     tocHeads = stops.map(x=>x[0]);
