@@ -334,14 +334,16 @@ html:not(.dark) .theme .sun,html.dark .theme .moon{display:none}
 .about p{margin:0 0 1.1em;font:var(--t-heading-w) var(--t-heading-s)/var(--t-heading-l) var(--font-sans);letter-spacing:var(--t-heading-t);text-wrap:pretty;color:var(--t-heading-c,var(--text-muted))}
 .xp{list-style:none;margin:clamp(40px,5vw,72px) 0 0;padding:0}
 .xp li{border-bottom:1px solid var(--surface-subtle)}
-.xp button{all:unset;box-sizing:border-box;width:100%;display:flex;gap:var(--s5);align-items:flex-start;padding:var(--s7) 0;cursor:pointer}
+.xp button{all:unset;box-sizing:border-box;width:100%;display:flex;gap:var(--s5);align-items:center;padding:var(--s7) 0;cursor:pointer}
 .xp button:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:var(--r-md)}
 .logo{width:52px;height:52px;border-radius:var(--r-lg);flex:none;display:block;object-fit:cover;background:var(--surface-subtle)}
 .xb{flex:1}
 .role{font:var(--t-card-w) var(--t-card-s)/var(--t-card-l) var(--font-sans);letter-spacing:var(--t-card-t);color:var(--t-card-c,var(--text-muted))}
 .co{font:var(--t-body-w) var(--t-body-s)/var(--t-body-l) var(--font-sans);color:var(--t-body-c,var(--text-secondary));letter-spacing:var(--t-body-t)}
-.xp .tags{display:flex;flex-wrap:wrap;gap:var(--s1);margin-top:var(--s2-5)}
-.chev{flex:none;margin-top:12px;transition:transform .25s}
+.xp .co span{white-space:nowrap}   /* on phones the line may only break before the country */
+@media(max-width:760px){.xp button{gap:var(--s3)}}
+.xp .when{flex:none;font:var(--t-small-w) var(--t-small-s)/var(--t-small-l) var(--font-sans);letter-spacing:var(--t-small-t);color:var(--text-secondary);white-space:nowrap}
+.chev{flex:none;transition:transform .25s}
 .xp li.open .chev{transform:rotate(180deg)}
 .panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}
 .xp li.open .panel{grid-template-rows:1fr}
@@ -622,7 +624,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
 <script>
 {
   const roles = [
-    {role:'Design Lead',co:'Type B Digital',tags:['2024-Present','Full Time','🇨🇦 Canada'],logo:'typeb.png',points:[
+    {role:'Design Lead',co:'Type B Digital',when:'2024-Present',country:'Canada',logo:'typeb.png',points:[
       'Currently leading a team of 5 designers, end-to-end design for a high-net-worth portfolio management platform (web & mobile), driving product strategy from concept to execution.',
       'Revamped 3 products using a unified, scalable design system, ensuring consistency and faster cross-product development within a time period of 2 months.',
       'Built and scaled a high-performing design team, managing and mentoring a team of 6 designers across product and marketing.',
@@ -631,23 +633,23 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
       'Conducted in-depth UX audits for a real estate platform, identifying pain points and optimising user flows, leading to a 25% increase in user engagement.',
       'Designed and developed an AI-powered event management platform from the ground up, enhancing workflows for event managers and vendors through automation and predictive insights.',
       'Restructured the entire Figma workflow and streamlined designer-to-developer handoffs, improving collaboration efficiency and reducing development time with a systematic design system.']},
-    {role:'Design Consultant',co:'InvoGuide',tags:['2024-2025','Contract','🇳🇿 New Zealand'],logo:'invoguide.jpg',points:[
+    {role:'Design Consultant',co:'InvoGuide',when:'2024-2025',country:'New Zealand',logo:'invoguide.jpg',points:[
       'Led end-to-end product design from 0→1, shaping the overall UX strategy and delivering a scalable, user-centric platform.',
       'Defined and built a robust design system, ensuring consistency, scalability, and efficient developer handoffs.',
       'Provided strategic product insights to identify and implement high-impact features, improving usability and overall product value.',
       'Mentored and guided an associate designer, elevating design quality and enabling better design decision-making across the team.']},
-    {role:'Senior Product Designer',co:'MacroActive',tags:['2021-2024','Full Time','🇳🇿 New Zealand'],logo:'macroactive.png',points:[
+    {role:'Senior Product Designer',co:'MacroActive',when:'2021-2024',country:'New Zealand',logo:'macroactive.png',points:[
       'Built a comprehensive design system from scratch, optimising UI components to reduce Figma file size and improve load times by 30%, streamlining workflows between designers and developers.',
       "Redesigned the main application's subscription flow, increasing user engagement and new sign-ups by 45%.",
       'Developed a menstrual cycle tracking feature, leveraging user research to drive a 30% growth in female user engagement and crafting a user-friendly meal logging system, enabling flexible entries from a vast database or personal logs to enhance autonomy.',
       'Innovated a couple-friendly meal planning feature, enhancing shared meal planning experiences.',
       'Led the desktop web version redesign, applying UX methodologies to improve user retention by 40%.',
       'Designed a lead-generating BMI tool, using user research insights to attract over 4.5K monthly users.']},
-    {role:'Product Designer',co:'Data2Visual',tags:['2019-2021','Full Time','🇩🇪 Germany'],logo:'data2visual.png',points:[
+    {role:'Product Designer',co:'Data2Visual',when:'2019-2021',country:'Germany',logo:'data2visual.png',points:[
       'Contributed to a pivotal project aimed at supporting individuals during their transgender journey, providing comprehensive assistance across legal, medical, and mental health domains.',
       'Innovated a mobile application interface to seamlessly integrate with a human airbag device, enhancing user safety and device interoperability.',
       'Enhanced operational efficiency by implementing industry standards in the design and development.']},
-    {role:'Intern UX/UI Designer',co:'Ceyentra',tags:['2018-2019','Full Time','🇱🇰 Sri Lanka'],logo:'ceyentra.png',points:[
+    {role:'Intern UX/UI Designer',co:'Ceyentra',when:'2018-2019',country:'Sri Lanka',logo:'ceyentra.png',points:[
       'Designed solutions for multiple projects, including high-profile clients like Dialog Axiata and Union Assurance.',
       'Engaged in all phases of design, from concept to final implementation, for a diverse range of digital products.',
       'Contributed to team projects as an intern, gaining valuable experience in UI/UX design principles & practices.']}
@@ -658,8 +660,8 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
     <li>
       <button aria-expanded="false" aria-controls="p${i}">
         <img class="logo" src="media/logos/${r.logo}" width="52" height="52" alt="" loading="lazy" decoding="async">
-        <span class="xb"><span class="role" style="display:block">${r.role}</span><span class="co" style="display:block">${r.co}</span>
-          <span class="tags">${r.tags.map(t=>`<span class="tag n">${t}</span>`).join('')}</span></span>
+        <span class="xb"><span class="role" style="display:block">${r.role}</span><span class="co" style="display:block"><span>/${r.co}</span><wbr><span>/${r.country}</span></span></span>
+        <span class="when">${r.when}</span>
         ${chev}
       </button>
       <div class="panel" id="p${i}"><div><ul class="pts">${r.points.map(t=>`<li>${t}</li>`).join('')}</ul></div></div>
