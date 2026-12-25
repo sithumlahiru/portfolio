@@ -694,7 +694,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
   }
   // masked text reveal: split each element into words, give the words of each wrapped line the same delay,
   // and unwrap the words again once it has played, so wrapping and screen readers are unaffected
-  function maskLines(els, base=0, step=.09){
+  function maskLines(els, base=0, step=.16){   // step: seconds between one line and the next
     if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let line = 0;
     els.filter(Boolean).forEach(el=>{
@@ -717,6 +717,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
       const lines = words.map(w=>{ const y = w.getBoundingClientRect().bottom; if(top!==null && y-top>4) line++; top = y; return line; });
       words.forEach((w,i)=>{ w.style.setProperty('--d', (base+lines[i]*step).toFixed(2)+'s'); w.style.animationName = ''; });
       setTimeout(()=>{ el.querySelectorAll('.mbr').forEach(b=>b.remove()); el.querySelectorAll('.mw').forEach(w=>w.replaceWith(w.textContent)); el.normalize(); el.style.whiteSpace = ws; }, (base+line*step+1.1)*1000+200);
+      setTimeout(()=>el.dispatchEvent(new Event('shown')), (base+line*step+.7)*1000);      // its last line is in place (the About highlights wait for this)
       line++;
     });
   }
@@ -767,11 +768,10 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
       const seen=entries.filter(e=>e.isIntersecting).map(e=>e.target); seen.forEach(x=>aboutIO.unobserve(x));
       const ps=seen.filter(x=>x.matches('p'));
       maskLines(ps,.1);
-      ps.forEach(x=>setTimeout(()=>x.dispatchEvent(new Event('shown')),800));      // the highlights wait for this
       seen.filter(x=>!x.matches('p')).forEach((x,i)=>{
-        const at=.1+i*.12, tags=x.querySelector('.tags');
+        const at=.1+i*.2, tags=x.querySelector('.tags');
         maskLines([x.querySelector('.role'),x.querySelector('.co')],at);
-        tags.style.animation=`maskUp 1.1s var(--ease-out) ${(at+.18).toFixed(2)}s both`;
+        tags.style.animation=`maskUp 1.1s var(--ease-out) ${(at+.32).toFixed(2)}s both`;
         tags.addEventListener('animationend',()=>tags.style.animation='',{once:true});
       });
       seen.forEach(x=>x.classList.remove('tx-wait'));
@@ -1297,7 +1297,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
       cs.classList.add('open');
     }
     cs.scrollTop = 0;
-    maskLines([sheet.querySelector('.cs-toc-h'), ...sheet.querySelectorAll('.cs-toc li.l2 a')], .12, .05);
+    maskLines([sheet.querySelector('.cs-toc-h'), ...sheet.querySelectorAll('.cs-toc li.l2 a')], .12, .08);
     maskLines([...sheet.querySelectorAll('.cs-name,.cs-line')], .3);
     placeThumb();                                           // needs layout, so only once the sheet is showing
     showTip();
