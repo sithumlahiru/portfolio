@@ -384,6 +384,7 @@ html:not(.dark) .theme .sun,html.dark .theme .moon{display:none}
 .cs-close{all:unset;flex:none;cursor:pointer;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:transparent;color:var(--ink);transition:background .15s}
 .cs-close:hover{background:var(--surface-subtle)}
 /* view switch in the header bar: Walkthrough (text + visuals) / Showcase (images and videos only) */
+.cs-bar-r .cs-close{margin-left:auto}
 .cs-bar-r{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-width:0}
 .cs-tabs{position:relative;display:inline-flex;padding:3px;border-radius:999px;background:var(--surface-subtle);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .cs-tabs::before{content:"";position:absolute;top:3px;bottom:3px;left:0;width:var(--tw,0);transform:translate3d(var(--tx,0),0,0);border-radius:999px;background:var(--accent);box-shadow:0 2px 8px color-mix(in srgb,var(--accent) 35%,transparent);transition:transform .35s var(--ease-out),width .35s var(--ease-out)}
@@ -1318,8 +1319,8 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
       <div class="cs-bar">
         <span class="cs-bar-title" aria-hidden="true">${esc(p.head ? p.head.title : p.name)}</span>
         <div class="cs-bar-r">
-        <div class="cs-tabs-wrap"><div class="cs-tabs" role="group" aria-label="View"><button type="button" data-view="deep" aria-pressed="true" data-kbd="W" data-kbd-label="Walkthrough"><svg class="vi" width="18" height="18" viewBox="-0.5 -0.5 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 6.125V12.5m0 -6.375c0 -1.065 0.066875 -2.24 -1.02375 -2.795625C6.075 3.125 5.55 3.125 4.5 3.125H2.875C2.1025 3.125 1.875 3.398125 1.875 4.125v5.5c0 0.355 -0.0225 0.746875 0.34125 0.931875 0.13375 0.068125 0.308125 0.068125 0.6575 0.068125h1.770625c1.485625 0 2.0375 0.6475 2.855625 1.875m0 -6.375c0 -1.065 -0.0675 -2.24 1.02375 -2.795625C8.924375 3.125 9.45 3.125 10.5 3.125h1.625c0.771875 0 1 0.2725 1 1v5.5c0 0.354375 0.021875 0.746875 -0.34125 0.931875 -0.133125 0.068125 -0.308125 0.068125 -0.6575 0.068125h-1.770625c-1.485625 0 -2.0375 0.6475 -2.855625 1.875"/></svg><span class="vl sl"><span>Walkthrough</span></span></button><button type="button" data-view="visuals" aria-pressed="false" data-kbd="S" data-kbd-label="Showcase"><svg class="vi" width="18" height="18" viewBox="-0.5 -0.5 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.0625 5a1.25 1.25 0 1 0 2.5 0 1.25 1.25 0 0 0 -2.5 0m9.016875 1.24375c-4.13125 -0.5675 -7.69375 2.5 -7.454375 6.56875"/><path d="M1.875 8.16625c1.7375 -0.240625 3.296875 0.59875 4.14 1.9375"/><path d="M1.875 5.875c0 -1.4 0 -2.1 0.2725 -2.635a2.5 2.5 0 0 1 1.0925 -1.0925C3.775 1.875 4.475 1.875 5.875 1.875h3.25c1.4 0 2.1 0 2.635 0.2725a2.5 2.5 0 0 1 1.0925 1.0925C13.125 3.775 13.125 4.475 13.125 5.875v3.25c0 1.4 0 2.1 -0.2725 2.635a2.5 2.5 0 0 1 -1.0925 1.0925C11.225 13.125 10.525 13.125 9.125 13.125H5.875c-1.4 0 -2.1 0 -2.635 -0.2725a2.5 2.5 0 0 1 -1.0925 -1.0925C1.875 11.225 1.875 10.525 1.875 9.125z"/></svg><span class="vl sl"><span>Showcase</span></span></button></div>
-        ${tipSeen?'':`<div class="cs-tip" role="note"><p><strong>Two ways to view</strong>Walkthrough takes you through the thinking. Showcase shows only the images and videos.</p><button type="button" data-tip-ok><span class="sl"><span>Got it</span></span></button></div>`}</div>
+        ${p.copy ? `<div class="cs-tabs-wrap"><div class="cs-tabs" role="group" aria-label="View"><button type="button" data-view="deep" aria-pressed="true" data-kbd="W" data-kbd-label="Walkthrough"><svg class="vi" width="18" height="18" viewBox="-0.5 -0.5 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 6.125V12.5m0 -6.375c0 -1.065 0.066875 -2.24 -1.02375 -2.795625C6.075 3.125 5.55 3.125 4.5 3.125H2.875C2.1025 3.125 1.875 3.398125 1.875 4.125v5.5c0 0.355 -0.0225 0.746875 0.34125 0.931875 0.13375 0.068125 0.308125 0.068125 0.6575 0.068125h1.770625c1.485625 0 2.0375 0.6475 2.855625 1.875m0 -6.375c0 -1.065 -0.0675 -2.24 1.02375 -2.795625C8.924375 3.125 9.45 3.125 10.5 3.125h1.625c0.771875 0 1 0.2725 1 1v5.5c0 0.354375 0.021875 0.746875 -0.34125 0.931875 -0.133125 0.068125 -0.308125 0.068125 -0.6575 0.068125h-1.770625c-1.485625 0 -2.0375 0.6475 -2.855625 1.875"/></svg><span class="vl sl"><span>Walkthrough</span></span></button><button type="button" data-view="visuals" aria-pressed="false" data-kbd="S" data-kbd-label="Showcase"><svg class="vi" width="18" height="18" viewBox="-0.5 -0.5 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.0625 5a1.25 1.25 0 1 0 2.5 0 1.25 1.25 0 0 0 -2.5 0m9.016875 1.24375c-4.13125 -0.5675 -7.69375 2.5 -7.454375 6.56875"/><path d="M1.875 8.16625c1.7375 -0.240625 3.296875 0.59875 4.14 1.9375"/><path d="M1.875 5.875c0 -1.4 0 -2.1 0.2725 -2.635a2.5 2.5 0 0 1 1.0925 -1.0925C3.775 1.875 4.475 1.875 5.875 1.875h3.25c1.4 0 2.1 0 2.635 0.2725a2.5 2.5 0 0 1 1.0925 1.0925C13.125 3.775 13.125 4.475 13.125 5.875v3.25c0 1.4 0 2.1 -0.2725 2.635a2.5 2.5 0 0 1 -1.0925 1.0925C11.225 13.125 10.525 13.125 9.125 13.125H5.875c-1.4 0 -2.1 0 -2.635 -0.2725a2.5 2.5 0 0 1 -1.0925 -1.0925C1.875 11.225 1.875 10.525 1.875 9.125z"/></svg><span class="vl sl"><span>Showcase</span></span></button></div>
+        ${tipSeen?'':`<div class="cs-tip" role="note"><p><strong>Two ways to view</strong>Walkthrough takes you through the thinking. Showcase shows only the images and videos.</p><button type="button" data-tip-ok><span class="sl"><span>Got it</span></span></button></div>`}</div>` : ''}
         <button class="cs-close" type="button" data-close aria-label="Close case study" data-kbd="Esc" data-kbd-label="Close"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></button>
         </div>
       </div>
@@ -1347,16 +1348,17 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
           <a class="nda-cta" href="mailto:sithumlahiru.ux@gmail.com?subject=Case%20study%20walkthrough"><span class="sl"><span>Get in touch</span></span></a>
         </section>`}
       </div>
-      <div class="cs-gallery"></div>
-      <span class="draft cs-gallery-empty">Photos and videos added to the ${esc(p.name)} walkthrough show here.</span>
+      ${p.copy ? `<div class="cs-gallery"></div>
+      <span class="draft cs-gallery-empty">Photos and videos added to the ${esc(p.name)} walkthrough show here.</span>` : ''}
       <nav class="next" aria-label="More projects"><h3 class="next-h" data-no-toc>More projects</h3><div class="next-grid">${nexts.map((n,k)=>
         `<a class="ncard" href="#${n.slug}" data-next data-kbd="${k?'D':'A'}" data-kbd-label="${k?'Next':'Previous'} project"><img src="media/${n.poster}" alt="" loading="lazy" decoding="async"><span class="ncard-name">${esc(n.name)}</span></a>`).join('')}</div></nav>
       </div>
       </div>`;
-    fillShowcase();
+    if(p.copy) fillShowcase();
     sheet.querySelectorAll('video').forEach(v=>{ if(still){ v.removeAttribute('autoplay'); v.pause(); } else { v.muted = true; v.play().catch(()=>{}); } });
     playerFor(sheet.querySelector('.cs-media'));
-    setView(view, false);                                   // open in the mode the visitor last chose
+    // only the copies have the Walkthrough / Showcase switch: they open in the mode last chosen, the originals always show everything
+    if(p.copy) setView(view, false); else sheet.classList.remove('v-visuals');
     document.title = `${p.head ? p.head.title : p.name} — Sithum Lahiru`;
     buildToc(p);
   }
@@ -1620,7 +1622,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
   });
   // keyboard shortcuts, site-wide:
   //   h home · w work · r resume · t light/dark · ⌘/Ctrl+1…n open case study n (plain 1…n too, since browsers keep ⌘1–9 for tabs)
-  //   in a case study: Esc close · a/d previous/next · w Walkthrough · s Showcase (w is View work everywhere else)
+  //   in a case study: Esc close · a/d previous/next · in the copies, w Walkthrough · s Showcase (w is View work on the home page)
   const goTo = slug => { if(isOpen) location.replace('#'+slug); else location.hash = slug; };
   document.addEventListener('keydown', e=>{
     if(e.defaultPrevented || e.isComposing) return;
@@ -1646,6 +1648,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
         return;
       }
       if(k==='w' || k==='s'){
+        if(!now || !now.copy) return;                         // no view switch here
         const v = k==='w' ? 'deep' : 'visuals';
         e.preventDefault(); dismissTip(); if(v !== view) setView(v, true);
         return;
