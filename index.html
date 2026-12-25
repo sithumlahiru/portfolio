@@ -535,13 +535,7 @@ html:not(.dark) .theme .sun,html.dark .theme .moon{display:none}
 .st-feature.open .st-fb{grid-template-rows:1fr}
 .st-fb>div{overflow:hidden;min-height:0}
 .st-fb>div>:last-child{margin-bottom:clamp(48px,6vw,80px)}
-.st-fb>div>.st-feature-media{margin-top:4px}
-.st-fb>div>.st-sub:first-child{margin-top:var(--s5)}   /* a feature with no banner starts close to its title */
-.st-feature-media{border-radius:var(--r-md);overflow:hidden;aspect-ratio:16/9;background:var(--surface-subtle)}
-.st-feature-media :is(video,img){width:100%;height:100%;object-fit:cover;display:block}
-.st-mock-banner{display:flex;justify-content:center;gap:4%;background:var(--surface-soft)}
-.st-mock-banner .mock-phone{width:26%;margin-top:6%}
-@media(max-width:700px){.st-mock-banner .mock-phone{width:48%}.st-mock-banner .mock-phone:not(:nth-child(2)){display:none}}
+.st-fb>div>.st-sub:first-child{margin-top:var(--s5)}   /* the first section starts close to the feature's title */
 .mock-big{margin:10px 0 4px;font:700 clamp(24px,2.6vw,32px)/1 var(--font-sans);letter-spacing:-0.5px}
 .mock-big small{display:block;margin-top:4px;font:500 10px/1 var(--font-sans);color:var(--text-muted);letter-spacing:0}
 .mock-ring{display:grid;place-content:center;width:62%;aspect-ratio:1;margin:10px 0 4px;border-radius:50%;background:radial-gradient(closest-side,var(--surface) 78%,transparent 79%),conic-gradient(var(--macroactive) calc(var(--v)*360deg),var(--surface-subtle) 0)}
@@ -897,7 +891,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
   const D = 'Draft placeholder — replace with your case study.';
 
   // MacroActive write-up: one chapter per feature. Every chapter goes through chapter(), so they all share one layout:
-  // banner · Goal (statement + sticky notes) · Research (statement + 4 findings) · Solution (rows) · Outcomes (statement + 3 numbers).
+  // Goal (statement + sticky notes) · Research (statement + 4 findings) · Solution (rows) · Outcomes (statement + 3 numbers).
   // To add a feature, add another chapter({...}) to MACROACTIVE_FEATURES; the sidebar links are built from it.
   const shot = (src, alt) => `<img src="media/${src}" alt="${alt}" loading="lazy" decoding="async">`;
   const phone = html => `<div class="mock-phone" aria-hidden="true"><div class="mock-top"></div><div class="mock-sheet">${html}</div></div>`;
@@ -936,7 +930,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
       <section class="st st-feature" id="cs-${f.id}" tabindex="-1">
         <h2 class="st-fh"><button type="button" class="st-tog" aria-expanded="false" aria-controls="cs-${f.id}-b"><span class="st-ft">${f.name}</span><span class="st-sign" aria-hidden="true"></span></button></h2>
         <div class="st-fb" id="cs-${f.id}-b"><div>
-        ${f.banner||''}${sections(f)}
+        ${sections(f)}
         </div></div>
       </section>`;
   // a general case study: the same four sections shown straight on the page, with no expandable features
@@ -944,7 +938,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
       <section class="st st-general">${sections(f)}
       </section>`;
 
-  // Step Tracker's illustrated screens, used in its banner and its rows
+  // Step Tracker's illustrated screens, used in its rows
   const STEP = {
     goal: phone(`<span class="mock-x">&times;</span><b class="mock-h">Set your daily goal</b><span class="mock-p">Pick a step target that fits your routine.</span><span class="mock-big">8,000<small>steps</small></span><span class="mock-row"><span>Suggested for you</span><span>&rsaquo;</span></span><span class="mock-btn">Save goal</span>`),
     today: phone(`<b class="mock-h">Today</b><span class="mock-ring" style="--v:.78"><b>6,240</b><small>of 8,000</small></span><span class="mock-row"><span>4.6 km</span><span>312 kcal</span></span>`),
@@ -953,7 +947,6 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
   // Stand-ins for Subscription, Community Feed, Paired Meal Plans and Workout Watch App: Period Tracker screenshots and empty outcome numbers.
   // Replace with the real screens and results before these go to the live site.
   const STANDIN = {
-    banner: `<div class="st-feature-media">${shot('period-tracker.jpg','Placeholder image')}</div>`,
     shots: ['pt-length.jpg','pt-calendar.jpg','pt-dashboard-widget.jpg','pt-popup.jpg'].map(f=>shot(f,'Placeholder screenshot')),
     stats: Array(3).fill(['00','Outcome to add','Say what this number shows.'])
   };
@@ -987,7 +980,6 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
       }),
       chapter({
         id:'period-tracker', name:'Period Tracker',
-        banner:`<div class="st-feature-media"><video autoplay muted loop playsinline preload="metadata" poster="media/period-tracker.jpg" aria-label="Period Tracker preview"><source src="media/period-tracker.mp4" type="video/mp4"></video></div>`,
         challenge:'The goal was to let female users log their periods, stay ahead and plan workouts around their period days.',
         points:[
           ['Simplifying cycle setup','Making the initial configuration process clear without overwhelming users with too much information.'],
@@ -1016,7 +1008,6 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
       }),
       chapter({
         id:'step-tracker', name:'Step Tracker',
-        banner:`<div class="st-feature-media st-mock-banner" aria-label="Illustration of Step Tracker screens">${STEP.goal}${STEP.today}${STEP.week}</div>`,
         challenge:'Steps had to count without asking members to log anything.',
         points:[
           ['Setting a realistic goal','Helping members choose a daily target that fits their routine rather than a fixed number.'],
@@ -1042,7 +1033,6 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
       // draft text and stand-in images from here down
       chapter({
         id:'community-feed', name:'Community Feed',
-        banner:STANDIN.banner,
         challenge:'Members needed a place to share progress without leaving their training app.',
         points:[
           ['Making posting easy','Letting members share a win, a photo or a question in a few taps.'],
@@ -1067,7 +1057,6 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
       }),
       chapter({
         id:'paired-meal-plans', name:'Paired Meal Plans',
-        banner:STANDIN.banner,
         challenge:'Couples eat together, but their nutrition targets are rarely the same.',
         points:[
           ['One meal, two targets','Letting two people share a recipe while each keeps their own calories and macros.'],
@@ -1092,7 +1081,6 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
       }),
       chapter({
         id:'workout-watch-app', name:'Workout Watch App',
-        banner:STANDIN.banner,
         challenge:'Members needed to follow a workout from their wrist, without reaching for their phone.',
         points:[
           ['Designing for a glance','Showing only what matters mid-set on a very small screen.'],
@@ -1292,7 +1280,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
   // Showcase: copies of the walkthrough's photos and videos, in the order they appear there.
   // Stand-ins (alt text starting "Placeholder") and drawn phone screens are left out, so real media shows up as soon as it's added.
   function fillShowcase(){
-    const real = [...sheet.querySelectorAll('.cs-body :is(.st-feature-media,.feat-shot)')]
+    const real = [...sheet.querySelectorAll('.cs-body .feat-shot')]
       .filter(b=>[...b.querySelectorAll('img,video')].some(m=>!/^Placeholder/.test(m.alt||'')));
     sheet.querySelector('.cs-gallery').replaceChildren(...real.map(b=>b.cloneNode(true)));
   }
