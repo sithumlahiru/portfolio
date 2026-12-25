@@ -110,6 +110,7 @@ html.dark .cs-sheet{box-shadow:0 0 0 1px var(--surface-subtle)}   /* a shadow do
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{margin:0;background:linear-gradient(var(--surface-subtle),transparent) no-repeat 0 0/100% 88px var(--surface);color:var(--ink);font:var(--t-body-w) var(--t-body-s)/var(--t-body-l) var(--font-sans);letter-spacing:var(--t-body-t);overflow-x:clip;-webkit-font-smoothing:antialiased}
+html.dark body{background-image:none}   /* no fade at the top in dark mode: it reads as a grey band */
 a{color:inherit}
 .wrap{margin:0 auto;padding:0 var(--gutter)}
 .tag{display:inline-flex;align-items:center;gap:4px;padding:var(--s1) var(--s2);border-radius:var(--r-sm);font:var(--t-label-w) var(--t-label-s)/var(--t-label-l) var(--font-sans);letter-spacing:var(--t-label-t);white-space:nowrap}
