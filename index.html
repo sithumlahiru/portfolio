@@ -286,11 +286,13 @@ html:not(.dark) .theme .sun,html.dark .theme .moon{display:none}
 .media .tags{position:absolute;top:var(--s2-5);right:var(--s2-5);display:flex;gap:var(--s1);z-index:2}
 .meta-t{margin-top:var(--s2);font:var(--t-card-w) var(--t-card-s)/var(--t-card-l) var(--font-sans);letter-spacing:var(--t-card-t);color:var(--t-card-c,var(--text-muted))}
 .meta-m{font:var(--t-body-w) var(--t-body-s)/var(--t-body-l) var(--font-sans);color:var(--t-body-c,var(--text-muted));letter-spacing:var(--t-body-t)}
-@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr);gap:var(--s10)}.col{gap:var(--s10)}}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr);gap:var(--s10)}.col{display:contents}
+  .col:first-child .card:nth-child(1){order:1}.col:last-child .card:nth-child(1){order:2}.col:first-child .card:nth-child(2){order:3}.col:last-child .card:nth-child(2){order:4}.col:first-child .card:nth-child(3){order:5}}
 .media>video.cover,.media>img.cover{width:100%;height:100%;object-fit:cover;display:block;background:var(--surface-subtle)}
 </style>
 <section class="wrap" id="work" aria-labelledby="work-h">
   <h2 class="work-h" id="work-h">Select Work</h2>
+  <!-- order: MacroActive, EventBook, Fitzky, Dome, Duo. Left column holds the 1st, 3rd and 5th, right column the 2nd and 4th; phones put them back in one list (see .col) -->
   <div class="grid">
     <div class="col">
       <a class="card" href="#macroactive">
@@ -298,11 +300,11 @@ html:not(.dark) .theme .sun,html.dark .theme .moon{display:none}
         <div class="meta-t">End-to-end solution for any fitness business</div>
         <div class="meta-m">/2024/MacroActive</div>
       </a>
-      <a class="card" href="#eventbook">
-        <div class="media"><video class="cover" autoplay muted loop playsinline preload="metadata" poster="media/eventbook.webp" aria-hidden="true"><source src="media/eventbook.mp4" type="video/mp4"></video>
-        <div class="tags"><span class="tag o">AI</span><span class="tag o">0-to-1</span></div></div>
-        <div class="meta-t">Schedule, plan and execute events with AI</div>
-        <div class="meta-m">/2025/EventBook</div>
+      <a class="card" href="#fitzky">
+        <div class="media"><video class="cover" autoplay muted loop playsinline preload="metadata" poster="media/fitzky.webp" aria-hidden="true"><source src="media/fitzky.mp4" type="video/mp4"></video>
+        <div class="tags"><span class="tag o">Health &amp; Fitness</span><span class="tag o">eCommerce</span></div></div>
+        <div class="meta-t">Single membership for fitness, shopping &amp; event booking</div>
+        <div class="meta-m">/2026/Fitzky</div>
       </a>
       <a class="card" href="#duo">
         <div class="media"><video class="cover" autoplay muted loop playsinline preload="metadata" poster="media/duo.webp" aria-hidden="true"><source src="media/duo.mp4" type="video/mp4"></video>
@@ -312,11 +314,11 @@ html:not(.dark) .theme .sun,html.dark .theme .moon{display:none}
       </a>
     </div>
     <div class="col">
-      <a class="card" href="#fitzky">
-        <div class="media tall"><video class="cover" autoplay muted loop playsinline preload="metadata" poster="media/fitzky.webp" aria-hidden="true"><source src="media/fitzky.mp4" type="video/mp4"></video>
-        <div class="tags"><span class="tag o">Health &amp; Fitness</span><span class="tag o">eCommerce</span></div></div>
-        <div class="meta-t">Single membership for fitness, shopping &amp; event booking</div>
-        <div class="meta-m">/2026/Fitzky</div>
+      <a class="card" href="#eventbook">
+        <div class="media tall"><video class="cover" autoplay muted loop playsinline preload="metadata" poster="media/eventbook.webp" aria-hidden="true"><source src="media/eventbook.mp4" type="video/mp4"></video>
+        <div class="tags"><span class="tag o">AI</span><span class="tag o">0-to-1</span></div></div>
+        <div class="meta-t">Schedule, plan and execute events with AI</div>
+        <div class="meta-m">/2025/EventBook</div>
       </a>
       <a class="card" href="#dome">
         <div class="media"><video class="cover" autoplay muted loop playsinline preload="metadata" poster="media/dome.webp" aria-hidden="true"><source src="media/dome.mp4" type="video/mp4"></video><div class="tags"><span class="tag o">Real Estate</span><span class="tag o">0-to-1</span></div></div>
@@ -1015,8 +1017,8 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
   const projects = [
     {slug:'macroactive', name:'MacroActive', year:'2024', line:'End-to-end solution for any fitness business', tags:['Health & Fitness','SAAS'], poster:'macroactive.jpg', story:MACROACTIVE_FEATURES,
       role:'Senior Product Designer', platform:'Mobile, Web, Watch', visuals:['macroactive-current-signup.mp4']},
-    {slug:'fitzky', name:'Fitzky', year:'2026', line:'Single membership for fitness, shopping & event booking', tags:['Health & Fitness','eCommerce'], poster:'fitzky.webp', story:PLACEHOLDER, role:'Senior Product Designer', platform:'Web, Mobile', visuals:['fitzky-cs.mp4']},
     {slug:'eventbook', name:'EventBook', year:'2025', line:'Schedule, plan and execute events with AI', tags:['AI','0-to-1'], poster:'eventbook.webp', story:PLACEHOLDER, role:'Design Lead', platform:'Web, Mobile', visuals:['eventbook-cs.mp4']},
+    {slug:'fitzky', name:'Fitzky', year:'2026', line:'Single membership for fitness, shopping & event booking', tags:['Health & Fitness','eCommerce'], poster:'fitzky.webp', story:PLACEHOLDER, role:'Senior Product Designer', platform:'Web, Mobile', visuals:['fitzky-cs.mp4']},
     {slug:'dome', name:'Dome', year:'2025', line:'Real estate investing, reimagined', tags:['Real Estate','0-to-1'], poster:'dome.webp', story:PLACEHOLDER, role:'Senior Product Designer', platform:'Web, iOS', visuals:['dome-cs.mp4']},
     {slug:'duo', name:'Duo', year:'2026', line:'A digital fitness partner for workout, sleep and recover', tags:['Health & Fitness','Concept'], poster:'duo.webp', story:PLACEHOLDER, role:'Senior Product Designer', platform:'iOS'}
   ].map(p=>({
