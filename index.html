@@ -94,8 +94,8 @@
 :root{color-scheme:light;
   --s1:4px;--s2:8px;--s2-5:10px;--s3:12px;--s5:20px;--s7:28px;--s10:40px;--r-sm:4px;--r-md:8px;--r-lg:12px;--gutter:20px;
   --font-display:"Faculty Glyphic",Optima,sans-serif;--font-sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-/* light colours. The parts listed after :root look the same in both themes (footer, phone screens, anything on top of images or a coloured background), so they always keep these. */
-:root,.foot,.mock-phone,.vc,.tag.o,.cs-tip,.cs-tabs button[aria-pressed="true"],.cdot i,.cs-media:fullscreen{
+/* light colours. The parts listed after :root look the same in both themes (footer, phone screens, sticky notes, anything on top of images or a coloured background), so they always keep these. */
+:root,.foot,.mock-phone,.note,.vc,.tag.o,.cs-tip,.cs-tabs button[aria-pressed="true"],.cdot i,.cs-media:fullscreen{
   /* the whole palette: 14 colours. Use these names, not raw values; for a one-off strength, color-mix() a token with transparent.
      Shown on /site/styles, so update COLOURS there when one changes. */
   --surface:#fff;--surface-soft:#f4f4f4;--surface-subtle:#ebebeb;--text-muted:#767676;--text-secondary:#555;--ink:#121212;
@@ -561,6 +561,21 @@ html:not(.dark) .theme .sun,html.dark .theme .moon{display:none}
 .st-points>div{padding:clamp(18px,2vw,24px);border-radius:var(--r-lg);background:var(--surface-soft)}
 .st-points h4{margin:0 0 6px;font:var(--t-card-w) var(--t-card-s)/var(--t-card-l) var(--font-sans);letter-spacing:var(--t-card-t);color:var(--t-card-c,var(--text-muted))}
 .st-points p{margin:0;font-size:var(--t-small-s);line-height:var(--t-small-l);letter-spacing:var(--t-small-t);color:var(--t-small-c,var(--text-secondary))}
+/* sticky notes on a dotted canvas, used for Goal. Two columns, or three when there are 3, 5 or 6 notes (.three). One column on phones.
+   The note colours are only used here, so they aren't part of the palette. */
+.notes{--drop:28px;display:grid;grid-template-columns:repeat(2,minmax(0,248px));justify-content:center;gap:var(--s5);margin-top:clamp(20px,2.5vw,32px);padding:clamp(28px,4vw,48px) var(--s5) calc(clamp(28px,4vw,48px) + var(--drop));border-radius:var(--r-lg);
+  background:radial-gradient(circle,color-mix(in srgb,var(--text-muted) 45%,transparent) 1px,transparent 1.5px) center/24px 24px var(--surface-soft)}
+.notes.three{--drop:40px;grid-template-columns:repeat(3,minmax(0,248px))}
+.note{--note:#ffe299;display:flex;flex-direction:column;min-height:248px;padding:var(--s5);background:var(--note);box-shadow:0 1px 2px var(--shade-soft),0 6px 14px color-mix(in srgb,var(--shade-soft) 70%,transparent)}
+.note:nth-child(3n+2){--note:#b3efbd}
+.note:nth-child(3n){--note:#d3bdff}
+.notes:not(.three) .note:nth-child(even){transform:translateY(var(--drop))}
+.notes.three .note:nth-child(3n+1){transform:translateY(calc(var(--drop)/2))}
+.notes.three .note:nth-child(3n){transform:translateY(var(--drop))}
+.note h4{margin:0 0 6px;font:var(--t-card-w) var(--t-card-s)/var(--t-card-l) var(--font-sans);letter-spacing:var(--t-card-t);color:var(--ink)}
+.st .note p{margin:0;font-size:var(--t-small-s);line-height:var(--t-small-l);letter-spacing:var(--t-small-t);color:color-mix(in srgb,var(--ink) 80%,transparent)}
+.st .note .note-by{margin-top:auto;padding-top:var(--s5);color:color-mix(in srgb,var(--ink) 68%,transparent)}
+@media(max-width:700px){.notes,.notes.three{--drop:0px;grid-template-columns:minmax(0,1fr);gap:var(--s3);padding:var(--s7) var(--s5)}.note{width:84%;min-height:180px}.note:nth-child(even){justify-self:end}}
 .st-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3);margin-top:clamp(20px,2.5vw,32px)}
 .st-stats>div{padding:clamp(18px,2vw,24px);border-radius:var(--r-lg);background:var(--surface-soft)}
 .st-stats b{display:block;margin-bottom:var(--s5);font:var(--t-title-w) var(--t-title-s)/var(--t-title-l) var(--font-display);letter-spacing:var(--t-title-t);color:var(--t-title-c,var(--text-muted));white-space:nowrap}
@@ -876,7 +891,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
   const D = 'Draft placeholder — replace with your case study.';
 
   // MacroActive write-up: one chapter per feature. Every chapter goes through chapter(), so they all share one layout:
-  // banner · Goal (statement + 4 points) · Research (statement + 4 findings) · Solution (rows) · Outcomes (statement + 3 numbers).
+  // banner · Goal (statement + sticky notes) · Research (statement + 4 findings) · Solution (rows) · Outcomes (statement + 3 numbers).
   // To add a feature, add another chapter({...}) to MACROACTIVE_FEATURES; the sidebar links are built from it.
   const shot = (src, alt) => `<img src="media/${src}" alt="${alt}" loading="lazy" decoding="async">`;
   const phone = html => `<div class="mock-phone" aria-hidden="true"><div class="mock-top"></div><div class="mock-sheet">${html}</div></div>`;
@@ -889,13 +904,16 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
       ['What people needed','Add the main need or frustration that came up.'],
       ['What it changed','Add how this shaped the design.']]
   };
-  const story = (label, line, points) => `
+  const cards = points => `<div class="st-points">${points.map(([h,p])=>`<div><h4>${h}</h4><p>${p}</p></div>`).join('')}</div>`;
+  // sticky notes: ['Heading','Sentence'] each; the sentence can be left out
+  const notes = points => `<div class="notes${[3,5,6].includes(points.length)?' three':''}">${points.map(([h,p])=>`<div class="note"><h4>${h}</h4>${p?`<p>${p}</p>`:''}<p class="note-by">Sithum Lahiru</p></div>`).join('')}</div>`;
+  const story = (label, line, body) => `
       <div class="st-sub st-story">
         <h3 class="st-eye">${label}</h3>
         <p class="st-statement">${line}</p>
-        <div class="st-points">${points.map(([h,p])=>`<div><h4>${h}</h4><p>${p}</p></div>`).join('')}</div>
+        ${body}
       </div>`;
-  const sections = f => `${story('Goal', f.challenge, f.points)}${story('Research', f.research || RESEARCH.research, f.findings || RESEARCH.findings)}
+  const sections = f => `${story('Goal', f.challenge, notes(f.points))}${story('Research', f.research || RESEARCH.research, cards(f.findings || RESEARCH.findings))}
       <div class="st-sub">
         <h3 class="st-eye">Solution</h3>
         ${f.rows.map(r=>`<div class="feat">

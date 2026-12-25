@@ -516,9 +516,10 @@ const COMPONENTS = [
   ['intro', 'Tags', '.xp .tags', 'Grey tags, used in the experience list.', (el) => { const d = document.createElement('div'); d.className = 'cs-tags'; d.append(...el.childNodes); return d; }],
   ['intro', 'Video player', '.cs-media', 'On the site these show when you hover the video, or tap it on a phone. They’re only a picture here.', (el) => { el.classList.add('vc-on', 'vc-playing'); el.inert = true; el.querySelectorAll('canvas').forEach((c) => c.remove()); }],
   ['writeup', 'Expandable feature', '.st-feature', 'Click the title to open or close it.', (el) => { el.querySelectorAll('.st-sub').forEach((x) => x.remove()); }],
-  ['writeup', 'Goal', '.st-sub.st-story', 'The full section: label, statement and four cards. Research uses it too. Its parts are shown on their own below.'],
-  ['writeup', 'Section label and statement', '.st-story', 'A small label with a line, then one big sentence.', (el) => { el.querySelector('.st-points')?.remove(); }],
-  ['writeup', 'Goal cards', '.st-points', 'Two columns, or one on phones.'],
+  ['writeup', 'Goal', '.st-sub.st-story', 'The full section: label, statement and sticky notes. Research has cards instead of notes. Its parts are shown on their own below.'],
+  ['writeup', 'Section label and statement', '.st-story', 'A small label with a line, then one big sentence.', (el) => { el.querySelector('.notes')?.remove(); }],
+  ['writeup', 'Sticky notes', '.notes', 'Used for Goal. One column on phones.'],
+  ['writeup', 'Research cards', '.st-points', 'Two columns, or one on phones.'],
   ['writeup', 'Feature row', '.feat', 'Image on the left, text level with its bottom edge. Stacks on phones.'],
   ['writeup', 'Phone screens', '.st-mock-banner', 'Drawn screens for when there’s no real screenshot.'],
   ['writeup', 'Outcome stats', '.st-stats', 'Three numbers in a row, or stacked on phones.'],
@@ -532,7 +533,7 @@ const PREVIEW_CSS = `[data-root]{color:var(--ink)}
 .cs-bar{position:relative;margin:0;padding:0}.cs-bar::before{display:none}
 .cs-toc{display:block;position:static;padding:0;max-width:240px}
 .cs-head,.cs-body{padding:0}
-.cs-body .st,.facts,.cs-tags,.st-sub,.st>.st-points,.st-stats,.feat{margin:0!important}
+.cs-body .st,.facts,.cs-tags,.st-sub,.st>.st-points,.st>.notes,.st-stats,.feat{margin:0!important}
 .feat{padding:0}.st-fb>div>:last-child{margin-bottom:0}.st-tog{padding-top:0}.st-feature:not(.open) .st-tog{padding-bottom:0}`;
 
 // light or dark previews
