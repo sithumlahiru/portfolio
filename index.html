@@ -92,13 +92,21 @@
    COLOUR and TYPE: Sithum Lahiru DS — #fff, ink #121212, one blue #1951D4; Faculty Glyphic (titles) + system UI font (everything else).
    LAYOUT: nav, hero (badge, two-tone headline, button on the right), masonry grid, narrow bio column, experience list, dark footer with wordmark. */
 :root{color-scheme:light;
+  --s1:4px;--s2:8px;--s2-5:10px;--s3:12px;--s5:20px;--s7:28px;--s10:40px;--r-sm:4px;--r-md:8px;--r-lg:12px;--gutter:20px;
+  --font-display:"Faculty Glyphic",Optima,sans-serif;--font-sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+/* light colours. The parts listed after :root look the same in both themes (footer, phone screens, anything on top of images or a coloured background), so they always keep these. */
+:root,.foot,.mock-phone,.vc,.tag.o,.cs-tip,.cs-tabs button[aria-pressed="true"],.cdot i,.cs-media:fullscreen{
   /* the whole palette: 14 colours. Use these names, not raw values; for a one-off strength, color-mix() a token with transparent.
      Shown on /site/styles, so update COLOURS there when one changes. */
   --surface:#fff;--surface-soft:#f4f4f4;--surface-subtle:#ebebeb;--text-muted:#767676;--text-secondary:#555;--ink:#121212;
   --accent:#1951d4;--notice:#f2522e;--success:#4ade80;--macroactive:#fdb913;
-  --shade-soft:rgba(18,18,18,.16);--shade:rgba(18,18,18,.6);--tint:rgba(255,255,255,.16);--glass:rgba(255,255,255,.88);
-  --s1:4px;--s2:8px;--s2-5:10px;--s3:12px;--s5:20px;--s7:28px;--s10:40px;--r-sm:4px;--r-md:8px;--r-lg:12px;--gutter:20px;
-  --font-display:"Faculty Glyphic",Optima,sans-serif;--font-sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  --shade-soft:rgba(18,18,18,.16);--shade:rgba(18,18,18,.6);--tint:rgba(255,255,255,.16);--glass:rgba(255,255,255,.88)}
+/* dark colours: same names, set on <html class="dark"> by the theme button. --notice and --macroactive don't change. */
+html.dark{color-scheme:dark;
+  --surface:#121212;--surface-soft:#1c1c1c;--surface-subtle:#2a2a2a;--text-muted:#9a9a9a;--text-secondary:#b3b3b3;--ink:#fff;
+  --accent:#3f6fe8;--success:#15803d;
+  --shade-soft:rgba(0,0,0,.4);--shade:rgba(0,0,0,.6);--tint:rgba(18,18,18,.12);--glass:rgba(18,18,18,.88)}
+html.dark .cs-sheet{box-shadow:0 0 0 1px var(--surface-subtle)}   /* a shadow doesn't show on black, so the sheet gets an edge */
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{margin:0;background:linear-gradient(var(--surface-subtle),transparent) no-repeat 0 0/100% 88px var(--surface);color:var(--ink);font:var(--t-body-w) var(--t-body-s)/var(--t-body-l) var(--font-sans);letter-spacing:var(--t-body-t);overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -119,9 +127,9 @@ mark{background:linear-gradient(color-mix(in srgb,var(--accent) 24%,var(--surfac
 .mw{display:inline-block;animation:maskUp 1.1s var(--ease-out) var(--d,0s) both}   /* one word; words on the same line share a delay (see maskLines) */
 .tx-wait{opacity:0}
 @keyframes inRise{0%{transform:translate3d(0,56px,0);opacity:0}35%{opacity:1}100%{transform:none;opacity:1}}
-html.ld :is(.brand svg,.links .sl,.hero-badges,.hero h1,.hero-cta,.work-h),html.ld .grid .card:first-child .media{opacity:0}
-html.ld.go :is(.brand svg,.links .sl,.hero-badges,.hero h1,.hero-cta,.work-h){opacity:1}
-html.ld.go :is(.brand svg,.links .sl){animation:maskUp 1.1s var(--ease-out) both}
+html.ld :is(.brand svg,.links .sl,.theme svg,.hero-badges,.hero h1,.hero-cta,.work-h),html.ld .grid .card:first-child .media{opacity:0}
+html.ld.go :is(.brand svg,.links .sl,.theme svg,.hero-badges,.hero h1,.hero-cta,.work-h){opacity:1}
+html.ld.go :is(.brand svg,.links .sl,.theme svg){animation:maskUp 1.1s var(--ease-out) both}
 html.ld.go .hero-badges{animation:maskUp 1.1s var(--ease-out) .08s both}
 html.ld.go .work-h{animation:maskUp 1.1s var(--ease-out) .5s both}
 html.ld.go .hero-cta{animation:maskUp 1.1s var(--ease-out) .5s both}
@@ -145,6 +153,22 @@ html.sp .splash .more{animation:spBar .3s cubic-bezier(.65,0,.35,1) var(--d) for
 .card.rv.in .media{opacity:1;transform:none}
 </style>
 <script>
+// theme: the visitor's own choice if they made one, otherwise whatever their device uses. Runs before anything is drawn.
+{
+  const root = document.documentElement, device = matchMedia('(prefers-color-scheme: dark)');
+  let saved = null; try{ saved = localStorage.getItem('theme'); }catch(e){}
+  const setTheme = dark=>{
+    root.classList.toggle('dark', dark);
+    const m = document.querySelector('meta[name="theme-color"]'); if(m) m.content = dark ? '#121212' : '#ffffff';
+    const b = document.querySelector('.theme');
+    if(b){ const t = dark ? 'Light mode' : 'Dark mode'; b.setAttribute('aria-label', 'Switch to ' + t.toLowerCase()); b.dataset.kbdLabel = t; }
+  };
+  window.paintTheme = ()=>setTheme(root.classList.contains('dark'));
+  window.toggleTheme = ()=>{ const dark = !root.classList.contains('dark'); saved = dark ? 'dark' : 'light'; try{ localStorage.setItem('theme', saved); }catch(e){} setTheme(dark); };
+  setTheme(saved ? saved==='dark' : device.matches);
+  device.addEventListener('change', e=>{ if(!saved) setTheme(e.matches); });
+  addEventListener('storage', e=>{ if(e.key==='theme'){ saved = e.newValue; setTheme(saved ? saved==='dark' : device.matches); } });   // keep other open tabs in step
+}
 try{ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
   document.documentElement.classList.add('ld','fg-wait');
   if(!location.hash || location.hash==='#work') document.documentElement.classList.add('sp');   // splash on every home load (not when a link opens a case study)
@@ -188,13 +212,20 @@ if(document.documentElement.classList.contains('sp')){
 .links{display:flex;margin-right:calc(var(--s3) * -1)}
 .links a{text-decoration:none;font:var(--t-small-w) var(--t-small-s)/var(--t-small-l) var(--font-sans);letter-spacing:var(--t-small-t);padding:var(--s2) var(--s3);border-radius:var(--r-md);transition:background .15s}
 .links a:hover{background:var(--surface-subtle)}
+/* theme button: shows the moon in light mode and the sun in dark mode */
+.theme{all:unset;box-sizing:border-box;flex:none;display:grid;place-items:center;width:42px;padding:var(--s2) var(--s3);border-radius:var(--r-md);cursor:pointer;transition:background .15s}
+.theme:hover{background:var(--surface-subtle)}
+.theme:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.theme svg{grid-area:1/1;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+html:not(.dark) .theme .sun,html.dark .theme .moon{display:none}
 </style>
 <header class="wrap nav">
   <a class="brand" href="/" data-home aria-label="Sithum Lahiru, home" data-kbd="H" data-kbd-label="Go home">
     <svg viewBox="0 0 105 13" aria-hidden="true"><path d="M0 0H3L10.9488 12.7207H7.94879L0 0ZM4.94879 0H7.94879L15.8976 12.7207H12.8976L4.94879 0ZM22.0115 7.66835C22.0581 8.24702 22.2915 8.71369 22.7115 9.06835C23.1408 9.41368 23.6961 9.58635 24.3775 9.58635C24.9748 9.58635 25.4555 9.46035 25.8195 9.20835C26.1928 8.94702 26.3795 8.58768 26.3795 8.13035C26.3795 7.80368 26.2768 7.54702 26.0715 7.36035C25.8755 7.16435 25.6048 7.01502 25.2595 6.91235C24.9141 6.80968 24.4288 6.70235 23.8035 6.59035C23.1688 6.47835 22.6228 6.33368 22.1655 6.15635C21.7175 5.96968 21.3488 5.68968 21.0595 5.31635C20.7795 4.94302 20.6395 4.45302 20.6395 3.84635C20.6395 3.28635 20.7841 2.78702 21.0735 2.34835C21.3721 1.90968 21.7828 1.56902 22.3055 1.32635C22.8375 1.08368 23.4441 0.962351 24.1255 0.962351C24.8255 0.962351 25.4508 1.09302 26.0015 1.35435C26.5521 1.61568 26.9861 1.97502 27.3035 2.43235C27.6208 2.88968 27.7935 3.41235 27.8215 4.00035H26.2395C26.1835 3.49635 25.9641 3.09035 25.5815 2.78235C25.1988 2.47435 24.7135 2.32035 24.1255 2.32035C23.5561 2.32035 23.0988 2.44635 22.7535 2.69835C22.4175 2.94102 22.2495 3.28635 22.2495 3.73435C22.2495 4.05168 22.3475 4.30368 22.5435 4.49035C22.7488 4.67702 23.0195 4.81702 23.3555 4.91035C23.6915 5.00368 24.1721 5.10635 24.7975 5.21835C25.4321 5.33035 25.9781 5.47968 26.4355 5.66635C26.8928 5.85302 27.2661 6.12835 27.5555 6.49235C27.8448 6.85635 27.9895 7.33702 27.9895 7.93435C27.9895 8.51302 27.8355 9.03102 27.5275 9.48835C27.2195 9.94569 26.7901 10.305 26.2395 10.5664C25.6888 10.8184 25.0635 10.9444 24.3635 10.9444C23.5888 10.9444 22.9075 10.8044 22.3195 10.5244C21.7315 10.2444 21.2695 9.85702 20.9335 9.36235C20.6068 8.85835 20.4388 8.28435 20.4295 7.64035L22.0115 7.66835ZM29.8687 0.822351C30.1301 0.822351 30.3494 0.911018 30.5267 1.08835C30.7041 1.25635 30.7927 1.47102 30.7927 1.73235C30.7927 1.99368 30.7041 2.21302 30.5267 2.39035C30.3494 2.55835 30.1301 2.64235 29.8687 2.64235C29.6074 2.64235 29.3881 2.55835 29.2107 2.39035C29.0334 2.21302 28.9447 1.99368 28.9447 1.73235C28.9447 1.47102 29.0334 1.25635 29.2107 1.08835C29.3881 0.911018 29.6074 0.822351 29.8687 0.822351ZM29.1127 3.69235H30.6247V10.8604H29.1127V3.69235ZM32.4289 5.02235H31.1829V3.69235H32.4289V1.69035H33.9549V3.69235H35.6769V5.02235H33.9549V8.76035C33.9549 9.04035 34.0109 9.24102 34.1229 9.36235C34.2349 9.47435 34.4262 9.53035 34.6969 9.53035H35.8449V10.8604H34.3889C33.7076 10.8604 33.2082 10.7017 32.8909 10.3844C32.5829 10.067 32.4289 9.57702 32.4289 8.91435V5.02235ZM40.2823 3.60835C41.141 3.60835 41.8363 3.86968 42.3683 4.39235C42.9097 4.91502 43.1803 5.75502 43.1803 6.91235V10.8604H41.6683V6.99635C41.6683 6.31502 41.519 5.79702 41.2203 5.44235C40.931 5.08768 40.5063 4.91035 39.9463 4.91035C39.349 4.91035 38.8777 5.12035 38.5323 5.54035C38.1963 5.95102 38.0283 6.51568 38.0283 7.23435V10.8604H36.5163V1.06035H38.0283V4.72835C38.5697 3.98168 39.321 3.60835 40.2823 3.60835ZM50.8414 3.69235V10.8604H49.5114L49.3434 9.95035C48.8021 10.613 48.0647 10.9444 47.1314 10.9444C46.2914 10.9444 45.6101 10.683 45.0874 10.1604C44.5647 9.63768 44.3034 8.79768 44.3034 7.64035V3.69235H45.8154V7.48635C45.8154 8.18635 45.9554 8.71835 46.2354 9.08235C46.5154 9.44635 46.9307 9.62835 47.4814 9.62835C48.0601 9.62835 48.5127 9.41835 48.8394 8.99835C49.1661 8.56902 49.3294 7.98568 49.3294 7.24835V3.69235H50.8414ZM60.4654 3.60835C61.2494 3.60835 61.8887 3.86502 62.3834 4.37835C62.8781 4.88235 63.1254 5.69435 63.1254 6.81435V10.8604H61.6134V6.82835C61.6134 6.20302 61.4874 5.72702 61.2354 5.40035C60.9834 5.07368 60.6101 4.91035 60.1154 4.91035C59.5927 4.91035 59.1774 5.09702 58.8694 5.47035C58.5707 5.83435 58.4214 6.33835 58.4214 6.98235V10.8604H56.8954V6.82835C56.8954 6.19369 56.7647 5.71768 56.5034 5.40035C56.2514 5.07368 55.8781 4.91035 55.3834 4.91035C54.8701 4.91035 54.4594 5.10169 54.1514 5.48435C53.8527 5.86702 53.7034 6.38035 53.7034 7.02435V10.8604H52.1914V3.69235H53.5074L53.6754 4.63035C54.1887 3.95835 54.8887 3.61768 55.7754 3.60835C56.2794 3.60835 56.7227 3.71568 57.1054 3.93035C57.4881 4.14502 57.7821 4.47168 57.9874 4.91035C58.2394 4.49968 58.5707 4.18235 58.9814 3.95835C59.3921 3.72502 59.8867 3.60835 60.4654 3.60835ZM67.9521 10.8604V1.06035H69.5621V9.43235H73.7761V10.8604H67.9521ZM81.4634 9.54435V10.8604H80.6654C80.1988 10.8604 79.8628 10.7624 79.6574 10.5664C79.4521 10.3704 79.3494 10.0857 79.3494 9.71235C78.8081 10.5337 78.0194 10.9444 76.9834 10.9444C76.1808 10.9444 75.5368 10.7577 75.0514 10.3844C74.5661 10.011 74.3234 9.49769 74.3234 8.84435C74.3234 8.10702 74.5848 7.54235 75.1074 7.15035C75.6301 6.74902 76.3908 6.54835 77.3895 6.54835H79.1954V6.11435C79.1954 5.71302 79.0554 5.40035 78.7754 5.17635C78.4954 4.94302 78.1081 4.82635 77.6134 4.82635C77.1748 4.82635 76.8108 4.92435 76.5214 5.12035C76.2414 5.30702 76.0734 5.55902 76.0174 5.87635H74.5334C74.6081 5.15768 74.9254 4.60235 75.4854 4.21035C76.0454 3.80902 76.7781 3.60835 77.6834 3.60835C78.6448 3.60835 79.3868 3.83235 79.9094 4.28035C80.4321 4.72835 80.6934 5.37235 80.6934 6.21235V9.04035C80.6934 9.37635 80.8521 9.54435 81.1694 9.54435H81.4634ZM79.1954 7.66835H77.3194C76.8528 7.66835 76.4934 7.76168 76.2414 7.94835C75.9894 8.12568 75.8634 8.39168 75.8634 8.74635C75.8634 9.05435 75.9801 9.30169 76.2134 9.48835C76.4561 9.67502 76.7828 9.76835 77.1934 9.76835C77.8188 9.76835 78.3041 9.60035 78.6494 9.26435C79.0041 8.92835 79.1861 8.48035 79.1954 7.92035V7.66835ZM85.913 3.60835C86.7717 3.60835 87.467 3.86968 87.999 4.39235C88.5404 4.91502 88.811 5.75502 88.811 6.91235V10.8604H87.299V6.99635C87.299 6.31502 87.1497 5.79702 86.851 5.44235C86.5617 5.08768 86.137 4.91035 85.577 4.91035C84.9797 4.91035 84.5084 5.12035 84.163 5.54035C83.827 5.95102 83.659 6.51568 83.659 7.23435V10.8604H82.147V1.06035H83.659V4.72835C84.2004 3.98168 84.9517 3.60835 85.913 3.60835ZM90.8021 0.822351C91.0634 0.822351 91.2828 0.911018 91.4601 1.08835C91.6374 1.25635 91.7261 1.47102 91.7261 1.73235C91.7261 1.99368 91.6374 2.21302 91.4601 2.39035C91.2828 2.55835 91.0634 2.64235 90.8021 2.64235C90.5408 2.64235 90.3214 2.55835 90.1441 2.39035C89.9668 2.21302 89.8781 1.99368 89.8781 1.73235C89.8781 1.47102 89.9668 1.25635 90.1441 1.08835C90.3214 0.911018 90.5408 0.822351 90.8021 0.822351ZM90.0461 3.69235H91.5581V10.8604H90.0461V3.69235ZM96.8622 3.69235V5.10635H96.1902C95.5649 5.10635 95.1122 5.31169 94.8322 5.72235C94.5522 6.12368 94.4122 6.63702 94.4122 7.26235V10.8604H92.9002V3.69235H94.2442L94.4122 4.77035C94.6176 4.43435 94.8836 4.17302 95.2102 3.98635C95.5369 3.79035 95.9756 3.69235 96.5262 3.69235H96.8622ZM104.108 3.69235V10.8604H102.778L102.61 9.95035C102.069 10.613 101.331 10.9444 100.398 10.9444C99.5581 10.9444 98.8768 10.683 98.3541 10.1604C97.8315 9.63768 97.5701 8.79768 97.5701 7.64035V3.69235H99.0821V7.48635C99.0821 8.18635 99.2221 8.71835 99.5021 9.08235C99.7821 9.44635 100.197 9.62835 100.748 9.62835C101.327 9.62835 101.779 9.41835 102.106 8.99835C102.433 8.56902 102.596 7.98568 102.596 7.24835V3.69235H104.108Z" fill="currentColor"/></svg>
   </a>
-  <nav class="links" aria-label="Primary"><a href="#work" data-kbd="W" data-kbd-label="View work"><span class="sl"><span>Work</span></span></a><a href="Sithum-Lahiru-Resume-2026.pdf" download="Sithum-Lahiru-Resume-2026.pdf" data-kbd="R" data-kbd-label="Get resume"><span class="sl"><span>Resume</span></span></a></nav>
+  <nav class="links" aria-label="Primary"><a href="#work" data-kbd="W" data-kbd-label="View work"><span class="sl"><span>Work</span></span></a><a href="Sithum-Lahiru-Resume-2026.pdf" download="Sithum-Lahiru-Resume-2026.pdf" data-kbd="R" data-kbd-label="Get resume"><span class="sl"><span>Resume</span></span></a><button class="theme" type="button" aria-label="Switch to dark mode" data-kbd="T" data-kbd-label="Dark mode"><svg class="moon" viewBox="0 0 18 18" aria-hidden="true"><path d="M15.2 10.8A6.6 6.6 0 0 1 7.2 2.8a6.6 6.6 0 1 0 8 8Z"/></svg><svg class="sun" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="3.2"/><path d="M9 1.6v1.5M9 14.9v1.5M1.6 9h1.5M14.9 9h1.5M3.77 3.77l1.06 1.06M13.17 13.17l1.06 1.06M3.77 14.23l1.06-1.06M13.17 4.83l1.06-1.06"/></svg></button></nav>
 </header>
+<script>paintTheme(); document.querySelector('.theme').onclick = toggleTheme;</script>
 
 <style>
 /* hero: badge above a two-tone headline, button at the right edge on the headline's last line */
@@ -332,17 +363,17 @@ if(document.documentElement.classList.contains('sp')){
 </main>
 
 <style>
-/* case study overlay: a light sheet slides up over the dimmed, blurred home page (which keeps its scroll position) */
+/* case study overlay: a sheet slides up over the dimmed, blurred home page (which keeps its scroll position) */
 #case{position:fixed;inset:0;z-index:100;overflow-y:auto;overscroll-behavior:contain;background:var(--shade);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .35s var(--ease-out)}
 #case[hidden]{display:none}
 #case.open{opacity:1}
-.cs-sheet{color-scheme:light;
+.cs-sheet{
   position:relative;min-height:calc(100% - clamp(24px,5vh,56px));margin:clamp(24px,5vh,56px) auto 0;padding:0 var(--gutter) clamp(100px,12vw,180px);
   background:var(--surface);color:var(--ink);border-radius:16px 16px 0 0;box-shadow:0 -12px 48px var(--shade-soft);outline:none;
   transform:translate3d(0,64px,0);transition:transform .7s var(--ease-out)}
 #case.open .cs-sheet{transform:none}
 /* touch: a grab handle hints the sheet can be dragged down to close */
-@media(pointer:coarse){.cs-sheet::before{content:"";position:absolute;top:8px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:var(--shade-soft);z-index:4}}
+@media(pointer:coarse){.cs-sheet::before{content:"";position:absolute;top:8px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:color-mix(in srgb,var(--ink) 16%,transparent);z-index:4}}
 /* header bar: project title (fades in as the big title scrolls under it, --bp 0→1) on the left, icon close on the right */
 .cs-bar{--bar-h:64px;position:sticky;top:0;z-index:3;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);align-items:center;gap:var(--s5);height:var(--bar-h);margin:0 calc(var(--gutter) * -1);padding:0 var(--gutter)}
 .cs-bar::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--surface-subtle);opacity:var(--bp,0)}
@@ -1280,7 +1311,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
     }
   });
   // keyboard shortcuts, site-wide:
-  //   h home · w work · r resume · ⌘/Ctrl+1…n open case study n (plain 1…n too, since browsers keep ⌘1–9 for tabs)
+  //   h home · w work · r resume · t light/dark · ⌘/Ctrl+1…n open case study n (plain 1…n too, since browsers keep ⌘1–9 for tabs)
   //   in a case study: Esc close · a/d previous/next · w Walkthrough · s Showcase (w is View work everywhere else)
   const goTo = slug => { if(isOpen) location.replace('#'+slug); else location.hash = slug; };
   document.addEventListener('keydown', e=>{
@@ -1297,6 +1328,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
     }
     if(mod || e.altKey || e.repeat && /^[a-z]$/i.test(e.key)) return;  // leave ⌘C, ⌘R etc. to the browser
     const k = e.key.toLowerCase();
+    if(k==='t' && !e.shiftKey){ e.preventDefault(); toggleTheme(); return; }
     if(isOpen){
       const i = projects.findIndex(p=>p.slug===location.hash.slice(1));
       if((k==='d' || k==='a') && i>-1){

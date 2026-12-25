@@ -78,6 +78,7 @@ h3.sub small{display:block;font:400 14px/19.6px var(--font-sans);color:var(--tex
 .sw .chip{height:56px;position:relative;background-image:linear-gradient(45deg,#f0f0f0 25%,transparent 25%,transparent 75%,#f0f0f0 75%),linear-gradient(45deg,#f0f0f0 25%,#fff 25%,#fff 75%,#f0f0f0 75%);background-size:16px 16px;background-position:0 0,8px 8px}
 .sw .chip i{position:absolute;inset:0}
 .sw .chip::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:var(--surface-subtle)}
+.sw .chip i.dk{left:50%}
 .sw .info{padding:8px 10px 10px;display:grid;gap:1px}
 .sw b{font:600 13px/18px var(--font-sans);letter-spacing:0;font-variant-ligatures:none;font-feature-settings:"calt" 0}
 .sw .info{align-content:start}
@@ -146,6 +147,10 @@ mark{background:color-mix(in srgb,var(--accent) 24%,var(--surface));color:inheri
 .cmp-h code{font:12px/1.5 var(--mono);color:var(--ink);background:#f4f4f4;padding:2px 6px;border-radius:4px}
 .cmp-h p{flex-basis:100%;margin:0}
 .cmp-box{max-width:calc(902px + 2 * clamp(16px,2.4vw,28px));border:1px solid var(--surface-subtle);border-radius:12px;padding:clamp(16px,2.4vw,28px)}
+.cmp-box.dark{background:#121212;border-color:#2a2a2a}
+.seg{display:flex;gap:8px}
+.seg [aria-pressed=true],.seg [aria-pressed=true]:hover{background:var(--ink)!important;border-color:var(--ink);color:#fff}
+.cmp-note:not([hidden])+.seg{margin-top:16px}
 .cmp-note{margin:0;font:400 14px/19.6px var(--font-sans);letter-spacing:0;color:var(--text-muted)}
 
 .toast{position:fixed;z-index:40;left:50%;bottom:88px;transform:translate(-50%,20px);opacity:0;padding:12px 18px;border-radius:999px;background:#121212;color:#fff;font:500 14px/18px var(--font-sans);letter-spacing:0;transition:opacity .2s,transform .2s;pointer-events:none}
@@ -182,6 +187,7 @@ mark{background:color-mix(in srgb,var(--accent) 24%,var(--surface));color:inheri
         </ol></li>
       <li><a class="l1" href="#components">Components <span id="nComponents"></span></a>
         <ol>
+          <li><a class="l2" href="#c-site">Site header</a></li>
           <li><a class="l2" href="#c-page">Page</a></li>
           <li><a class="l2" href="#c-intro">Intro</a></li>
           <li><a class="l2" href="#c-writeup">Write-up</a></li>
@@ -199,7 +205,7 @@ mark{background:color-mix(in srgb,var(--accent) 24%,var(--surface));color:inheri
 
   <section id="colours">
     <div class="sh"><h2>Colours</h2><span id="colourCount"></span></div>
-    <h3 class="sub" id="core">Surfaces and text<small>White to black in six steps.</small></h3>
+    <h3 class="sub" id="core">Surfaces and text<small>White to black in six steps, reversed in dark mode. Each colour shows light mode on the left and dark mode on the right.</small></h3>
     <div class="swatches" data-group="core"></div>
     <h3 class="sub" id="accents">Accents<small>One blue for the site, plus three colours with a single job each.</small></h3>
     <div class="swatches" data-group="accent"></div>
@@ -239,6 +245,9 @@ mark{background:color-mix(in srgb,var(--accent) 24%,var(--surface));color:inheri
   <section id="components">
     <div class="sh"><h2>Components</h2><span id="componentCount"></span></div>
     <p class="cmp-note" id="cmpNote" role="status">Loading components…</p>
+    <div class="seg" role="group" aria-label="Preview components in"><button class="btn" type="button" data-theme="light" aria-pressed="true">Light</button><button class="btn" type="button" data-theme="dark" aria-pressed="false">Dark</button></div>
+    <h3 class="sub" id="c-site">Site header</h3>
+    <div data-components="site"></div>
     <h3 class="sub" id="c-page">Page<small>What sits around every case study.</small></h3>
     <div data-components="page"></div>
     <h3 class="sub" id="c-intro">Intro<small>The top of a case study.</small></h3>
@@ -261,39 +270,41 @@ import { withEdits, sizeCss, lineCss, trackCss } from './type.js';
 
 // ---------- colours (from index.html's CSS) ----------
 const COLOURS = [
-  ['core', '--surface', '#ffffff', 'Page background, and text on dark surfaces'],
-  ['core', '--surface-soft', '#f4f4f4', 'Cards, panels, screenshot backgrounds and the hero badge'],
-  ['core', '--surface-subtle', '#ebebeb', 'Tags, divider lines, hover fills, image placeholders'],
-  ['core', '--text-muted', '#767676', 'Labels, captions, contents menu'],
-  ['core', '--text-secondary', '#555555', 'Paragraphs, and dark buttons on hover'],
-  ['core', '--ink', '#121212', 'Main text, dark buttons, footer, toast and tooltips'],
+  ['core', '--surface', '#ffffff', 'Page background, and text on dark surfaces', null, null, '#121212'],
+  ['core', '--surface-soft', '#f4f4f4', 'Cards, panels, screenshot backgrounds and the hero badge', null, null, '#1c1c1c'],
+  ['core', '--surface-subtle', '#ebebeb', 'Tags, divider lines, hover fills, image placeholders', null, null, '#2a2a2a'],
+  ['core', '--text-muted', '#767676', 'Labels, captions, contents menu', null, null, '#9a9a9a'],
+  ['core', '--text-secondary', '#555555', 'Paragraphs, and dark buttons on hover', null, null, '#b3b3b3'],
+  ['core', '--ink', '#121212', 'Main text, dark buttons, footer, toast and tooltips', null, null, '#ffffff'],
 
-  ['accent', '--accent', '#1951d4', 'Focus rings, view switch, highlights and the footer glow'],
+  ['accent', '--accent', '#1951d4', 'Focus rings, view switch, highlights and the footer glow', null, null, '#3f6fe8'],
   ['accent', '--notice', '#f2522e', 'First-visit tip in case studies'],
-  ['accent', '--success', '#4ade80', 'Tick in the toast'],
+  ['accent', '--success', '#4ade80', 'Tick in the toast', null, null, '#15803d'],
   ['accent', '--macroactive', '#fdb913', 'MacroActive’s own yellow, only in its phone screens'],
 
-  ['overlay', '--shade-soft', 'rgba(18,18,18,.16)', 'Every shadow, and tags over project covers', null, '#ffffff'],
-  ['overlay', '--shade', 'rgba(18,18,18,.6)', 'Dimmed page behind a case study, video controls', null, '#ffffff'],
-  ['overlay', '--tint', 'rgba(255,255,255,.16)', 'Hover and key shapes on dark surfaces', null, '#121212'],
-  ['overlay', '--glass', 'rgba(255,255,255,.88)', 'Frosted header bar in case studies', null, '#121212'],
+  ['overlay', '--shade-soft', 'rgba(18,18,18,.16)', 'Every shadow, and tags over project covers', null, '#ffffff', 'rgba(0,0,0,.4)', '#ffffff'],
+  ['overlay', '--shade', 'rgba(18,18,18,.6)', 'Dimmed page behind a case study, video controls', null, '#ffffff', 'rgba(0,0,0,.6)', '#ffffff'],
+  ['overlay', '--tint', 'rgba(255,255,255,.16)', 'Hover and key shapes on dark surfaces', null, '#121212', 'rgba(18,18,18,.12)', '#ffffff'],
+  ['overlay', '--glass', 'rgba(255,255,255,.88)', 'Frosted header bar in case studies', null, '#121212', 'rgba(18,18,18,.88)', '#ffffff'],
 
   ['gradient', 'Footer glow', 'radial-gradient(76% 100% at 50% 100%,color-mix(in srgb,var(--accent) 88%,var(--surface)) 0%,color-mix(in srgb,color-mix(in srgb,var(--accent) 88%,var(--surface)) 88%,transparent) 18%,color-mix(in srgb,color-mix(in srgb,var(--accent) 88%,var(--surface)) 57%,transparent) 36%,color-mix(in srgb,color-mix(in srgb,var(--accent) 88%,var(--surface)) 27%,transparent) 54%,color-mix(in srgb,color-mix(in srgb,var(--accent) 88%,var(--surface)) 9%,transparent) 72%,color-mix(in srgb,color-mix(in srgb,var(--accent) 88%,var(--surface)) 2%,transparent) 87%,transparent 100%)', 'Blue light rising behind the footer', null, '#121212'],
   ['gradient', 'Wordmark', 'linear-gradient(180deg,color-mix(in srgb,color-mix(in srgb,var(--accent) 50%,var(--surface)) 25%,transparent),color-mix(in srgb,color-mix(in srgb,var(--accent) 50%,var(--surface)) 55%,transparent))', 'Fill of the big “Sithum Lahiru” wordmark in the footer', null, '#121212'],
 ];
 const TOKENS = COLOURS.filter((c) => c[0] !== 'gradient').length;
 
-function swatch([group, name, value, use, shown, under]) {
+// the last two values are the dark mode colour and what to show it on; without them the colour is the same in both themes
+function swatch([group, name, value, use, shown, under, dark, darkUnder]) {
   const b = document.createElement('div');
   b.className = 'sw';
   b.setAttribute('role', 'button');
   b.tabIndex = 0;
   b.title = 'Copy ' + value;
-  b.innerHTML = `<div class="chip"><i style="background:${under || 'transparent'}"></i><i style="background:${value}"></i></div>
-    <div class="info"><b></b><code></code><span></span></div>`;
+  b.innerHTML = `<div class="chip"><i style="background:${under || 'transparent'}"></i><i style="background:${value}"></i>${dark ? `<i class="dk" style="background:linear-gradient(${dark},${dark}) ${darkUnder || ''}"></i>` : ''}</div>
+    <div class="info"><b></b><code></code>${group === 'gradient' ? '' : '<code class="dv"></code>'}<span></span></div>`;
   b.querySelector('b').textContent = name;
   if (name.startsWith('--')) b.querySelector('b').className = 'tok';
   b.querySelector('code').textContent = shown ? `${value.length > 60 ? value.slice(0, 57) + '…' : value} ≈ ${shown}` : (value.length > 60 ? value.slice(0, 57) + '…' : value);
+  if (b.querySelector('.dv')) { b.querySelector('code').prepend('Light '); b.querySelector('.dv').textContent = 'Dark ' + (dark || 'same'); }
   b.querySelector('span').textContent = use;
   b.onclick = () => copy(name.startsWith('--') ? `var(${name})` : value, name);
   b.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); b.click(); } };
@@ -488,10 +499,11 @@ addEventListener('beforeunload', (e) => { if (Object.keys(edits).length || bad.s
 
 load();
 
-// ---------- components (live copies from the MacroActive case study) ----------
+// ---------- components (live copies from the site and its MacroActive case study) ----------
 // The case study is opened in a hidden frame, the pieces below are copied out with the site's own CSS, and the frame is removed.
 // So they always match index.html. To add one: [group, name, selector, note, optional tweak to the copy].
 const COMPONENTS = [
+  ['site', 'Theme button', '.theme', 'Shows a moon in light mode and a sun in dark mode. Try it: it switches the previews below.'],
   ['page', 'Header bar', '.cs-bar', 'Stays at the top while you scroll. Holds the project name, the view switch and close.', (el) => { el.style.setProperty('--bp', 1); el.querySelector('.cs-tip')?.remove(); }],
   ['page', 'Contents menu', '.cs-toc', 'Side menu on wide screens. An open feature also lists its sections.', (el) => {
     const links = [...el.querySelectorAll('a')], parent = el.querySelector('li[data-parent]')?.dataset.parent;
@@ -511,8 +523,10 @@ const COMPONENTS = [
   ['writeup', 'Phone screens', '.st-mock-banner', 'Drawn screens for when there’s no real screenshot.'],
   ['writeup', 'Outcome stats', '.st-stats', 'Three numbers in a row, or stacked on phones.'],
 ];
-const PREVIEW_CSS = `:host{display:block;color:#121212;font:400 16px/1.5 var(--font-sans);-webkit-font-smoothing:antialiased}
+const PREVIEW_CSS = `[data-root]{color:var(--ink)}
+:host{display:block;font:400 16px/1.5 var(--font-sans);-webkit-font-smoothing:antialiased}
 *,*::before,*::after{animation:none!important}
+.dark .cs-sheet{box-shadow:none}.theme{margin:-8px -12px}
 .cs-sheet{min-height:0;margin:0;padding:0;border-radius:0;box-shadow:none;transform:none;background:none}
 .cs-sheet::before{display:none}
 .cs-bar{position:relative;margin:0;padding:0}.cs-bar::before{display:none}
@@ -521,8 +535,20 @@ const PREVIEW_CSS = `:host{display:block;color:#121212;font:400 16px/1.5 var(--f
 .cs-body .st,.facts,.cs-tags,.st-sub,.st>.st-points,.st-stats,.feat{margin:0!important}
 .feat{padding:0}.st-fb>div>:last-child{margin-bottom:0}.st-tog{padding-top:0}.st-feature:not(.open) .st-tog{padding-bottom:0}`;
 
+// light or dark previews
+let theme = 'light';
+function setPreview(next) {
+  theme = next;
+  for (const box of document.querySelectorAll('.cmp-box')) {
+    box.classList.toggle('dark', theme === 'dark');
+    box.firstElementChild.shadowRoot.querySelector('[data-root]').className = theme;
+  }
+  for (const b of document.querySelectorAll('.seg [data-theme]')) b.setAttribute('aria-pressed', String(b.dataset.theme === theme));
+}
+for (const b of document.querySelectorAll('.seg [data-theme]')) b.onclick = () => setPreview(b.dataset.theme);
+
 function mountComponent([group, name, selector, note, tweak], doc, css) {
-  const src = doc.querySelector('.cs-sheet ' + selector);
+  const src = doc.querySelector((group === 'site' ? '' : '.cs-sheet ') + selector);
   if (!src) return false;
   let el = document.importNode(src, true);
   el.querySelectorAll('.mw').forEach((w) => w.replaceWith(...w.childNodes));   // word wrappers from the load animation
@@ -536,7 +562,7 @@ function mountComponent([group, name, selector, note, tweak], doc, css) {
   box.querySelector('code').textContent = selector.startsWith('.facts dd') ? '.tag.n' : selector;
   box.querySelector('p').textContent = note;
   const root = box.querySelector('.cmp-box>div').attachShadow({ mode: 'open' });
-  root.innerHTML = `<style></style><style></style><div class="cs-sheet"><div class="cs-main"></div></div>`;
+  root.innerHTML = `<style></style><style></style><div class="${theme}" data-root><div class="cs-sheet"><div class="cs-main"></div></div></div>`;
   const [site, own] = root.querySelectorAll('style');
   site.textContent = css; own.textContent = PREVIEW_CSS;
   let into = root.querySelector('.cs-main');
@@ -547,6 +573,7 @@ function mountComponent([group, name, selector, note, tweak], doc, css) {
   root.addEventListener('click', (e) => {
     if (e.target.closest('a')) e.preventDefault();   // previews don't leave this page
     const tog = e.target.closest('.st-tog'), tab = e.target.closest('[data-view]');
+    if (e.target.closest('.theme')) setPreview(theme === 'dark' ? 'light' : 'dark');
     if (tog) tog.setAttribute('aria-expanded', String(tog.closest('.st-feature').classList.toggle('open')));
     if (tab) { tab.parentElement.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b === tab))); placeTab(); }
   });
@@ -573,7 +600,7 @@ async function loadComponents() {
       await new Promise((r) => setTimeout(r, 100));
     }
     const doc = frame.contentDocument;
-    const css = [...doc.querySelectorAll('style')].map((x) => x.textContent).join('\n').replaceAll(':root', ':host');
+    const css = [...doc.querySelectorAll('style')].map((x) => x.textContent).join('\n').replaceAll(':root', ':host').replaceAll('html:not(.dark)', '.light').replaceAll('html.dark', '.dark');
     made = COMPONENTS.map((c) => mountComponent(c, doc, css));
   } catch (e) { console.error(e); }
   frame.remove();
