@@ -68,7 +68,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Spectral:wght@300;400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap">
 <!-- type:start · managed by /site/styles, edits inside this block get replaced -->
 <style>
 :root{
@@ -125,7 +125,7 @@
 /* VOICE: quiet, confident, first person — type does the shouting.
    IDEA: a gallery wall — white page, framed work, a name signed at the bottom.
    PICTURE: full-width bordered work cards, words on the left and the project cover on the right.
-   COLOUR and TYPE: Sithum Lahiru DS — #fff, ink #121212, one blue #1951D4; Spectral (titles) + Inter (everything else).
+   COLOUR and TYPE: Sithum Lahiru DS — #fff, ink #121212, one blue #1951D4; Newsreader (titles) + Inter (everything else).
    LAYOUT: nav, hero (badge, two-tone headline, button on the right), full-width project cards, narrow bio column, experience list, dark footer with wordmark. */
 :root{color-scheme:light;
   /* --dk: 0 = light, 1 = dark; stays 0 now that the work grid no longer fades the page to dark */
@@ -133,7 +133,7 @@
   --surface:color-mix(in srgb,#121212 var(--dk-pct),#fff);--surface-subtle:color-mix(in srgb,#2a2a2a var(--dk-pct),#ebebeb);--surface-inverse:#121212;
   --ink:color-mix(in srgb,#fff var(--dk-pct),#121212);--text-secondary:color-mix(in srgb,#b3b3b3 var(--dk-pct),#555);--text-muted:color-mix(in srgb,#9a9a9a var(--dk-pct),#767676);--on-inverse:#fff;--accent:#1951d4;--highlight:color-mix(in srgb,#2f6bff 26%,#fff);
   --s1:4px;--s2:8px;--s2-5:10px;--s3:12px;--s5:20px;--s7:28px;--s10:40px;--r-sm:4px;--r-md:8px;--r-lg:12px;--gutter:20px;
-  --font-display:"Spectral",Georgia,serif;--font-sans:"Inter",system-ui,sans-serif}
+  --font-display:"Newsreader",Georgia,serif;--font-sans:"Inter",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{margin:0;background:linear-gradient(#ededed,rgba(237,237,237,0)) no-repeat 0 0/100% 88px var(--surface);color:var(--ink);font:500 var(--t-body-s)/var(--t-body-l) var(--font-sans);letter-spacing:var(--t-body-t);overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -577,7 +577,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
 .frow nav{display:flex;flex-wrap:wrap;margin:0 calc(var(--s3) * -1)}
 .frow a{text-decoration:none;font:400 var(--t-nav-s)/var(--t-nav-l) var(--font-sans);letter-spacing:var(--t-nav-t);padding:var(--s2) var(--s3);border-radius:var(--r-md);transition:background .15s}
 .frow a:hover{background:rgba(255,255,255,.1)}
-.mark{margin:clamp(120px,16vw,240px) 0 0;padding:0 var(--gutter);text-align:center;font-family:var(--font-display);font-weight:400;font-size:calc((100vw - 40px) * .155);line-height:var(--t-mark-l);letter-spacing:var(--t-mark-t);white-space:nowrap;color:transparent;background:linear-gradient(180deg,rgba(150,180,255,.25),rgba(120,160,255,.55));-webkit-background-clip:text;background-clip:text;transform:translateY(.12em)}
+.mark{margin:calc(clamp(120px,16vw,240px) - .2em) 0 0;padding:.2em var(--gutter) 0;text-align:center;font-family:var(--font-display);font-weight:400;font-size:calc((100vw - 40px) * .155);line-height:var(--t-mark-l);letter-spacing:var(--t-mark-t);white-space:nowrap;color:transparent;background:linear-gradient(180deg,rgba(150,180,255,.25),rgba(120,160,255,.55));-webkit-background-clip:text;background-clip:text;transform:translateY(.12em)}
 </style>
 <footer class="foot">
   <div class="frow">

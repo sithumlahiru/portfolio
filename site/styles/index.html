@@ -8,14 +8,14 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Spectral:wght@300;400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap">
 <style>
 /* Mirrors the tokens in /index.html. When the site's styles change, update this page too.
    Text sizes, line heights and letter spacing are the exception: they live in type.json and are edited on this page. */
 :root{color-scheme:light;
   --surface:#fff;--surface-subtle:#ebebeb;--surface-inverse:#121212;--ink:#121212;--text-secondary:#555;--text-muted:#767676;--on-inverse:#fff;
   --accent:#1951d4;--highlight:color-mix(in srgb,#2f6bff 26%,#fff);
-  --gutter:20px;--font-display:"Spectral",Georgia,serif;--font-sans:"Inter",system-ui,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,monospace}
+  --gutter:20px;--font-display:"Newsreader",Georgia,serif;--font-sans:"Inter",system-ui,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,monospace}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--surface);color:var(--ink);font:500 16px/20.8px var(--font-sans);letter-spacing:-.32px;-webkit-font-smoothing:antialiased}
 a{color:inherit}
@@ -208,7 +208,7 @@ mark{background:var(--highlight);color:inherit;padding:0 .08em;border-radius:2px
     <div class="fonts">
       <article class="font">
         <div class="aa" style="font-family:var(--font-display);font-weight:400">Aa</div>
-        <h3>Spectral</h3>
+        <h3>Newsreader</h3>
         <p>Title face: the hero headline, case study names, feature titles, stats and the footer wordmark. Loaded from Google Fonts. Falls back to Georgia.</p>
         <div class="weights"><span>300 Light</span><span>400 Regular</span></div>
         <div class="glyphs" style="font-family:var(--font-display);font-weight:400">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 &amp;?!</div>
@@ -338,7 +338,7 @@ document.getElementById('nColours').textContent = COLOURS.length;
 // ---------- text styles (from index.html's CSS) ----------
 // [group, name, css font, letter-spacing, extra css, selector, where used, sample]
 const FAMILY = { display: 'var(--font-display)', heading: 'var(--font-sans)', body: 'var(--font-sans)', ui: 'var(--font-sans)' };
-const GROUP_NAMES = { display: 'Display · Spectral', heading: 'Headings · Inter', body: 'Body · Inter', ui: 'Interface · Inter' };
+const GROUP_NAMES = { display: 'Display · Newsreader', heading: 'Headings · Inter', body: 'Body · Inter', ui: 'Interface · Inter' };
 const REPO = 'sithumlahiru/portfolio';
 const TOKEN_KEY = 'seo-console-token';   // shared with /site/seo
 const LIVE = { staging: 'the staging site', main: 'sithum.design' };
