@@ -73,7 +73,6 @@
 <style>
 :root{
   --t-display-w:400;--t-display-s:clamp(28px,3.9vw,76px);--t-display-l:1.12;--t-display-t:-0.02em;
-  --t-csname-w:400;--t-csname-s:clamp(40px,6.2vw,92px);--t-csname-l:0.95;--t-csname-t:-0.04em;
   --t-title-w:400;--t-title-s:clamp(28px,3vw,40px);--t-title-l:1.1;--t-title-t:-0.01em;
   --t-mark-w:400;--t-mark-l:0.9;--t-mark-t:-0.05em;
   --t-heading-w:500;--t-heading-s:clamp(24px,2.6vw,36px);--t-heading-l:1.25;--t-heading-t:-0.015em;
@@ -83,7 +82,7 @@
   --t-small-w:400;--t-small-s:14px;--t-small-l:19.6px;--t-small-t:-0.005em;
   --t-label-w:500;--t-label-s:14px;--t-label-l:19.6px;--t-label-t:-0.01em
 }
-:root,.cs-sheet{--t-display-c:var(--ink);--t-csname-c:var(--ink);--t-title-c:var(--ink);--t-heading-c:var(--ink);--t-subhead-c:var(--ink);--t-card-c:var(--ink)}
+:root,.cs-sheet{--t-display-c:var(--ink);--t-title-c:var(--ink);--t-heading-c:var(--ink);--t-subhead-c:var(--ink);--t-card-c:var(--ink)}
 </style>
 <!-- type:end -->
 <style>
@@ -390,9 +389,9 @@ if(document.documentElement.classList.contains('sp')){
 @keyframes csFade{from{opacity:0}to{opacity:1}}
 @keyframes csMain{from{opacity:0;transform:translate3d(0,28px,0)}to{opacity:1;transform:none}}
 .cs-head{padding:clamp(28px,3.5vw,52px) 0 clamp(32px,4vw,48px)}
-.cs-name{margin:0;font-family:var(--font-display);font-weight:var(--t-csname-w);font-size:var(--t-csname-s);line-height:var(--t-csname-l);letter-spacing:var(--t-csname-t);color:var(--t-csname-c,var(--text-muted))}
-.cs-line{margin:var(--s5) 0 0;max-width:22ch;font:var(--t-heading-w) var(--t-heading-s)/var(--t-heading-l) var(--font-sans);letter-spacing:var(--t-heading-t);text-wrap:balance;color:var(--text-muted)}
-.cs-line-wide{max-width:none;text-wrap:pretty}
+/* the project name sits small on top (Title style at the Heading size); the sentence under it is the page's H1, in the same style as the home headline */
+.cs-name{margin:0;font:var(--t-title-w) var(--t-heading-s)/var(--t-title-l) var(--font-display);letter-spacing:var(--t-title-t);color:var(--t-title-c,var(--text-muted))}
+.cs-line{margin:var(--s5) 0 0;font:var(--t-display-w) var(--t-display-s)/var(--t-display-l) var(--font-display);letter-spacing:var(--t-display-t);text-wrap:balance;color:var(--t-display-c,var(--text-muted))}
 .cs-hl{color:var(--accent)}
 .cs-tags{display:flex;flex-wrap:wrap;gap:var(--s1);margin:clamp(24px,3vw,40px) 0 0}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s5);margin:clamp(24px,3vw,40px) 0 0;padding:0}
@@ -979,11 +978,11 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
       <nav class="cs-toc" aria-label="Projects"><p class="cs-toc-h">Projects</p><ol></ol></nav>
       <div class="cs-main">
       <header class="cs-head">${p.head ? `
-        <h1 class="cs-name" id="cs-title">${esc(p.head.title)}</h1>
-        <p class="cs-line cs-line-wide">${p.head.hl ? esc(p.head.line).replace(esc(p.head.hl), `<span class="cs-hl">${esc(p.head.hl)}</span>`) : esc(p.head.line)}</p>
+        <p class="cs-name" id="cs-title">${esc(p.head.title)}</p>
+        <h1 class="cs-line">${p.head.hl ? esc(p.head.line).replace(esc(p.head.hl), `<span class="cs-hl">${esc(p.head.hl)}</span>`) : esc(p.head.line)}</h1>
         ${(p.head.tags||[]).length ? `<div class="cs-tags">${p.head.tags.map(t=>`<span class="tag n">${esc(t)}</span>`).join('')}</div>` : ''}` : `
-        <h1 class="cs-name" id="cs-title">${esc(p.name)}</h1>
-        <p class="cs-line">${esc(p.line)}</p>`}
+        <p class="cs-name" id="cs-title">${esc(p.name)}</p>
+        <h1 class="cs-line">${esc(p.line)}</h1>`}
       </header>
       <div class="cs-media"><video autoplay muted loop playsinline preload="metadata" poster="media/${p.heroPoster||p.poster}" aria-label="${esc(p.head ? p.head.title : p.name)} preview"><source src="media/${p.hero||p.slug+'.mp4'}" type="video/mp4"></video></div>
       ${p.head ? '' : `<dl class="facts">
