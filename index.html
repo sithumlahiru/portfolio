@@ -654,6 +654,31 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
 </footer>
 
 <script>
+// visitor stats (Umami, no cookies). Off until the website ID is filled in, and only ever on the live site.
+// Case studies are #links on one page, so each one is reported by hand as its own page, like /macroactive
+const UMAMI_ID = '';
+const stats = (()=>{
+  if(!UMAMI_ID || !['sithum.design','www.sithum.design'].includes(location.hostname)) return ()=>{};
+  let waiting = [];
+  const s = document.createElement('script');
+  s.src = 'https://cloud.umami.is/script.js';
+  s.dataset.websiteId = UMAMI_ID;
+  s.dataset.autoTrack = 'false';
+  s.onload = ()=>{ const q = waiting; waiting = null; q.forEach(x=>window.umami?.track(x)); };
+  s.onerror = ()=>{ waiting = []; };
+  document.head.append(s);
+  return x=>{
+    const page = {url:(x.page || location.hash.replace('#','/') || '/')+location.search, title:document.title};
+    const send = d=>({...d, ...page, ...(x.event && {name:x.event, data:x.data})});
+    waiting ? waiting.push(send) : window.umami?.track(send);
+  };
+})();
+document.addEventListener('click', e=>{
+  const a = e.target.closest('a[href*="linkedin.com/in/"]');
+  if(a) stats({event:'Contact click', data:{from:a.closest('footer') ? 'Footer' : 'Hero'}});
+});
+</script>
+<script>
 {
   const roles = [
     {role:'Design Lead',co:'Type B Digital',tags:['2024-Present','Full Time','🇨🇦 Canada'],logo:'typeb.png',points:[
@@ -1409,6 +1434,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
     const wasOpen = isOpen;
     clearTimeout(hideTimer);
     renderCase(p);
+    stats({page:'/'+p.slug});
     if(!wasOpen){
       isOpen = true;
       sheet.style.transform = ''; sheet.style.transition = '';
@@ -1673,6 +1699,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
   }
   addEventListener('hashchange', ()=>route(true));
   route(false);
+  if(!isOpen) stats({page:'/'});                               // direct links to a case study count as that case study only
 }
 </script>
 </body>
