@@ -654,9 +654,9 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
 </footer>
 
 <script>
-// visitor stats (Umami, no cookies). Off until the website ID is filled in, and only ever on the live site.
+// visitor stats (Umami, no cookies). Only runs on the live site, never on staging or local previews.
 // Case studies are #links on one page, so each one is reported by hand as its own page, like /macroactive
-const UMAMI_ID = '';
+const UMAMI_ID = 'd21f9ec0-2127-4480-b4cf-4af25f7f8806';
 const stats = (()=>{
   if(!UMAMI_ID || !['sithum.design','www.sithum.design'].includes(location.hostname)) return ()=>{};
   let waiting = [];
