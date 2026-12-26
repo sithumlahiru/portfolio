@@ -503,12 +503,8 @@ html:not(.dark) .theme .sun,html.dark .theme .moon{display:none}
 .feat.no-shot .feat-b{grid-column:2}
 .feat-shot{margin:0;display:flex;justify-content:center;gap:5%;height:clamp(315px,36.3vw,460px);overflow:hidden;border-radius:var(--r-lg);background:var(--surface-soft)}
 .feat-shot img{width:42%;max-width:266px;height:auto;align-self:flex-start;margin-top:7%;border-radius:18px 18px 0 0;box-shadow:0 14px 40px var(--shade-soft)}
-/* a real screenshot in an iPhone frame, see iphone(). Sizes are relative to the frame's width, so it scales as one piece. */
-.iphone{width:42%;max-width:266px;align-self:flex-start;margin-top:7%;container-type:inline-size}
-.iphone-b{display:block;padding:3cqw;border-radius:16cqw;background:#050506;box-shadow:inset 0 0 0 .7cqw #77777c,0 14px 40px var(--shade-soft)}
-.iphone-s{display:block;position:relative;overflow:hidden;padding-top:9cqw;border-radius:13cqw;background:#131517}
-.iphone-s::before{content:"";position:absolute;z-index:1;left:50%;top:2.8cqw;width:27cqw;height:7.8cqw;margin-left:-13.5cqw;border-radius:99px;background:#000}
-.feat-shot .iphone img{display:block;width:100%;max-width:none;margin:0;border-radius:0;box-shadow:none}
+/* an exported phone mockup (frame included, transparent background), shown whole, see mockup() */
+.feat-shot img.full{width:auto;max-width:none;height:96%;aspect-ratio:auto 1015/2000;align-self:center;margin:0;border-radius:0;box-shadow:none}
 .mock-phone{width:42%;max-width:266px;align-self:flex-start;margin-top:7%;height:120%;display:flex;flex-direction:column;border-radius:18px 18px 0 0;overflow:hidden;background:var(--surface);box-shadow:0 14px 40px var(--shade-soft);font-family:var(--font-sans);color:var(--ink)}
 .mock-top{height:17%;flex:none;background:linear-gradient(160deg,var(--text-muted),var(--text-secondary))}
 .mock-sheet{flex:1;margin-top:-14px;padding:14% 9% 0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;border-radius:16px 16px 0 0;background:var(--surface);position:relative}
@@ -595,7 +591,7 @@ html.dark .cs-main .st-eye{color:#5f87ec}   /* the dark accent is only 4.15:1 on
 .st-stats h4{margin:0 0 6px;font:var(--t-card-w) var(--t-card-s)/var(--t-card-l) var(--font-sans);color:var(--t-card-c,var(--text-muted));letter-spacing:var(--t-card-t)}
 .st-stats p{margin:0;font-size:var(--t-small-s);line-height:var(--t-small-l);letter-spacing:var(--t-small-t);color:var(--t-small-c,var(--text-secondary))}
 @media(max-width:700px){.st-stats{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){.feat-shot>:is(img,.iphone,.mock-phone){width:51%}.st-points,.feat{grid-template-columns:minmax(0,1fr)}.feat{gap:var(--s5)}.feat.no-shot .feat-b{grid-column:auto}}
+@media(max-width:700px){.feat-shot>:is(img,.mock-phone){width:51%}.st-points,.feat{grid-template-columns:minmax(0,1fr)}.feat{gap:var(--s5)}.feat.no-shot .feat-b{grid-column:auto}}
 .nda{display:grid;justify-items:start;gap:var(--s3);padding:clamp(28px,4vw,48px);border-radius:var(--r-lg);background:var(--surface-soft);outline:none}
 .nda-i{color:var(--ink)}
 .nda h2{margin:var(--s2) 0 0;font:var(--t-subhead-w) var(--t-subhead-s)/var(--t-subhead-l) var(--font-sans);letter-spacing:var(--t-subhead-t);color:var(--t-subhead-c,var(--text-muted))}
@@ -932,7 +928,7 @@ document.addEventListener('click', e=>{
   // Goal (statement + sticky notes) · Research (statement + 4 findings) · Solution (rows) · Outcomes (statement + 3 numbers).
   // To add a feature, add another chapter({...}) to MACROACTIVE2_FEATURES; the sidebar links are built from it.
   const shot = (src, alt) => `<img src="media/${src}" alt="${alt}" loading="lazy" decoding="async">`;
-  const iphone = (src, alt) => `<span class="iphone"><span class="iphone-b"><span class="iphone-s">${shot(src, alt)}</span></span></span>`;
+  const mockup = (src, alt) => shot(src, alt).replace('<img', '<img class="full"');
   const phone = html => `<div class="mock-phone" aria-hidden="true"><div class="mock-top"></div><div class="mock-sheet">${html}</div></div>`;
   // Research prompts, shown until a chapter or project has its own: research:'one sentence', findings:[['Heading','Sentence'], …four in all]
   const RESEARCH = {
@@ -1003,7 +999,7 @@ document.addEventListener('click', e=>{
           ['Being clear about billing','Explaining trials, renewals and payment dates before a member commits.'],
           ['Giving members control','Letting people change, pause or cancel a plan without having to ask for help.']],
         rows:[
-          {title:'Plan Selection', shot:iphone('sub-registration-complete.webp','Registration complete screen with the steps Register, Pay and Complete, a thank you message and a Get Started button'), text:[
+          {title:'Plan Selection', shot:mockup('sub-registration-details.webp','Registration screen on step 1 of 3, with the chosen plan, Elite Cardio Booster at USD 24.00 renewing every 3 months, above the registration details form'), text:[
             'Members see the plans their coach offers side by side, with the price and what is included in each.',
             'Billing options sit next to the price, so the full cost is clear before moving on.']},
           {title:'Sign-up &amp; Checkout', shot:STANDIN.shots[1], text:[
