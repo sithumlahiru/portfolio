@@ -953,8 +953,9 @@ document.addEventListener('click', e=>{
         ${body}
       </div>`;
   const sections = f => `${story('Goal', f.challenge, notes(f.points))}${story('Research', f.research || RESEARCH.research, cards(f.findings || RESEARCH.findings))}
-      <div class="st-sub">
-        <h3 class="st-eye">Solution</h3>
+      <div class="st-sub${f.solution ? ' st-story' : ''}">
+        <h3 class="st-eye">Solution</h3>${f.solution ? `
+        <p class="st-statement">${f.solution}</p>` : ''}
         ${f.rows.map(r=>`<div class="feat">
           <figure class="feat-shot"${r.label ? ` aria-label="${r.label}"` : ''}${f.shotBg ? ` style="background:url(/media/${f.shotBg}) center/cover"` : ''}>${r.shot}</figure>
           <div class="feat-b"><h3>${r.title}</h3>${r.text.map(t=>`<p>${t}</p>`).join('')}</div>
@@ -1003,6 +1004,7 @@ document.addEventListener('click', e=>{
           ['Carry on smoothly from plan selection','This screen comes after a landing page where the plan is chosen.'],
           ['Leave room for each coach’s branding','Space for a coach’s own branding and customisation.'],
           ['Keep sign-up steps to a minimum','Ask for as few steps as possible.']],
+        solution:'We landed on a 3-step sign-up that asks only for the bare minimum.',
         rows:[
           {title:'Plan Selection', shot:clip('sub-registration.mp4','sub-registration-poster.webp','Recording of a member signing up: checking the chosen plan, filling in name, region, email and password, then agreeing to the terms'), text:[
             'Members see the plans their coach offers side by side, with the price and what is included in each.',
