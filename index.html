@@ -810,18 +810,16 @@ document.addEventListener('click', e=>{
       maskLines(pair,.1); pair.forEach(x=>x.classList.remove('tx-wait'));
     }),{rootMargin:'0px 0px -4% 0px'});
     loaded.then(()=>titles.forEach(t=>textIO.observe(t)));
-    // about section: the same reveal for each paragraph and each experience row
-    const paras=[...document.querySelectorAll('#about p')], rows=[...document.querySelectorAll('#xp .xb')];
+    // about section: the same reveal for each paragraph; experience rows rise in whole, one quickly after the other
+    const paras=[...document.querySelectorAll('#about p')], rows=[...document.querySelectorAll('#xp>li')];
     [...paras,...rows].forEach(x=>x.classList.add('tx-wait'));
+    let nextRow=0;                                               // earliest time the next row may start
     const aboutIO=new IntersectionObserver(entries=>{
       const seen=entries.filter(e=>e.isIntersecting).map(e=>e.target); seen.forEach(x=>aboutIO.unobserve(x));
-      const ps=seen.filter(x=>x.matches('p'));
-      maskLines(ps,.1);
-      seen.filter(x=>!x.matches('p')).forEach((x,i)=>{
-        const at=.1+i*.2, tags=x.querySelector('.tags');
-        maskLines([x.querySelector('.role'),x.querySelector('.co')],at);
-        tags.style.animation=`maskUp 1.1s var(--ease-out) ${(at+.32).toFixed(2)}s both`;
-        tags.addEventListener('animationend',()=>tags.style.animation='',{once:true});
+      maskLines(seen.filter(x=>x.matches('p')),.1);
+      seen.filter(x=>x.matches('li')).forEach(x=>{
+        const now=performance.now(), at=Math.max(now,nextRow); nextRow=at+110;
+        x.animate([{opacity:0,transform:'translateY(28px)'},{opacity:1,transform:'none'}],{duration:500,delay:at-now,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'});
       });
       seen.forEach(x=>x.classList.remove('tx-wait'));
     },{rootMargin:'0px 0px -8% 0px'});
