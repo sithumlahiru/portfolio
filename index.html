@@ -952,7 +952,7 @@ document.addEventListener('click', e=>{
       <div class="st-sub">
         <h3 class="st-eye">Solution</h3>
         ${f.rows.map(r=>`<div class="feat">
-          <figure class="feat-shot"${r.label ? ` aria-label="${r.label}"` : ''}>${r.shot}</figure>
+          <figure class="feat-shot"${r.label ? ` aria-label="${r.label}"` : ''}${f.shotBg ? ` style="background:url(/media/${f.shotBg}) center/cover"` : ''}>${r.shot}</figure>
           <div class="feat-b"><h3>${r.title}</h3>${r.text.map(t=>`<p>${t}</p>`).join('')}</div>
         </div>`).join('')}
       </div>
@@ -992,6 +992,7 @@ document.addEventListener('click', e=>{
       // draft text and stand-in images
       chapter({
         id:'subscription', name:'Subscription',
+        shotBg:'sub-background.webp',                           // photo behind every Solution image in this feature
         challenge:'Joining a coach had to feel simple, from choosing a plan to starting the first workout.',
         points:[
           ['Making plans easy to compare','Showing what each plan includes and costs so members can choose with confidence.'],
