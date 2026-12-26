@@ -810,7 +810,7 @@ document.addEventListener('click', e=>{
       maskLines(pair,.1); pair.forEach(x=>x.classList.remove('tx-wait'));
     }),{rootMargin:'0px 0px -4% 0px'});
     loaded.then(()=>titles.forEach(t=>textIO.observe(t)));
-    // about section: the same reveal for each paragraph; experience rows rise in whole, one quickly after the other
+    // about section: the same reveal for each paragraph; experience rows float up out of a soft blur, each overlapping the one before
     const paras=[...document.querySelectorAll('#about p')], rows=[...document.querySelectorAll('#xp>li')];
     [...paras,...rows].forEach(x=>x.classList.add('tx-wait'));
     let nextRow=0;                                               // earliest time the next row may start
@@ -818,8 +818,11 @@ document.addEventListener('click', e=>{
       const seen=entries.filter(e=>e.isIntersecting).map(e=>e.target); seen.forEach(x=>aboutIO.unobserve(x));
       maskLines(seen.filter(x=>x.matches('p')),.1);
       seen.filter(x=>x.matches('li')).forEach(x=>{
-        const now=performance.now(), at=Math.max(now,nextRow); nextRow=at+110;
-        x.animate([{opacity:0,transform:'translateY(28px)'},{opacity:1,transform:'none'}],{duration:500,delay:at-now,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'});
+        const now=performance.now(), at=Math.max(now,nextRow); nextRow=at+140;
+        const t={duration:1200,delay:at-now,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'};
+        x.animate([{transform:'translateY(48px)',filter:'blur(10px)'},{transform:'none',filter:'blur(0)'}],t);
+        x.animate([{opacity:0},{opacity:1}],{...t,duration:700,easing:'ease-out'});
+        x.querySelector('.logo').animate([{transform:'scale(.8)'},{transform:'none'}],t);
       });
       seen.forEach(x=>x.classList.remove('tx-wait'));
     },{rootMargin:'0px 0px -8% 0px'});
