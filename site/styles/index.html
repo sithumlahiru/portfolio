@@ -504,7 +504,7 @@ load();
 // So they always match index.html. To add one: [group, name, selector, note, optional tweak to the copy].
 const COMPONENTS = [
   ['site', 'Theme button', '.theme', 'Shows a moon in light mode and a sun in dark mode. Try it: it switches the previews below.'],
-  ['page', 'Header bar', '.cs-bar', 'Stays at the top while you scroll. Holds the project name and close. The view switch is only in the copies, like MacroActive 2.', (el) => { el.style.setProperty('--bp', 1); el.querySelector('.cs-tip')?.remove(); }],
+  ['page', 'Header bar', '.cs-bar', 'Stays at the top while you scroll. Holds the project name, theme button and close. The view switch is only in the copies, like MacroActive 2.', (el) => { el.style.setProperty('--bp', 1); el.querySelector('.cs-tip')?.remove(); }],
   ['page', 'Contents menu', '.cs-toc', 'Side menu on wide screens. An open feature also lists its sections.', (el) => {
     const links = [...el.querySelectorAll('a')], parent = el.querySelector('li[data-parent]')?.dataset.parent;
     el.querySelectorAll('li[data-parent]').forEach((li) => { li.hidden = li.dataset.parent !== parent; });
@@ -528,7 +528,7 @@ const COMPONENTS = [
 const PREVIEW_CSS = `[data-root]{color:var(--ink)}
 :host{display:block;font:400 16px/1.5 var(--font-sans);-webkit-font-smoothing:antialiased}
 *,*::before,*::after{animation:none!important}
-.dark .cs-sheet{box-shadow:none}.theme{margin:-8px -12px}
+.dark .cs-sheet{box-shadow:none}.theme{margin:-8px -12px}.cs-acts .theme{margin:0}
 .cs-sheet{min-height:0;margin:0;padding:0;border-radius:0;box-shadow:none;transform:none;background:none}
 .cs-sheet::before{display:none}
 .cs-bar{position:relative;margin:0;padding:0}.cs-bar::before{display:none}

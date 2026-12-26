@@ -128,9 +128,9 @@ mark{background:linear-gradient(color-mix(in srgb,var(--accent) 24%,var(--surfac
 .mw{display:inline-block;animation:maskUp 1.1s var(--ease-out) var(--d,0s) both}   /* one word; words on the same line share a delay (see maskLines) */
 .tx-wait{opacity:0}
 @keyframes inRise{0%{transform:translate3d(0,56px,0);opacity:0}35%{opacity:1}100%{transform:none;opacity:1}}
-html.ld :is(.brand svg,.links .sl,.theme svg,.hero-badges,.hero h1,.hero-cta,.work-h),html.ld .grid .card:first-child .media{opacity:0}
-html.ld.go :is(.brand svg,.links .sl,.theme svg,.hero-badges,.hero h1,.hero-cta,.work-h){opacity:1}
-html.ld.go :is(.brand svg,.links .sl,.theme svg){animation:maskUp 1.1s var(--ease-out) both}
+html.ld :is(.brand svg,.links .sl,.links .theme svg,.hero-badges,.hero h1,.hero-cta,.work-h),html.ld .grid .card:first-child .media{opacity:0}
+html.ld.go :is(.brand svg,.links .sl,.links .theme svg,.hero-badges,.hero h1,.hero-cta,.work-h){opacity:1}
+html.ld.go :is(.brand svg,.links .sl,.links .theme svg){animation:maskUp 1.1s var(--ease-out) both}
 html.ld.go .hero-badges{animation:maskUp 1.1s var(--ease-out) .08s both}
 html.ld.go .work-h{animation:maskUp 1.1s var(--ease-out) .5s both}
 html.ld.go .hero-cta{animation:maskUp 1.1s var(--ease-out) .5s both}
@@ -161,8 +161,8 @@ html.sp .splash .more{animation:spBar .3s cubic-bezier(.65,0,.35,1) var(--d) for
   const setTheme = dark=>{
     root.classList.toggle('dark', dark);
     const m = document.querySelector('meta[name="theme-color"]'); if(m) m.content = dark ? '#121212' : '#ffffff';
-    const b = document.querySelector('.theme');
-    if(b){ const t = dark ? 'Light mode' : 'Dark mode'; b.setAttribute('aria-label', 'Switch to ' + t.toLowerCase()); b.dataset.kbdLabel = t; }
+    const t = dark ? 'Light mode' : 'Dark mode';                   // one button in the main menu, one in an open case study
+    document.querySelectorAll('.theme').forEach(b=>{ b.setAttribute('aria-label', 'Switch to ' + t.toLowerCase()); b.dataset.kbdLabel = t; });
   };
   window.paintTheme = ()=>setTheme(root.classList.contains('dark'));
   window.toggleTheme = ()=>{ const dark = !root.classList.contains('dark'); saved = dark ? 'dark' : 'light'; try{ localStorage.setItem('theme', saved); }catch(e){} setTheme(dark); };
@@ -384,7 +384,9 @@ html:not(.dark) .theme .sun,html.dark .theme .moon{display:none}
 .cs-close{all:unset;flex:none;cursor:pointer;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:transparent;color:var(--ink);transition:background .15s}
 .cs-close:hover{background:var(--surface-subtle)}
 /* view switch in the header bar: Walkthrough (text + visuals) / Showcase (images and videos only) */
-.cs-bar-r .cs-close{margin-left:auto}
+/* theme and close buttons, side by side at the right end of the header bar */
+.cs-acts{display:flex;align-items:center;gap:var(--s1);margin-left:auto}
+.cs-acts .theme{width:40px;height:40px;padding:0;border-radius:50%}
 .cs-bar-r{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-width:0}
 .cs-tabs{position:relative;display:inline-flex;padding:3px;border-radius:999px;background:var(--surface-subtle);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .cs-tabs::before{content:"";position:absolute;top:3px;bottom:3px;left:0;width:var(--tw,0);transform:translate3d(var(--tx,0),0,0);border-radius:999px;background:var(--accent);box-shadow:0 2px 8px color-mix(in srgb,var(--accent) 35%,transparent);transition:transform .35s var(--ease-out),width .35s var(--ease-out)}
@@ -396,8 +398,8 @@ html:not(.dark) .theme .sun,html.dark .theme .moon{display:none}
 .cs-tabs-wrap{position:relative;display:inline-flex}
 .cs-tabs .vi{display:none}
 /* phones: icon-only tabs; the label stays for screen readers */
-@media(max-width:600px){.cs-tabs button[data-view]{display:grid;place-items:center;padding:7px 14px}.cs-tabs .vi{display:block}.cs-tabs .vl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .cs-tabs-wrap .cs-tip::before{right:118px}}
+@media(max-width:600px){.cs-acts{gap:0}.cs-tabs button[data-view]{display:grid;place-items:center;padding:7px 12px}.cs-tabs .vi{display:block}.cs-tabs .vl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .cs-tabs-wrap .cs-tip{right:-92px}.cs-tabs-wrap .cs-tip::before{right:154px}}
 /* first-visit hint pointing at the view switch */
 /* toast (resume download confirmation) */
 .toast{position:fixed;left:50%;top:max(16px,env(safe-area-inset-top));z-index:210;display:flex;align-items:center;gap:10px;padding:12px 18px 12px 14px;border-radius:999px;background:var(--ink);color:var(--surface);font:var(--t-label-w) var(--t-label-s)/var(--t-label-l) var(--font-sans);letter-spacing:var(--t-label-t);white-space:nowrap;box-shadow:0 12px 32px var(--shade-soft);pointer-events:none;opacity:0;transform:translate3d(-50%,-12px,0);transition:opacity .2s,transform .35s var(--ease-out)}
@@ -418,7 +420,7 @@ html:not(.dark) .theme .sun,html.dark .theme .moon{display:none}
 .cs-tip button:hover{background:var(--surface-soft)}
 .cs-tip button:focus-visible{outline:2px solid var(--surface);outline-offset:2px}
 @media(max-width:900px){.cs-bar{grid-template-columns:minmax(0,1fr) auto;gap:var(--s3)}.cs-tabs button{padding:7px 12px}
-  .cs-tip{left:auto;right:-52px}.cs-tip::before{left:auto;right:190px}}
+  .cs-tip{left:auto;right:-96px}.cs-tip::before{left:auto;right:234px}}
 .cs-close:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 /* two columns: sticky table of contents on the left, the case study on the right */
 .cs-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:var(--s5);align-items:start}
@@ -1183,7 +1185,8 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
         <div class="cs-bar-r">
         ${p.copy ? `<div class="cs-tabs-wrap"><div class="cs-tabs" role="group" aria-label="View"><button type="button" data-view="deep" aria-pressed="true" data-kbd="W" data-kbd-label="Walkthrough"><svg class="vi" width="18" height="18" viewBox="-0.5 -0.5 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 6.125V12.5m0 -6.375c0 -1.065 0.066875 -2.24 -1.02375 -2.795625C6.075 3.125 5.55 3.125 4.5 3.125H2.875C2.1025 3.125 1.875 3.398125 1.875 4.125v5.5c0 0.355 -0.0225 0.746875 0.34125 0.931875 0.13375 0.068125 0.308125 0.068125 0.6575 0.068125h1.770625c1.485625 0 2.0375 0.6475 2.855625 1.875m0 -6.375c0 -1.065 -0.0675 -2.24 1.02375 -2.795625C8.924375 3.125 9.45 3.125 10.5 3.125h1.625c0.771875 0 1 0.2725 1 1v5.5c0 0.354375 0.021875 0.746875 -0.34125 0.931875 -0.133125 0.068125 -0.308125 0.068125 -0.6575 0.068125h-1.770625c-1.485625 0 -2.0375 0.6475 -2.855625 1.875"/></svg><span class="vl sl"><span>Walkthrough</span></span></button><button type="button" data-view="visuals" aria-pressed="false" data-kbd="S" data-kbd-label="Showcase"><svg class="vi" width="18" height="18" viewBox="-0.5 -0.5 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.0625 5a1.25 1.25 0 1 0 2.5 0 1.25 1.25 0 0 0 -2.5 0m9.016875 1.24375c-4.13125 -0.5675 -7.69375 2.5 -7.454375 6.56875"/><path d="M1.875 8.16625c1.7375 -0.240625 3.296875 0.59875 4.14 1.9375"/><path d="M1.875 5.875c0 -1.4 0 -2.1 0.2725 -2.635a2.5 2.5 0 0 1 1.0925 -1.0925C3.775 1.875 4.475 1.875 5.875 1.875h3.25c1.4 0 2.1 0 2.635 0.2725a2.5 2.5 0 0 1 1.0925 1.0925C13.125 3.775 13.125 4.475 13.125 5.875v3.25c0 1.4 0 2.1 -0.2725 2.635a2.5 2.5 0 0 1 -1.0925 1.0925C11.225 13.125 10.525 13.125 9.125 13.125H5.875c-1.4 0 -2.1 0 -2.635 -0.2725a2.5 2.5 0 0 1 -1.0925 -1.0925C1.875 11.225 1.875 10.525 1.875 9.125z"/></svg><span class="vl sl"><span>Showcase</span></span></button></div>
         ${tipSeen?'':`<div class="cs-tip" role="note"><p><strong>Two ways to view</strong>Walkthrough takes you through the thinking. Showcase shows only the images and videos.</p><button type="button" data-tip-ok><span class="sl"><span>Got it</span></span></button></div>`}</div>` : ''}
-        <button class="cs-close" type="button" data-close aria-label="Close case study" data-kbd="Esc" data-kbd-label="Close"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></button>
+        <div class="cs-acts"><button class="theme" type="button" data-theme-btn data-kbd="T">${document.querySelector('.links .theme').innerHTML}</button>
+        <button class="cs-close" type="button" data-close aria-label="Close case study" data-kbd="Esc" data-kbd-label="Close"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></button></div>
         </div>
       </div>
       <div class="cs-layout">
@@ -1216,6 +1219,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
         `<a class="ncard" href="#${n.slug}" data-next data-kbd="${k?'D':'A'}" data-kbd-label="${k?'Next':'Previous'} project"><img src="media/${n.poster}" alt="" loading="lazy" decoding="async"><span class="ncard-name">${esc(n.name)}</span></a>`).join('')}</div></nav>
       </div>
       </div>`;
+    paintTheme();                                           // labels the new theme button
     if(p.copy) fillShowcase();
     sheet.querySelectorAll('video').forEach(v=>{ if(still){ v.removeAttribute('autoplay'); v.pause(); } else { v.muted = true; v.play().catch(()=>{}); } });
     playerFor(sheet.querySelector('.cs-media'));
@@ -1458,6 +1462,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
     else { history.replaceState(null,'',location.pathname+location.search); hideCase(); }
   }
   cs.addEventListener('click', e=>{
+    if(e.target.closest('[data-theme-btn]')){ toggleTheme(); return; }
     if(e.target === cs || e.target.closest('[data-close]')){ e.preventDefault(); closeCase(); return; }
     if(e.target.closest('[data-tip-ok]')){ dismissTip(); return; }
     const vb = e.target.closest('[data-view]');                  // Walkthrough / Showcase switch
