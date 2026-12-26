@@ -505,6 +505,8 @@ html:not(.dark) .theme .sun,html.dark .theme .moon{display:none}
 .feat-shot img{width:42%;max-width:266px;height:auto;align-self:flex-start;margin-top:7%;border-radius:18px 18px 0 0;box-shadow:0 14px 40px var(--shade-soft)}
 /* an exported phone mockup (frame included, transparent background), shown whole, see mockup() */
 .feat-shot img.full{width:auto;max-width:none;height:96%;aspect-ratio:auto 1015/2000;align-self:center;margin:0;border-radius:0;box-shadow:none}
+/* a square screen recording, see clip(). It has the card's photo baked in, so its sides fade into the same photo behind it. */
+.feat-shot .clip{flex:none;height:100%;aspect-ratio:1;object-fit:cover;-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
 .mock-phone{width:42%;max-width:266px;align-self:flex-start;margin-top:7%;height:120%;display:flex;flex-direction:column;border-radius:18px 18px 0 0;overflow:hidden;background:var(--surface);box-shadow:0 14px 40px var(--shade-soft);font-family:var(--font-sans);color:var(--ink)}
 .mock-top{height:17%;flex:none;background:linear-gradient(160deg,var(--text-muted),var(--text-secondary))}
 .mock-sheet{flex:1;margin-top:-14px;padding:14% 9% 0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;border-radius:16px 16px 0 0;background:var(--surface);position:relative}
@@ -930,6 +932,7 @@ document.addEventListener('click', e=>{
   // To add a feature, add another chapter({...}) to MACROACTIVE2_FEATURES; the sidebar links are built from it.
   const shot = (src, alt) => `<img src="media/${src}" alt="${alt}" loading="lazy" decoding="async">`;
   const mockup = (src, alt) => shot(src, alt).replace('<img', '<img class="full"');
+  const clip = (src, poster, label) => `<video class="clip" src="media/${src}" poster="media/${poster}" aria-label="${label}" muted loop playsinline preload="none"></video>`;   // plays while on screen, see playClips()
   const phone = html => `<div class="mock-phone" aria-hidden="true"><div class="mock-top"></div><div class="mock-sheet">${html}</div></div>`;
   // Research prompts, shown until a chapter or project has its own: research:'one sentence', findings:[['Heading','Sentence'], …four in all]
   const RESEARCH = {
@@ -1001,7 +1004,7 @@ document.addEventListener('click', e=>{
           ['Being clear about billing','Explaining trials, renewals and payment dates before a member commits.'],
           ['Giving members control','Letting people change, pause or cancel a plan without having to ask for help.']],
         rows:[
-          {title:'Plan Selection', shot:mockup('sub-registration-details.webp','Registration screen on step 1 of 3, with the chosen plan, Elite Cardio Booster at USD 24.00 renewing every 3 months, above the registration details form'), text:[
+          {title:'Plan Selection', shot:clip('sub-registration.mp4','sub-registration-poster.webp','Recording of a member signing up: checking the chosen plan, filling in name, region, email and password, then agreeing to the terms'), text:[
             'Members see the plans their coach offers side by side, with the price and what is included in each.',
             'Billing options sit next to the price, so the full cost is clear before moving on.']},
           {title:'Sign-up &amp; Checkout', shot:mockup('sub-payment-complete.webp','Payment complete screen on step 3 of 3, with a thank you message, a receipt for Elite Cardio Booster totalling USD 26.40 and a Get Started button'), text:[
@@ -1244,8 +1247,9 @@ document.addEventListener('click', e=>{
       </div>`;
     paintTheme();                                           // labels the new theme button
     if(p.copy) fillShowcase();
-    sheet.querySelectorAll('video').forEach(v=>{ if(still){ v.removeAttribute('autoplay'); v.pause(); } else { v.muted = true; v.play().catch(()=>{}); } });
+    sheet.querySelectorAll('video:not(.clip)').forEach(v=>{ if(still){ v.removeAttribute('autoplay'); v.pause(); } else { v.muted = true; v.play().catch(()=>{}); } });
     playerFor(sheet.querySelector('.cs-media'));
+    playClips();
     // only the copies have the Walkthrough / Showcase switch: they open in the mode last chosen, the originals always show everything
     if(p.copy) setView(view, false); else sheet.classList.remove('v-visuals');
     document.title = `${p.head ? p.head.title : p.name} — Sithum Lahiru`;
@@ -1344,6 +1348,16 @@ document.addEventListener('click', e=>{
     if(first) tabs.classList.add('nt');
     tabs.style.setProperty('--tx', on.offsetLeft+'px'); tabs.style.setProperty('--tw', on.offsetWidth+'px');
     if(first){ void tabs.offsetWidth; tabs.classList.remove('nt'); }
+  }
+  // recordings in the write-up: download and play only while on screen. With reduced motion the still first frame stays.
+  let clipIO = null;
+  function playClips(){
+    clipIO?.disconnect();
+    if(still || !('IntersectionObserver' in window)) return;
+    clipIO = new IntersectionObserver(es=>es.forEach(({target:v, isIntersecting:on})=>{
+      if(on){ v.muted = true; v.play().catch(()=>{}); } else v.pause();
+    }), {threshold:.25});
+    sheet.querySelectorAll('.clip').forEach(v=>clipIO.observe(v));
   }
   // Showcase: copies of the walkthrough's photos and videos, in the order they appear there.
   // Stand-ins (alt text starting "Placeholder") and drawn phone screens are left out, so real media shows up as soon as it's added.
