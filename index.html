@@ -554,6 +554,7 @@ html.dark .cs-main .st-eye{color:#5f87ec}   /* the dark accent is only 4.15:1 on
 .st-story .st-eye{margin-bottom:var(--s5);padding-bottom:16px;border-bottom:1px solid var(--surface-subtle)}   /* same line as the one above the Solution rows */
 .st-story p.st-statement{margin:0 0 var(--s3);max-width:44ch;font:var(--t-heading-w) var(--t-heading-s)/var(--t-heading-l) var(--font-sans);letter-spacing:var(--t-heading-t);color:var(--t-heading-c,var(--text-muted));text-wrap:balance}
 .st-story p{max-width:56ch}
+.st-story p.st-more{margin-top:clamp(40px,5vw,64px)}   /* a second subheading inside Solution */
 .st-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);margin-top:clamp(20px,2.5vw,32px)}
 .st-points>div{padding:clamp(18px,2vw,24px);border-radius:var(--r-lg);background:var(--surface-soft)}
 .st-points h4{margin:0 0 6px;font:var(--t-card-w) var(--t-card-s)/var(--t-card-l) var(--font-sans);letter-spacing:var(--t-card-t);color:var(--t-card-c,var(--text-muted))}
@@ -975,14 +976,19 @@ document.addEventListener('click', e=>{
         <p class="st-statement">${line}</p>
         ${body}
       </div>`;
+  // image or video beside its title and text; bg is the photo behind the image
+  const rows = (list, bg) => list.map(r=>`<div class="feat">
+          <figure class="feat-shot"${r.label ? ` aria-label="${r.label}"` : ''}${bg ? ` style="background:url(/media/${bg}) center/cover"` : ''}>${r.shot}</figure>
+          <div class="feat-b"><h3>${r.title}</h3>${r.text.map(t=>`<p>${t}</p>`).join('')}</div>
+        </div>`).join('');
+  // a chapter's Solution can have further parts after its rows: more:[{solution:'subheading', rows:[…]}]
   const sections = f => `${story('Goal', f.challenge, notes(f.points))}${story('Research', f.research || RESEARCH.research, f.study ? study(f.study) : cards(f.findings || RESEARCH.findings))}
       <div class="st-sub${f.solution ? ' st-story' : ''}">
         <h3 class="st-eye">Solution</h3>${f.solution ? `
         <p class="st-statement">${f.solution}</p>` : ''}
-        ${f.rows.map(r=>`<div class="feat">
-          <figure class="feat-shot"${r.label ? ` aria-label="${r.label}"` : ''}${f.shotBg ? ` style="background:url(/media/${f.shotBg}) center/cover"` : ''}>${r.shot}</figure>
-          <div class="feat-b"><h3>${r.title}</h3>${r.text.map(t=>`<p>${t}</p>`).join('')}</div>
-        </div>`).join('')}
+        ${rows(f.rows, f.shotBg)}${(f.more || []).map(m=>`
+        <p class="st-statement st-more">${m.solution}</p>
+        ${rows(m.rows, f.shotBg)}`).join('')}
       </div>
       <div class="st-sub st-story">
         <h3 class="st-eye">Outcomes</h3>
@@ -1055,6 +1061,10 @@ document.addEventListener('click', e=>{
             'Members pay the way they prefer, with the plan, taxes and total on the same screen.']},
           {title:'Confirmation', shot:clip('sub-confirmation.mp4','sub-confirmation-poster.webp','Payment complete screen on step 3 of 3, with confetti, a thank you message, a receipt totalling USD 26.40 and a Get Started button'), text:[
             'A thank you, a clear receipt and one button to get started.']}],
+        more:[
+          // placeholder: swap the text, and shot for clip('file.mp4','file-poster.webp','What the recording shows')
+          {solution:'Add one sentence on the next part of the solution.', rows:[
+            {title:'Feature title', shot:phone(`<b class="mock-h">Video</b><span class="mock-p">Add a recording here.</span>`), text:['Add one or two sentences on what this shows and why it helps members.']}]}],
         outcome:'Joining a coach’s plan takes three short steps, from sign-up to receipt.',
         // facts about the design itself, not measured results; add real numbers (sign-ups finished, time taken) when there are some
         stats:[
