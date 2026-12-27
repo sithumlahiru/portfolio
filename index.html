@@ -987,7 +987,8 @@ document.addEventListener('click', e=>{
       <div class="st-sub st-story">
         <h3 class="st-eye">Outcomes</h3>
         <p class="st-statement">${f.outcome}</p>
-        <div class="st-stats">${f.stats.map(([n,h,p])=>`<div><b>${n}</b><h4>${h}</h4><p>${p}</p></div>`).join('')}</div>
+        <div class="st-stats">${f.stats.map(([n,h,p])=>`<div><b>${n}</b><h4>${h}</h4><p>${p}</p></div>`).join('')}</div>${f.next ? `
+        <div class="rs"><h4>${f.next.title}</h4><div class="st-stats">${f.next.stats.map(([n,h,p])=>`<div><b>${n}</b><h4>${h}</h4><p>${p}</p></div>`).join('')}</div></div>` : ''}
       </div>`;
   const chapter = f => `
       <section class="st st-feature" id="cs-${f.id}" tabindex="-1">
@@ -1054,8 +1055,16 @@ document.addEventListener('click', e=>{
             'Members pay the way they prefer, with the plan, taxes and total on the same screen.']},
           {title:'Confirmation', shot:clip('sub-confirmation.mp4','sub-confirmation-poster.webp','Payment complete screen on step 3 of 3, with confetti, a thank you message, a receipt totalling USD 26.40 and a Get Started button'), text:[
             'A thank you, a clear receipt and one button to get started.']}],
-        outcome:'Members can join, manage and renew their plan in one place.',
-        stats:STANDIN.stats
+        outcome:'Joining a coach’s plan takes three short steps, from sign-up to receipt.',
+        // facts about the design itself, not measured results; add real numbers (sign-ups finished, time taken) when there are some
+        stats:[
+          ['3 steps','Registration, payment, confirmation','Progress stays in view, so members know how much is left.'],
+          ['10 fields','Fewer than the average checkout','The average in 2024 was 11.3, according to Baymard.'],
+          ['3 methods','Card, SEPA and iDEAL','Members pay the way they are used to.']],
+        next:{title:'What the next improvements would change', stats:[
+          ['10 → 8','Fields to fill in','One name field, and the country asked only once.'],
+          ['Step 2 → 1','When tax is mentioned','No surprise when the total appears at payment.'],
+          ['4 → 1','Password rules','A minimum length only, which is easier to remember.']]}
       }),
       chapter({
         id:'period-tracker', name:'Period Tracker',
