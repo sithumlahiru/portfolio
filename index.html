@@ -602,12 +602,15 @@ html.dark .cs-main .st-eye{color:#5f87ec}   /* the dark accent is only 4.15:1 on
 .rs-bars.pick li:not(.on) i{background-image:linear-gradient(var(--text-muted),var(--text-muted))}
 .rs-bars.pick .on{color:var(--ink)}
 .rs a{color:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
-.rs-t{width:100%;border-collapse:collapse;text-align:left;font-size:var(--t-small-s);line-height:var(--t-small-l);color:var(--text-secondary)}
-.rs-t :is(th,td){width:36%;padding:16px var(--s5) 16px 0;border-bottom:1px solid var(--surface-subtle);vertical-align:top;font-weight:400}
+.rs-t{width:100%;border:1px solid var(--surface-subtle);border-radius:var(--r-lg);border-collapse:separate;border-spacing:0;overflow:hidden;text-align:left;font-size:var(--t-small-s);line-height:var(--t-small-l);color:var(--text-secondary)}
+.rs-t :is(th,td){width:36%;padding:16px var(--s5);vertical-align:top;font-weight:400}
 .rs-t :is(th,td):first-child{width:28%}
-.rs-t thead th{padding-top:0}
+.rs-t :is(th,td)+:is(th,td){border-left:1px solid var(--surface-subtle)}
+.rs-t tbody :is(th,td){border-top:1px solid var(--surface-subtle)}
+.rs-t thead th{padding-block:var(--s3);background:var(--surface-soft);font-weight:500;color:var(--ink)}
 .rs-t tbody th{font-weight:500;color:var(--ink)}
-@media(max-width:700px){.rs-t thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.rs-t :is(tbody,tr,th,td){display:block;width:auto!important}.rs-t tr{padding:16px 0;border-bottom:1px solid var(--surface-subtle)}.rs-t tbody :is(th,td){padding:0;border:0}.rs-t tbody th{font-size:var(--t-card-s)}.rs-t td{margin-top:10px}.rs-t td::before{content:attr(data-l);display:block;color:var(--ink)}}
+/* phones: each row becomes a block inside the same border, with its column names above the text */
+@media(max-width:700px){.rs-t,.rs-t :is(tbody,tr,th,td){display:block;width:auto!important}.rs-t thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.rs-t tbody :is(th,td){padding:var(--s3) 16px;border-left:0!important}.rs-t tbody tr:first-child th{border-top:0}.rs-t tbody th{background:var(--surface-soft)}.rs-t td::before{content:attr(data-l);display:block;color:var(--ink)}}
 @media(max-width:700px){.feat-shot>:is(img,.mock-phone){width:51%}.st-points,.feat{grid-template-columns:minmax(0,1fr)}.feat{gap:var(--s5)}.feat.no-shot .feat-b{grid-column:auto}}
 .nda{display:grid;justify-items:start;gap:var(--s3);padding:clamp(28px,4vw,48px);border-radius:var(--r-lg);background:var(--surface-soft);outline:none}
 .nda-i{color:var(--ink)}
