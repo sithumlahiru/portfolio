@@ -429,7 +429,7 @@ html:not(.dark) .theme .sun,html.dark .theme .moon{display:none}
 .cs-toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--surface-subtle)}
 .cs-toc a{display:block;margin-left:-1px;padding:6px 0 6px var(--s3);border-left:2px solid transparent;text-decoration:none;font:var(--t-small-w) var(--t-small-s)/var(--t-small-l) var(--font-sans);letter-spacing:var(--t-small-t);color:var(--t-small-c,var(--text-muted));transition:color .2s,border-color .2s}
 .cs-toc li.l3 a{padding-left:calc(var(--s3) + 14px)}
-.cs-toc a:hover{color:var(--ink)}
+.cs-toc a:hover{color:var(--ink);border-left-color:color-mix(in srgb,var(--text-muted) 60%,transparent)}   /* grey line on the bar; the current item keeps its dark one */
 .cs-toc a[aria-current="true"]{color:var(--ink);font-weight:600;border-left-color:var(--ink)}
 .cs-main{max-width:900px;width:100%}
 .cs-main h2,.cs-main h3{scroll-margin-top:calc(64px + var(--s5))}
