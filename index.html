@@ -590,6 +590,24 @@ html.dark .cs-main .st-eye{color:#5f87ec}   /* the dark accent is only 4.15:1 on
 .st-stats h4{margin:0 0 6px;font:var(--t-card-w) var(--t-card-s)/var(--t-card-l) var(--font-sans);color:var(--t-card-c,var(--text-muted));letter-spacing:var(--t-card-t)}
 .st-stats p{margin:0;font-size:var(--t-small-s);line-height:var(--t-small-l);letter-spacing:var(--t-small-t);color:var(--t-small-c,var(--text-secondary))}
 @media(max-width:700px){.st-stats{grid-template-columns:minmax(0,1fr)}}
+/* research told with charts, similar products and a review table, see study() */
+.rs{margin-top:clamp(32px,4vw,56px)}
+.rs>h4{margin:0 0 var(--s5);font:var(--t-subhead-w) var(--t-subhead-s)/var(--t-subhead-l) var(--font-sans);letter-spacing:var(--t-subhead-t);color:var(--ink)}
+.rs :is(.st-points,.st-stats){margin-top:0}
+.rs .st-stats b{margin-bottom:var(--s3)}
+.rs-bars{display:grid;gap:16px;margin:var(--s5) 0;padding:0;list-style:none}
+.rs-bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px var(--s3);font-size:var(--t-small-s);line-height:var(--t-small-l);color:var(--text-secondary)}
+.rs-bars b{font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.rs-bars i{grid-column:1/-1;height:8px;border-radius:0 4px 4px 0;background:linear-gradient(var(--accent),var(--accent)) 0/var(--v) 100% no-repeat var(--surface-subtle)}
+.rs-bars.pick li:not(.on) i{background-image:linear-gradient(var(--text-muted),var(--text-muted))}
+.rs-bars.pick .on{color:var(--ink)}
+.rs a{color:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.rs-t{width:100%;border-collapse:collapse;text-align:left;font-size:var(--t-small-s);line-height:var(--t-small-l);color:var(--text-secondary)}
+.rs-t :is(th,td){width:36%;padding:16px var(--s5) 16px 0;border-bottom:1px solid var(--surface-subtle);vertical-align:top;font-weight:400}
+.rs-t :is(th,td):first-child{width:28%}
+.rs-t thead th{padding-top:0}
+.rs-t tbody th{font-weight:500;color:var(--ink)}
+@media(max-width:700px){.rs-t thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.rs-t :is(tbody,tr,th,td){display:block;width:auto!important}.rs-t tr{padding:16px 0;border-bottom:1px solid var(--surface-subtle)}.rs-t tbody :is(th,td){padding:0;border:0}.rs-t tbody th{font-size:var(--t-card-s)}.rs-t td{margin-top:10px}.rs-t td::before{content:attr(data-l);display:block;color:var(--ink)}}
 @media(max-width:700px){.feat-shot>:is(img,.mock-phone){width:51%}.st-points,.feat{grid-template-columns:minmax(0,1fr)}.feat{gap:var(--s5)}.feat.no-shot .feat-b{grid-column:auto}}
 .nda{display:grid;justify-items:start;gap:var(--s3);padding:clamp(28px,4vw,48px);border-radius:var(--r-lg);background:var(--surface-soft);outline:none}
 .nda-i{color:var(--ink)}
@@ -941,6 +959,11 @@ document.addEventListener('click', e=>{
       ['What it changed','Add how this shaped the design.']]
   };
   const cards = points => `<div class="st-points">${points.map(([h,p])=>`<div><h4>${h}</h4><p>${p}</p></div>`).join('')}</div>`;
+  // a fuller research story, used instead of the four cards when a chapter has study:{method, charts, products, review}
+  const study = r => `<p>${r.method}</p>
+        <div class="rs"><div class="st-points">${r.charts.map(c=>`<div><h4>${c.title}</h4><ul class="rs-bars${c.pick != null ? ' pick' : ''}">${c.bars.map(([l,v],i)=>`<li${i===c.pick ? ' class="on"' : ''}><span>${l}</span><b>${v}${c.unit||''}</b><i style="--v:${v/c.max*100}%" aria-hidden="true"></i></li>`).join('')}</ul><p>${c.note} <a href="${c.src}" target="_blank" rel="noopener">Source: ${c.by}</a></p></div>`).join('')}</div></div>
+        <div class="rs"><h4>How similar products start</h4><div class="st-stats">${r.products.map(([n,h,p])=>`<div><b>${n}</b><h4>${h}</h4><p>${p}</p></div>`).join('')}</div></div>
+        <div class="rs"><h4>How our sign-up measures up</h4><table class="rs-t"><thead><tr>${r.review.head.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${r.review.rows.map(([a,b,c])=>`<tr><th scope="row">${a}</th><td data-l="${r.review.head[1]}">${b}</td><td data-l="${r.review.head[2]}">${c}</td></tr>`).join('')}</tbody></table></div>`;
   // sticky notes: the heading of each point, numbered Goal 1, Goal 2 and so on
   const notes = points => `<div class="notes${[3,5,6].includes(points.length)?' three':''}">${points.map(([h],i)=>`<div class="note"><h4>${h}</h4><p class="note-no">Goal ${i+1}</p></div>`).join('')}<span class="tag n notes-hint">Drag the notes around</span></div>`;
   const story = (label, line, body) => `
@@ -949,7 +972,7 @@ document.addEventListener('click', e=>{
         <p class="st-statement">${line}</p>
         ${body}
       </div>`;
-  const sections = f => `${story('Goal', f.challenge, notes(f.points))}${story('Research', f.research || RESEARCH.research, cards(f.findings || RESEARCH.findings))}
+  const sections = f => `${story('Goal', f.challenge, notes(f.points))}${story('Research', f.research || RESEARCH.research, f.study ? study(f.study) : cards(f.findings || RESEARCH.findings))}
       <div class="st-sub${f.solution ? ' st-story' : ''}">
         <h3 class="st-eye">Solution</h3>${f.solution ? `
         <p class="st-statement">${f.solution}</p>` : ''}
@@ -1003,11 +1026,22 @@ document.addEventListener('click', e=>{
           ['Keep sign-up steps to a minimum','Ask for as few steps as possible.']],
         // from the desk research board in FigJam ("Subscription sign-up: UX research"); no members were interviewed
         research:'What makes joining feel long is the number of fields, not the number of steps.',
-        findings:[
-          ['How it was done','Desk research: six published studies, the first sign-up screens of three similar products, and a review of our own flow.'],
-          ['What puts people off','In Baymard’s US survey, shoppers left over extra costs (40%), not trusting the site with their card (19%) and a long or complicated checkout (17%).'],
-          ['What sign-up needs','Most checkouts need only about 8 fields. Keep the plan, price and progress in view, and show the total before payment.'],
-          ['What to improve next','Reuse the country from step 1 and ask for the name in one field. That takes the flow from 10 fields to 8.']],
+        study:{
+          method:'Desk research: published studies, the first sign-up screens of similar products, and a review of our own three steps.',
+          charts:[
+            {title:'Why shoppers leave a checkout', unit:'%', max:100, bars:[['Extra costs too high',40],['Didn’t trust the site with a card',19],['Had to create an account',18],['Too long or complicated',17]],
+              note:'US online shoppers, not counting those just browsing.', by:'Baymard', src:'https://baymard.com/lists/cart-abandonment-rate'},
+            {title:'How many fields a sign-up asks for', max:12.5, pick:1, bars:[['Average checkout, 2024',11.3],['Our sign-up and payment',10],['What most checkouts need',8]],
+              note:'Fields add more effort than steps do.', by:'Baymard', src:'https://baymard.com/blog/checkout-flow-average-form-fields'}],
+          products:[
+            ['2 fields','Strava','Only email and country, or one tap with Google or Apple. The rest can wait.'],
+            ['8 steps','Centr','Shows “Step 1 of 8” and explains why it asks for personal details.'],
+            ['A quiz','obé','Personalises first. That suits people still deciding, but ours have already picked a plan.']],
+          review:{head:['What matters','What we do well','What to improve'], rows:[
+            ['Keep it short','Three steps, with progress always in view.','Drop two fields: the repeated country and the split name.'],
+            ['Be clear about cost','Plan and price stay at the top, with the total shown before paying.','Mention tax from step 1, not only at payment.'],
+            ['Earn trust at payment','Stripe is named and the button repeats the exact amount.','Put the renewal terms next to the pay button.'],
+            ['Lead into the first workout','A clear receipt and one Get Started button.','Add the next payment date to the receipt.']]}},
         solution:'We landed on a 3-step sign-up that asks only for the bare minimum.',
         rows:[
           // the three steps of the sign-up, in order
