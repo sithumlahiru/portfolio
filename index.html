@@ -1008,18 +1008,13 @@ document.addEventListener('click', e=>{
           ['Keep sign-up steps to a minimum','Ask for as few steps as possible.']],
         solution:'We landed on a 3-step sign-up that asks only for the bare minimum.',
         rows:[
-          {title:'Plan Selection', shot:clip('sub-registration.mp4','sub-registration-poster.webp','Recording of a member signing up: checking the chosen plan, filling in name, region, email and password, then agreeing to the terms'), text:[
-            'Members see the plans their coach offers side by side, with the price and what is included in each.',
-            'Billing options sit next to the price, so the full cost is clear before moving on.']},
-          {title:'Sign-up &amp; Checkout', shot:mockup('sub-payment-complete.webp','Payment complete screen on step 3 of 3, with a thank you message, a receipt for Elite Cardio Booster totalling USD 26.40 and a Get Started button'), text:[
-            'Account details and payment are split into short steps, with a summary of the chosen plan always in view.',
-            'Clear error and success states help members fix a problem quickly and know when they are in.']},
-          {title:'Managing a Plan', shot:STANDIN.shots[2], text:[
-            'Members can view their current plan, next payment date and payment method from one screen.',
-            'Changes show what will happen and when, so there are no surprises on the next bill.']},
-          {title:'Renewals &amp; Reminders', shot:STANDIN.shots[3], text:[
-            'Reminders let members know before a trial ends or a plan renews.',
-            'If a payment fails, a simple prompt helps them update their details and keep their access.']}],
+          // the three steps of the sign-up, in order
+          {title:'Registration', shot:clip('sub-registration.mp4','sub-registration-poster.webp','Recording of a member signing up: checking the chosen plan, filling in name, region, email and password, then agreeing to the terms'), text:[
+            'One short form for the essentials, with the chosen plan and price kept at the top.']},
+          {title:'Payment', shot:STANDIN.shots[2], text:[   // stand-in image until the step 2 screen is ready
+            'Members pay by card for the plan they already picked, with nothing to choose again.']},
+          {title:'Confirmation', shot:mockup('sub-payment-complete.webp','Payment complete screen on step 3 of 3, with a thank you message, a receipt for Elite Cardio Booster totalling USD 26.40 and a Get Started button'), text:[
+            'A thank you, a clear receipt and one button to get started.']}],
         outcome:'Members can join, manage and renew their plan in one place.',
         stats:STANDIN.stats
       }),
