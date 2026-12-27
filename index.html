@@ -976,9 +976,9 @@ document.addEventListener('click', e=>{
         <p class="st-statement">${line}</p>
         ${body}
       </div>`;
-  // image or video beside its title and text; bg is the photo behind the image
+  // image or video beside its title and text; bg is the photo behind the image (a row's own bg wins)
   const rows = (list, bg) => list.map(r=>`<div class="feat">
-          <figure class="feat-shot"${r.label ? ` aria-label="${r.label}"` : ''}${bg ? ` style="background:url(/media/${bg}) center/cover"` : ''}>${r.shot}</figure>
+          <figure class="feat-shot"${r.label ? ` aria-label="${r.label}"` : ''}${r.bg || bg ? ` style="background:url(/media/${r.bg || bg}) center/cover"` : ''}>${r.shot}</figure>
           <div class="feat-b"><h3>${r.title}</h3>${r.text.map(t=>`<p>${t}</p>`).join('')}</div>
         </div>`).join('');
   // a chapter's Solution can have further parts after its rows: more:[{solution:'subheading', rows:[…]}]
@@ -1062,9 +1062,10 @@ document.addEventListener('click', e=>{
           {title:'Confirmation', shot:clip('sub-confirmation.mp4','sub-confirmation-poster.webp','Payment complete screen on step 3 of 3, with confetti, a thank you message, a receipt totalling USD 26.40 and a Get Started button'), text:[
             'A thank you, a clear receipt and one button to get started.']}],
         more:[
-          // placeholder: swap the text, and shot for clip('file.mp4','file-poster.webp','What the recording shows')
-          {solution:'Add one sentence on the next part of the solution.', rows:[
-            {title:'Feature title', shot:phone(`<b class="mock-h">Video</b><span class="mock-p">Add a recording here.</span>`), text:['Add one or two sentences on what this shows and why it helps members.']}]}],
+          {solution:'Each coach can make the sign-up feel like their own.', rows:[
+            // its own still behind it, so the green carries on past the faded sides
+            {title:'Coach branding', bg:'sub-spotlight-poster.webp', shot:clip('sub-spotlight.mp4','sub-spotlight-poster.webp','Registration screen with the coach’s photo, headline and welcome message highlighted one after another'), text:[
+              'The photo, headline and welcome message are set by the coach, while the steps stay the same.']}]}],
         outcome:'Joining a coach’s plan takes three short steps, from sign-up to receipt.',
         // facts about the design itself, not measured results; add real numbers (sign-ups finished, time taken) when there are some
         stats:[
