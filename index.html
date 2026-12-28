@@ -981,8 +981,9 @@ document.addEventListener('click', e=>{
           <figure class="feat-shot"${r.label ? ` aria-label="${r.label}"` : ''}${r.bg || bg ? ` style="background:url(/media/${r.bg || bg}) center/cover"` : ''}>${r.shot}</figure>
           <div class="feat-b"><h3>${r.title}</h3>${r.text.map(t=>`<p>${t}</p>`).join('')}</div>
         </div>`).join('');
+  // optional, between Research and Solution, laid out like Solution: decisions:{line:'one sentence', rows:[…]}
   // a chapter's Solution can have further parts after its rows: more:[{solution:'subheading', rows:[…]}]
-  const sections = f => `${story('Goal', f.challenge, notes(f.points))}${story('Research', f.research || RESEARCH.research, f.study ? study(f.study) : cards(f.findings || RESEARCH.findings))}
+  const sections = f => `${story('Goal', f.challenge, notes(f.points))}${story('Research', f.research || RESEARCH.research, f.study ? study(f.study) : cards(f.findings || RESEARCH.findings))}${f.decisions ? story('Decisions', f.decisions.line, rows(f.decisions.rows, f.shotBg)) : ''}
       <div class="st-sub${f.solution ? ' st-story' : ''}">
         <h3 class="st-eye">Solution</h3>${f.solution ? `
         <p class="st-statement">${f.solution}</p>` : ''}
@@ -1052,6 +1053,10 @@ document.addEventListener('click', e=>{
             ['Be clear about cost','Plan and price stay at the top, with the total shown before paying.','Mention tax from step 1, not only at payment.'],
             ['Earn trust at payment','Stripe is named and the button repeats the exact amount.','Put the renewal terms next to the pay button.'],
             ['Lead into the first workout','A clear receipt and one Get Started button.','Add the next payment date to the receipt.']]}},
+        // placeholders: swap the line, titles and text, and each shot for clip('file.mp4','file-poster.webp','What it shows') or mockup('file.webp','What it shows')
+        decisions:{line:'Add one sentence on how the design changed along the way.', rows:[1,2,3].map(n=>(
+          {title:`Decision ${n}`, shot:phone(`<b class="mock-h">Decision ${n}</b><span class="mock-p">Add a screen or recording here.</span>`), text:[
+            'Add what wasn’t working in the earlier design, what you changed and why.']}))},
         solution:'We landed on a 3-step sign-up that asks only for the bare minimum.',
         rows:[
           // the three steps of the sign-up, in order
