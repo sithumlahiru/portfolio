@@ -215,15 +215,15 @@ if(document.documentElement.classList.contains('sp')) window.playIntro = (()=>{
   const soft='cubic-bezier(.16,1,.3,1)';
   const enter=(n,from,delay,ms,ease=soft)=>imgs[at(n)].animate([{opacity:0,transform:from},{opacity:1,offset:.55},{opacity:1,transform:'none'}],{duration:ms,delay,easing:ease,fill:'both'});
   const run=async()=>{
-    enter('view','scale(1.08)',0,1500); enter('building','scale(1.05)',0,1500);
-    enter('left','translate3d(-9%,3%,0)',450,1500); enter('right','translate3d(9%,3%,0)',600,1500);
+    enter('view','scale(1.08)',0,900); enter('building','scale(1.05)',0,900);
+    enter('left','translate3d(-9%,3%,0)',220,900); enter('right','translate3d(9%,3%,0)',300,900);
     // the cards lift out of the open book, then hover
-    enter('card1','translate3d(-35%,190%,0) rotate(-50deg) scale(.25)',1050,1400);
-    enter('card2','translate3d(-95%,110%,0) rotate(60deg) scale(.25)',1200,1400);
-    enter('quill','translate3d(-38%,35%,0) rotate(-24deg) scale(.4)',1350,1400);
-    [['card1',-7,2.5],['card2',6,-2],['quill',-4,1.5]].forEach(([n,y,r],i)=>imgs[at(n)].animate([{transform:'none'},{transform:`translate3d(0,${y}px,0) rotate(${r}deg)`}],{duration:1500,delay:1200+i*150,direction:'alternate',iterations:Infinity,easing:'ease-in-out',composite:'add'}));
-    await wait(2300+1000);                                          // everything in place, then one second to look
-    const Z=2200, N=40, mid=[innerWidth/2-sky[0], innerHeight/2-sky[1]];
+    enter('card1','translate3d(-35%,190%,0) rotate(-50deg) scale(.25)',520,850);
+    enter('card2','translate3d(-95%,110%,0) rotate(60deg) scale(.25)',600,850);
+    enter('quill','translate3d(-38%,35%,0) rotate(-24deg) scale(.4)',680,850);
+    [['card1',-7,2.5],['card2',6,-2],['quill',-4,1.5]].forEach(([n,y,r],i)=>imgs[at(n)].animate([{transform:'none'},{transform:`translate3d(0,${y}px,0) rotate(${r}deg)`}],{duration:1200,delay:650+i*100,direction:'alternate',iterations:Infinity,easing:'ease-in-out',composite:'add'}));
+    await wait(1300+500);                                           // everything in place, then half a second to look
+    const Z=1400, N=40, mid=[innerWidth/2-sky[0], innerHeight/2-sky[1]];
     wraps.forEach((w,i)=>w.animate(Array.from({length:N+1},(_,j)=>{ const p=j/N, e=Math.pow(p,2);   // even-feeling zoom: the scale grows exponentially
       return {transform:`translate3d(${mid[0]*e}px,${mid[1]*e}px,0) scale(${Math.exp(Math.log(L[i][5])*e)})`}; }),{duration:Z,fill:'forwards'}));
     box.lastChild.animate([{opacity:0},{opacity:0,offset:.5},{opacity:1,offset:.95},{opacity:1}],{duration:Z,easing:'linear',fill:'forwards'});
