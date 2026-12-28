@@ -620,7 +620,8 @@ html.dark .cs-main .st-eye{color:#5f87ec}   /* the dark accent is only 4.15:1 on
 .rs-t tbody th{font-weight:500;color:var(--ink)}
 /* phones: each row becomes a block inside the same border, with its column names above the text */
 @media(max-width:700px){.rs-t,.rs-t :is(tbody,tr,th,td){display:block;width:auto!important}.rs-t thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.rs-t tbody :is(th,td){padding:var(--s3) 16px;border-left:0!important}.rs-t tbody tr:first-child th{border-top:0}.rs-t tbody th{background:var(--surface-soft)}.rs-t td::before{content:attr(data-l);display:block;color:var(--ink)}}
-@media(max-width:700px){.feat-shot>:is(img,.mock-phone){width:51%}.st-points,.feat{grid-template-columns:minmax(0,1fr)}.feat{gap:var(--s5)}.feat.no-shot .feat-b{grid-column:auto}}
+@media(max-width:700px){.feat-shot>:is(img,.mock-phone){width:51%}.st-points,.feat{grid-template-columns:minmax(0,1fr)}.feat{gap:10px}.feat.no-shot .feat-b{grid-column:auto}
+  .feats .feat-shot{margin-bottom:10px}.cs-main .feat .feat-b h3,.cs-main .feats .feat-b h3{margin-bottom:var(--s1)}}   /* phones: same image, title and text gaps in every card */
 .nda{display:grid;justify-items:start;gap:var(--s3);padding:clamp(28px,4vw,48px);border-radius:var(--r-lg);background:var(--surface-soft);outline:none}
 .nda-i{color:var(--ink)}
 .nda h2{margin:var(--s2) 0 0;font:var(--t-subhead-w) var(--t-subhead-s)/var(--t-subhead-l) var(--font-sans);letter-spacing:var(--t-subhead-t);color:var(--t-subhead-c,var(--text-muted))}
