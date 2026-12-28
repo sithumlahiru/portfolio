@@ -516,13 +516,13 @@ html:not(.dark) .theme .sun,html.dark .theme .moon{display:none}
 .feat-b{align-self:end}   /* text ends level with the bottom of its image */
 .feat-b p:last-child{margin-bottom:0}
 /* Decisions: the same rows as a grid, image on top and text below */
-.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5) var(--s3);margin-top:clamp(20px,2.5vw,32px)}
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px var(--s5);margin-top:clamp(20px,2.5vw,32px)}
 .feats .feat{display:block;padding:0}
 .feats .feat-shot{height:auto;aspect-ratio:1;margin-bottom:var(--s3)}
 .feats .feat-shot>:is(img:not(.full),.mock-phone){width:60%}
 .feats .feat-shot .clip{-webkit-mask:none;mask:none}
 .cs-main .feats .feat-b h3{margin-bottom:6px}
-@media(max-width:700px){.feats{grid-template-columns:minmax(0,1fr);row-gap:40px}}
+@media(max-width:700px){.feats{grid-template-columns:minmax(0,1fr)}}
 /* Story sections: small label, big statement, supporting text, two images */
 .cs-body .st-feature{margin:0}
 .st-general>.st-sub:first-child{margin-top:0}
