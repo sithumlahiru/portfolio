@@ -136,17 +136,19 @@ html.ld.go .work-h{animation:maskUp 1.1s var(--ease-out) .5s both}
 html.ld.go .hero-cta{animation:maskUp 1.1s var(--ease-out) .5s both}
 html.ld.go .grid .col:first-child>.card:first-child .media{animation:inRise 1.7s var(--ease-out) .65s both}
 html.ld.go .grid .col:last-child>.card:first-child .media{animation:inRise 1.7s var(--ease-out) .8s both}
-/* loading splash: a painting assembles in layers (building, people, floating cards), then we fly into its sky until the screen is plain, and the page comes in */
+/* loading splash: the logo's two \\ bars sweep in, more bars spread out from them to both screen edges, then it fades as the page comes in */
 .splash{display:none}
 html{scrollbar-gutter:stable}   /* keep the scrollbar's space reserved, so hiding it during the splash doesn't shift the layout when it comes back */
 html.sp{overflow:hidden}
-html.sp:not(.sp-out){scrollbar-gutter:auto}   /* the painting runs edge to edge; the space comes back while the screen is plain */
-html.sp .splash{display:block;position:fixed;inset:0;z-index:2147483646;pointer-events:none;overflow:hidden;background:var(--surface);transition:opacity .3s ease}
+html.sp .splash{display:grid;place-items:center;position:fixed;inset:0;z-index:2147483646;pointer-events:none;overflow:hidden;background:var(--surface);transition:opacity .3s ease}
 html.sp.sp-out .splash{opacity:0}
-.splash div{position:absolute;inset:0}
-.splash .l,.splash img{will-change:transform,opacity}
-.splash img{position:absolute;display:block;max-width:none;opacity:0}
-.splash .veil{background:var(--surface);opacity:0}
+.splash svg{width:clamp(25.5px,3.6vw,41.5px);height:auto;overflow:visible}
+.splash path{fill:var(--ink);clip-path:inset(0 0 100% 0)}
+.splash .b2{clip-path:inset(100% 0 0 0)}  /* first bar grows down, second grows up */
+html.sp .splash path{animation:spBar .32s cubic-bezier(.65,0,.35,1) .06s forwards}
+html.sp .splash .b2:not(.more){animation-delay:.15s}
+html.sp .splash .more{animation:spBar .3s cubic-bezier(.65,0,.35,1) var(--d) forwards}   /* --d: later the further out the bar sits */
+@keyframes spBar{to{clip-path:inset(0 0 0 0)}}
 /* covers after the first two rise in as they scroll into view */
 .card.rv .media{opacity:0;transform:translate3d(0,72px,0);transition:opacity 1.1s var(--ease-soft) var(--cd,0s),transform 1.6s var(--ease-out) var(--cd,0s)}
 .card.rv.in .media{opacity:1;transform:none}
@@ -189,52 +191,19 @@ html.has-cdot input:not([type=checkbox]):not([type=radio]):not([type=range]),htm
 </style>
 </head>
 <body>
-<div class="splash" aria-hidden="true"></div>
+<div class="splash" aria-hidden="true"><svg viewBox="0 0 91 73"><path d="M0 0H17.1724L62.6724 73H45.5L0 0Z"/><path class="b2" d="M28.3276 0H45.5L91 73H73.8276L28.3276 0Z"/></svg></div>
 <script>
-// loading splash. Layers are cut from one 1698×926 painting: [file, x, y, width, height, how fast it passes us in the zoom]
-// playIntro() resolves when the screen is plain again; any click, key or scroll skips ahead
-if(document.documentElement.classList.contains('sp')) window.playIntro = (()=>{
-  const W=1698, H=926, SKY=[1000,195], box=document.querySelector('.splash'), upright=innerWidth<innerHeight;
-  const L=[['view',560,0,730,700,14],upright ? ['building-tall',560,0,730,H,26] : ['building',0,0,W,H,26],['quill',774,386,222,164,30],['card1',726,292,90,112,34],['card2',800,345,104,138,38],['right',940,235,758,691,32],['left',0,185,905,741,34]];
-  box.innerHTML = L.map(l=>`<div class="l"><img src="media/intro/${l[0]}.webp" alt="" decoding="async" fetchpriority="high"></div>`).join('')+'<div class="veil"></div>';
-  const wraps=[...box.querySelectorAll('.l')], imgs=wraps.map(w=>w.firstChild), at=n=>L.findIndex(l=>l[0].startsWith(n));
-  let sky;
-  const layout=()=>{
-    const vw=innerWidth, vh=innerHeight, k=Math.max(vw/W,vh/H), tall=upright;
-    const ox=tall ? vw/2-923*k : (vw-W*k)/2, oy=(vh-H*k)*.35;      // phones: centred on the arch
-    sky=[ox+SKY[0]*k, oy+SKY[1]*k];
-    L.forEach(([n,x,y,w,h],i)=>{
-      let q=k, X=ox+x*k, Y=oy+y*k;
-      if(tall && (n==='left'||n==='right')){ q=k*.62; Y=vh-h*q; X=n==='left' ? vw*.62-w*q : vw*.55; }   // phones: smaller people, brought in from the sides
-      Object.assign(imgs[i].style,{left:X+'px',top:Y+'px',width:w*q+'px',height:h*q+'px'});
-      wraps[i].style.transformOrigin=`${sky[0]}px ${sky[1]}px`;
-    });
-  };
-  layout(); addEventListener('resize',layout);
-  const ready=Promise.all(imgs.map(i=>i.decode())), wait=ms=>new Promise(r=>setTimeout(r,ms));
-  const soft='cubic-bezier(.16,1,.3,1)';
-  const enter=(n,from,delay,ms,ease=soft)=>imgs[at(n)].animate([{opacity:0,transform:from},{opacity:1,offset:.55},{opacity:1,transform:'none'}],{duration:ms,delay,easing:ease,fill:'both'});
-  const run=async()=>{
-    enter('view','scale(1.08)',0,900); enter('building','scale(1.05)',0,900);
-    enter('left','translate3d(-9%,3%,0)',220,900); enter('right','translate3d(9%,3%,0)',300,900);
-    // the cards lift out of the open book, then hover
-    enter('card1','translate3d(-35%,190%,0) rotate(-50deg) scale(.25)',520,850);
-    enter('card2','translate3d(-95%,110%,0) rotate(60deg) scale(.25)',600,850);
-    enter('quill','translate3d(-38%,35%,0) rotate(-24deg) scale(.4)',680,850);
-    [['card1',-7,2.5],['card2',6,-2],['quill',-4,1.5]].forEach(([n,y,r],i)=>imgs[at(n)].animate([{transform:'none'},{transform:`translate3d(0,${y}px,0) rotate(${r}deg)`}],{duration:1200,delay:650+i*100,direction:'alternate',iterations:Infinity,easing:'ease-in-out',composite:'add'}));
-    await wait(1300+500);                                           // everything in place, then half a second to look
-    const Z=1400, N=40, mid=[innerWidth/2-sky[0], innerHeight/2-sky[1]];
-    wraps.forEach((w,i)=>w.animate(Array.from({length:N+1},(_,j)=>{ const p=j/N, e=Math.pow(p,2);   // even-feeling zoom: the scale grows exponentially
-      return {transform:`translate3d(${mid[0]*e}px,${mid[1]*e}px,0) scale(${Math.exp(Math.log(L[i][5])*e)})`}; }),{duration:Z,fill:'forwards'}));
-    box.lastChild.animate([{opacity:0},{opacity:0,offset:.5},{opacity:1,offset:.95},{opacity:1}],{duration:Z,easing:'linear',fill:'forwards'});
-    await wait(Z-80);
-  };
-  return ()=>new Promise(done=>{
-    const skip=['pointerdown','keydown','wheel','touchstart'], end=()=>{ skip.forEach(t=>removeEventListener(t,end)); removeEventListener('resize',layout); done(); };
-    skip.forEach(t=>addEventListener(t,end,{passive:true}));
-    Promise.race([ready.then(()=>true), wait(4000)]).then(ok=>ok ? run() : 0).catch(()=>{}).then(end);      // slow or missing images: go straight to the page
-  });
-})();
+// loading splash: add matching bars either side of the logo's two, enough to reach both screen edges
+if(document.documentElement.classList.contains('sp')){
+  const svg=document.querySelector('.splash svg'), gap=28.3276, unit=svg.getBoundingClientRect().width/91;
+  const n=Math.ceil(innerWidth/2/unit/gap)+1;
+  let bars='';
+  for(let k=1;k<=n;k++){
+    const d=(.42+.5*Math.pow(k/n,.7)).toFixed(3);          // same total time on every screen, speeding up outwards
+    for(const x of [-gap*k, gap*(k+1)]) bars+=`<path class="more${x>0?' b2':''}" style="--d:${d}s" d="M${x} 0h17.1724l45.5 73h-17.1724z"/>`;
+  }
+  svg.insertAdjacentHTML('beforeend',bars);
+}
 </script>
 
 <style>
@@ -841,11 +810,11 @@ document.addEventListener('click', e=>{
       setTimeout(()=>{ root.classList.remove('ld','go'); started(); },3400); };   // started() again in case a background tab held the frame back
     const fontsReady = (document.fonts&&document.fonts.ready||Promise.resolve());
     if(splash){
-      // play the painting (and let the font load), then clear the splash and start the hero underneath
+      // let the bars finish drawing (and the font load), then fade the splash and start the hero underneath
       const out = ()=>{ if(out.done) return; out.done = true;
         root.classList.add('sp-out'); setTimeout(start, 80);
-        setTimeout(()=>{ root.classList.remove('sp','sp-out'); document.querySelector('.splash').replaceChildren(); }, 340); };
-      window.playIntro().then(()=>Promise.race([fontsReady, new Promise(r=>setTimeout(r,1000))])).then(out);
+        setTimeout(()=>root.classList.remove('sp','sp-out'), 340); };
+      Promise.all([fontsReady, new Promise(r=>setTimeout(r,1260))]).then(out); setTimeout(out, 2600);
     } else {
       fontsReady.then(start); setTimeout(start,1000);
     }
