@@ -667,7 +667,7 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
 </style>
 <footer class="foot">
   <div class="frow">
-    <small>© 2026, Made with love &amp; lots of procrastination</small>
+    <small>© <span id="year">2027</span>, Made with love &amp; lots of procrastination</small>
     <nav aria-label="Elsewhere">
       <a href="https://www.linkedin.com/in/sithumlahiru/" target="_blank" rel="noopener"><span class="sl"><span>Linkedin</span></span></a>
       <a href="https://www.behance.net/sithumlahiru" target="_blank" rel="noopener"><span class="sl"><span>Behance</span></span></a>
@@ -680,6 +680,8 @@ html.fg-wait .foot.glow::before{transition-duration:1.5s;transition-timing-funct
 </footer>
 
 <script>
+document.getElementById('year').textContent = new Date().getFullYear();   // the footer year keeps itself up to date
+
 // visitor stats (Umami, no cookies). Only runs on the live site, never on staging or local previews.
 // Case studies are #links on one page, so each one is reported by hand as its own page, like /macroactive
 const UMAMI_ID = 'd21f9ec0-2127-4480-b4cf-4af25f7f8806';
